@@ -1,0 +1,15 @@
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: theme("colors.blue.950");
+    height: 100dvh;
+    padding: 20px;
+}
+
+.title {
+    font-size: theme("fontSize.4xl");
+    color: theme("colors.white");
+    font-weight: 600;
+    margin-bottom: 20px;
+}

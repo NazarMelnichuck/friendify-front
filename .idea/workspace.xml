@@ -5,11 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2ff9a4e3-b1d5-48e7-83c3-408672637a23" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.eslintrc.json" beforeDir="false" afterPath="$PROJECT_DIR$/.eslintrc.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/@message/messages/[chat_id]/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/page Test.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/entities/chat-item/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/entities/chat-item/ui/chat-item.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/shared/api/axios-instance.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/shared/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/shared/lib/db.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/shared/lib/providers.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/shared/styles/globals.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/api/types.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/ui/chat-list.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/ui/chat.module.scss" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/massages/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/massages/ui/messages.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.eslintrc.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eslint.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/eslint.config.mjs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/tsconfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postcss.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/postcss.config.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tailwind.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/tailwind.config.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,7 +42,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="PostCSS File" />
+        <option value="tsconfig.json" />
         <option value="TypeScript File" />
+        <option value="TypeScript JSX File" />
       </list>
     </option>
   </component>
@@ -42,12 +68,13 @@
     &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;18.19.1&quot;,
     &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;18.19.50&quot;,
     &quot;last_opened_file_path&quot;: &quot;/home/nazar/projects/chat&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;PostCSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.standard&quot;: &quot;&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;settings.javascript.linters.eslint&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editing.templates&quot;,
     &quot;ts.external.directory.path&quot;: &quot;/home/nazar/projects/chat/node_modules/typescript/lib&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -55,6 +82,13 @@
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/app/@message/message" />
+      <recent name="$PROJECT_DIR$/src/app/@message" />
+      <recent name="$PROJECT_DIR$/src/app/@message/nessage" />
+      <recent name="$PROJECT_DIR$/src/app" />
+      <recent name="$PROJECT_DIR$/src/app/@massages" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -80,11 +114,27 @@
       <workItem from="1725888695574" duration="2686000" />
       <workItem from="1725949041525" duration="9000" />
       <workItem from="1725967633362" duration="1583000" />
-      <workItem from="1725969244566" duration="1141000" />
+      <workItem from="1725969244566" duration="4382000" />
+      <workItem from="1726043004705" duration="544000" />
+      <workItem from="1726043562519" duration="905000" />
+      <workItem from="1726047237293" duration="2173000" />
+      <workItem from="1726054403225" duration="2928000" />
+      <workItem from="1726057351485" duration="19000" />
+      <workItem from="1726057381689" duration="5795000" />
+      <workItem from="1726128195768" duration="5000" />
+      <workItem from="1726130354210" duration="2333000" />
+      <workItem from="1726139211383" duration="636000" />
+      <workItem from="1726140142188" duration="91000" />
+      <workItem from="1726140630883" duration="2722000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+    <option name="exactExcludedFiles">
+      <list>
+        <option value="$PROJECT_DIR$/tailwind.config.js" />
+      </list>
+    </option>
   </component>
 </project>

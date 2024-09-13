@@ -1,0 +1,34 @@
+{
+  "chats": [
+    {
+      "id": "9832745",
+      "image": "https://picsum.photos/150?random=1",
+      "username": "Olha",
+      "lastMessage": "Just finished the project!"
+    },
+    {
+      "id": "7265493",
+      "image": "https://picsum.photos/150?random=2",
+      "username": "Mykola",
+      "lastMessage": "Are we meeting tomorrow?"
+    },
+    {
+      "id": "1358937",
+      "image": "https://picsum.photos/150?random=3",
+      "username": "Ivanka",
+      "lastMessage": "Let’s grab some coffee."
+    },
+    {
+      "id": "7843921",
+      "image": "https://picsum.photos/150?random=4",
+      "username": "Andriy",
+      "lastMessage": "I’ll send you the documents shortly."
+    },
+    {
+      "id": "8921345",
+      "image": "https://picsum.photos/150?random=5",
+      "username": "Daria",
+      "lastMessage": "Can't wait for the weekend!"
+    }
+  ]
+}

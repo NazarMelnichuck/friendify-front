@@ -62,6 +62,8 @@ const overwrittenAirbnbRules = {
 	"react/ jsx-boolean-value": [0],
 	"quote-props": [0],
 	"@typescript-eslint/no-use-before-define": [0],
+	"no-empty-pattern": [0],
+	"object-curly-spacing": ["warn", "always"],
 };
 
 const temporarilyDisabled = {
