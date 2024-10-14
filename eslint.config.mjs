@@ -46,6 +46,12 @@ const overwrittenAirbnbRules = {
 			"prop": "ignore"
 		}
 	],
+	"react/jsx-tag-spacing": [
+		1,
+		{
+			beforeSelfClosing: "always",
+		},
+	],
 	"react-hooks/exhaustive-deps": [0],
 	"no-new": [0],
 	"react/jsx-one-expression-per-line": [0],

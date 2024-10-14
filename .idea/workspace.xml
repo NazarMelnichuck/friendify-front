@@ -5,12 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2ff9a4e3-b1d5-48e7-83c3-408672637a23" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/(app)/users/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/feature/follow-button/api/use-follow-api.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/feature/follow-button/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/feature/follow-button/ui/follow-button.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/api/use-get-users-api.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/model/types.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/ui/components/item.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/ui/users-list.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/feature/sign-in/api/use-sign-in-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/feature/sign-in/api/use-sign-in-api.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/api/axios-instance.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/api/axios-instance.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eslint.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/eslint.config.mjs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,8 +27,8 @@
       <list>
         <option value="PostCSS File" />
         <option value="tsconfig.json" />
-        <option value="TypeScript JSX File" />
         <option value="TypeScript File" />
+        <option value="TypeScript JSX File" />
       </list>
     </option>
   </component>
@@ -136,7 +141,7 @@
       <workItem from="1728893876168" duration="8971000" />
       <workItem from="1728906176942" duration="41000" />
       <workItem from="1728906230338" duration="13000" />
-      <workItem from="1728906308416" duration="4613000" />
+      <workItem from="1728906308416" duration="8880000" />
     </task>
     <servers />
   </component>

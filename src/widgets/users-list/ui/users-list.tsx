@@ -1,0 +1,22 @@
+"use client";
+
+import { FC } from "react";
+import { useGetUsersApi } from "@/widgets/users-list/api/use-get-users-api";
+import { Item } from "@/widgets/users-list/ui/components/item";
+
+type Props = {};
+
+export const UsersList: FC<Props> = ({}) => {
+	const { data } = useGetUsersApi();
+
+	return (
+		<div className="flex flex-col gap-4 h-full overflow-y-auto">
+			{data?.data.items.map((user) => (
+				<Item
+					data={user}
+					key={user.id}
+				/>
+			))}
+		</div>
+	);
+};
