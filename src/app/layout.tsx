@@ -23,10 +23,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
 	children,
-	message
 }: Readonly<{
     children: React.ReactNode;
-	message: React.ReactNode
 }>) {
 	return (
 		<html lang="en">
@@ -36,7 +34,7 @@ export default function RootLayout({
 				<Providers>
 					<div className="grid grid-cols-[minmax(300px,_1fr)_minmax(500px,_1fr)]">
 						<ChatList/>
-						{message}
+						{children}
 					</div>
 				</Providers>
 			</body>

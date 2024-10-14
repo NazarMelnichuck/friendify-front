@@ -5,15 +5,16 @@ import { cn } from "@/shared/lib/utils";
 
 type Props = {
     data: ChatListItemType,
-    isOpen?: boolean
+    isOpen: boolean
 };
 
 export const ChatItem: FC<Props> = ({ data: { id, username, image, lastMessage }, isOpen }) => {
 	return (
 		<Link
 			href={`/messages/${id}`}
-			className={cn("flex gap-4 bg-blue-200/30 p-3 rounded-3xl hover:bg-blue-400/50 transition-all duration-200", {
-				"bg-blue-900": isOpen
+			className={cn("flex gap-4 bg-blue-200/30 p-3 rounded-3xl transition-all duration-200", {
+				"bg-blue-500/40": isOpen,
+				"hover:bg-blue-400/50": !isOpen
 			})}
 		>
 			<img

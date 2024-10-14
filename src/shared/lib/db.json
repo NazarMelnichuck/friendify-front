@@ -1,34 +1,127 @@
-{
-  "chats": [
-    {
-      "id": "9832745",
-      "image": "https://picsum.photos/150?random=1",
-      "username": "Olha",
-      "lastMessage": "Just finished the project!"
-    },
-    {
-      "id": "7265493",
-      "image": "https://picsum.photos/150?random=2",
-      "username": "Mykola",
-      "lastMessage": "Are we meeting tomorrow?"
-    },
-    {
-      "id": "1358937",
-      "image": "https://picsum.photos/150?random=3",
-      "username": "Ivanka",
-      "lastMessage": "Let’s grab some coffee."
-    },
-    {
-      "id": "7843921",
-      "image": "https://picsum.photos/150?random=4",
-      "username": "Andriy",
-      "lastMessage": "I’ll send you the documents shortly."
-    },
-    {
-      "id": "8921345",
-      "image": "https://picsum.photos/150?random=5",
-      "username": "Daria",
-      "lastMessage": "Can't wait for the weekend!"
-    }
-  ]
-}
+[
+  {
+    "id": "9832745",
+    "name": "Olha",
+    "image": "https://picsum.photos/150?random=5",
+    "messages": [
+      {
+        "id": "1",
+        "text": "Hey, how are you?",
+        "isSelf": true
+      },
+      {
+        "id": "2",
+        "text": "I'm good, thank you!",
+        "isSelf": false
+      },
+      {
+        "id": "3",
+        "text": "Just finished the project!",
+        "isSelf": true
+      },
+      {
+        "id": 4,
+        "text": "123",
+        "isSelf": true
+      },
+      {
+        "id": 5,
+        "text": "123",
+        "isSelf": true
+      },
+      {
+        "id": 6,
+        "text": "123й23",
+        "isSelf": true
+      },
+      {
+        "id": 7,
+        "text": "іваіва",
+        "isSelf": true
+      },
+      {
+        "id": 8,
+        "text": "ку",
+        "isSelf": true
+      },
+      {
+        "id": 9,
+        "text": "іва",
+        "isSelf": true
+      },
+      {
+        "id": 10,
+        "text": "sdfsdf sf sdf ",
+        "isSelf": true
+      }
+    ]
+  },
+  {
+    "id": "7265493",
+    "name": "Mykola",
+    "image": "https://picsum.photos/150?random=5",
+    "messages": [
+      {
+        "id": "1",
+        "text": "Are we meeting tomorrow?",
+        "isSelf": true
+      },
+      {
+        "id": "2",
+        "text": "Yes, at 10 am.",
+        "isSelf": false
+      }
+    ]
+  },
+  {
+    "id": "1358937",
+    "name": "Ivanka",
+    "image": "https://picsum.photos/150?random=5",
+    "messages": [
+      {
+        "id": "1",
+        "text": "Let’s grab some coffee.",
+        "isSelf": true
+      },
+      {
+        "id": "2",
+        "text": "Sure, when?",
+        "isSelf": false
+      }
+    ]
+  },
+  {
+    "id": "7843921",
+    "name": "Andriy",
+    "image": "https://picsum.photos/150?random=5",
+    "messages": [
+      {
+        "id": "1",
+        "text": "I’ll send you the documents shortly.",
+        "isSelf": true
+      },
+      {
+        "id": "2",
+        "text": "Great, thank you!",
+        "isSelf": false
+      }
+    ]
+  },
+  {
+    "id": "8921345",
+    "name": "Daria",
+    "image": "https://picsum.photos/150?random=5",
+    "messages": [
+      {
+        "id": "1",
+        "text": "Can't wait for the weekend!",
+        "isSelf": true
+      },
+      {
+        "id": "2",
+        "text": "Me too!",
+        "isSelf": false
+      }
+    ]
+  }
+]

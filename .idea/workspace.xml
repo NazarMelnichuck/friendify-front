@@ -5,34 +5,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2ff9a4e3-b1d5-48e7-83c3-408672637a23" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/app/@message/messages/[chat_id]/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/app/page Test.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/entities/chat-item/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/entities/chat-item/ui/chat-item.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/shared/api/axios-instance.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/shared/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/shared/lib/db.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/shared/lib/providers.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/shared/styles/globals.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/api/types.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/ui/chat-list.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/chat-list/ui/chat.module.scss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/massages/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/massages/ui/messages.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.eslintrc.json" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/entities/massage-item/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/entities/massage-item/ui/item.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/feature/send-massage/api/use-send-api.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/feature/send-massage/model/type.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/feature/send-massage/ui/massage-input.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/massages/api/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/massages/api/useGetMessagesApi.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/widgets/massages/model/types.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/eslint.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/eslint.config.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/postcss.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/postcss.config.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/@message/messages/[chat_id]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/messages/[chat_id]/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tailwind.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/tailwind.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page Test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/chat-item/ui/chat-item.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/chat-item/ui/chat-item.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/lib/db.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/lib/db.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/widgets/chat-list/ui/chat-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/chat-list/ui/chat-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/widgets/massages/ui/messages.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/massages/ui/messages.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,8 +37,8 @@
       <list>
         <option value="PostCSS File" />
         <option value="tsconfig.json" />
-        <option value="TypeScript File" />
         <option value="TypeScript JSX File" />
+        <option value="TypeScript File" />
       </list>
     </option>
   </component>
@@ -66,8 +59,8 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;18.19.1&quot;,
-    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;18.19.50&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/nazar/projects/chat&quot;,
+    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;18.19.54&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/nazar/projects/fiberlink&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;PostCSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
@@ -84,17 +77,17 @@
       <recent name="$PROJECT_DIR$" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/app" />
+      <recent name="$PROJECT_DIR$/src/app/test/[id]" />
       <recent name="$PROJECT_DIR$/src/app/@message/message" />
       <recent name="$PROJECT_DIR$/src/app/@message" />
       <recent name="$PROJECT_DIR$/src/app/@message/nessage" />
-      <recent name="$PROJECT_DIR$/src/app" />
-      <recent name="$PROJECT_DIR$/src/app/@massages" />
     </key>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-7c0b70fcd90d-JavaScript-WS-242.21829.149" />
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-WS-242.22855.79" />
       </set>
     </attachedChunks>
   </component>
@@ -126,15 +119,14 @@
       <workItem from="1726139211383" duration="636000" />
       <workItem from="1726140142188" duration="91000" />
       <workItem from="1726140630883" duration="2722000" />
+      <workItem from="1727158738131" duration="4895000" />
+      <workItem from="1727679899548" duration="11062000" />
+      <workItem from="1727784126639" duration="4192000" />
+      <workItem from="1728045313940" duration="260000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-    <option name="exactExcludedFiles">
-      <list>
-        <option value="$PROJECT_DIR$/tailwind.config.js" />
-      </list>
-    </option>
   </component>
 </project>
