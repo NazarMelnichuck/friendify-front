@@ -5,22 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2ff9a4e3-b1d5-48e7-83c3-408672637a23" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/feature/sign-in/api/use-sign-in-api.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/feature/sign-in/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/feature/sign-in/model/types.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/feature/sign-in/ui/sign-in-form.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/shared/ui/forms/form-input.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/eslint.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/eslint.config.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/login/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/login/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/button.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/input.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/input.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tailwind.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/tailwind.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/yarn.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/feature/sign-in/api/use-sign-in-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/feature/sign-in/api/use-sign-in-api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/api/axios-instance.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/api/axios-instance.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -146,7 +135,7 @@
       <workItem from="1728893876168" duration="8971000" />
       <workItem from="1728906176942" duration="41000" />
       <workItem from="1728906230338" duration="13000" />
-      <workItem from="1728906308416" duration="2345000" />
+      <workItem from="1728906308416" duration="4413000" />
     </task>
     <servers />
   </component>

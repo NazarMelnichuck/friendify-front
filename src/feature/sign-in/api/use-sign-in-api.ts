@@ -8,11 +8,15 @@ export const useSignInApi = () => {
 			try {
 				return await $axios.post("auth/login", {
 					email,
-					password
+					password,
+					rememberMe: true,
 				});
 			} catch (error) {
 				console.error(error);
 			}
 		},
+		onSuccess: (response) => {
+			localStorage.setItem("token", response?.data.data.token);
+		}
 	})
 };

@@ -8,6 +8,12 @@ export const $axios = axios.create({
 });
 
 $axios.interceptors.request.use((config) => {
+	const token = localStorage.getItem("token");
+	
+	if (token) {
+		config.headers.set("Authorization", `Bearer ${token}`)
+	}
+
 	return config;
 });
 
