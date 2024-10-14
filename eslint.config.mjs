@@ -19,6 +19,10 @@ const overwrittenAirbnbRules = {
 	"react/prop-types": [0],
 	"react/require-default-props": [0],
 	"react/jsx-props-no-spreading": [0],
+	"react/jsx-props-no-multi-spaces": "error",
+	"react/jsx-first-prop-new-line": ["error", "multiline"],
+	"react/jsx-max-props-per-line": ["error", { "maximum": 1 }],
+	"react/jsx-closing-bracket-location": [2, "tag-aligned"],
 	"arrow-body-style": [0],
 	"import/prefer-default-export": [0],
 	"jsx-a11y/click-events-have-key-events": [0],
@@ -29,6 +33,18 @@ const overwrittenAirbnbRules = {
 		{
 			allowTypeImports: true,
 		},
+	],
+	"react/jsx-wrap-multilines": [
+		1,
+		{
+			"declaration": "parens",
+			"assignment": "parens",
+			"return": "parens",
+			"arrow": "parens",
+			"condition": "ignore",
+			"logical": "ignore",
+			"prop": "ignore"
+		}
 	],
 	"react-hooks/exhaustive-deps": [0],
 	"no-new": [0],
@@ -82,7 +98,7 @@ const temporarilyDisabled = {
 	eqeqeq: [0],
 	"no-mixed-spaces-and-tabs": [0],
 	"@typescript-eslint/indent:": [0],
-	"react/jsx-indent": [0]
+	"react/jsx-indent": [0],
 };
 
 export default [
