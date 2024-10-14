@@ -5,27 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2ff9a4e3-b1d5-48e7-83c3-408672637a23" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/entities/massage-item/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/entities/massage-item/ui/item.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/feature/send-massage/api/use-send-api.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/feature/send-massage/model/type.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/feature/send-massage/ui/massage-input.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/massages/api/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/massages/api/useGetMessagesApi.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/massages/model/types.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/(app)/layout.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/login/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/@message/messages/[chat_id]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/messages/[chat_id]/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/fonts/GeistMonoVF.woff" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/fonts/GeistVF.woff" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/page Test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/messages/[chat_id]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(app)/messages/[chat_id]/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(app)/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/entities/chat-item/ui/chat-item.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/chat-item/ui/chat-item.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/lib/db.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/lib/db.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/chat-list/api/chat-list-api.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/widgets/chat-list/ui/chat-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/chat-list/ui/chat-list.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/widgets/massages/ui/messages.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/massages/ui/messages.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,13 +25,38 @@
       <list>
         <option value="PostCSS File" />
         <option value="tsconfig.json" />
-        <option value="TypeScript JSX File" />
         <option value="TypeScript File" />
+        <option value="TypeScript JSX File" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitToolBoxStore">
+    <option name="recentBranches">
+      <RecentBranches>
+        <option name="branchesForRepo">
+          <list>
+            <RecentBranchesForRepo>
+              <option name="branches">
+                <list>
+                  <RecentBranch>
+                    <option name="branchName" value="develop" />
+                    <option name="lastUsedInstant" value="1728894479" />
+                  </RecentBranch>
+                  <RecentBranch>
+                    <option name="branchName" value="master" />
+                    <option name="lastUsedInstant" value="1728894478" />
+                  </RecentBranch>
+                </list>
+              </option>
+              <option name="repositoryRootUrl" value="file://$PROJECT_DIR$" />
+            </RecentBranchesForRepo>
+          </list>
+        </option>
+      </RecentBranches>
+    </option>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
@@ -54,34 +67,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;18.19.1&quot;,
-    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;18.19.54&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/nazar/projects/fiberlink&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;PostCSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.standard&quot;: &quot;&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editing.templates&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/home/nazar/projects/chat/node_modules/typescript/lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "develop",
+    "javascript.nodejs.core.library.configured.version": "18.19.1",
+    "javascript.nodejs.core.library.typings.version": "18.19.55",
+    "last_opened_file_path": "/home/nazar/projects/fiberlink",
+    "list.type.of.created.stylesheet": "PostCSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.standard": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.standard": "",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "editing.templates",
+    "ts.external.directory.path": "/home/nazar/projects/chat/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/app" />
+      <recent name="$PROJECT_DIR$/src/app/[app]" />
       <recent name="$PROJECT_DIR$/src/app/test/[id]" />
       <recent name="$PROJECT_DIR$/src/app/@message/message" />
       <recent name="$PROJECT_DIR$/src/app/@message" />
-      <recent name="$PROJECT_DIR$/src/app/@message/nessage" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -123,6 +136,7 @@
       <workItem from="1727679899548" duration="11062000" />
       <workItem from="1727784126639" duration="4192000" />
       <workItem from="1728045313940" duration="260000" />
+      <workItem from="1728893876168" duration="1297000" />
     </task>
     <servers />
   </component>
