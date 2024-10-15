@@ -5,15 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2ff9a4e3-b1d5-48e7-83c3-408672637a23" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/widgets/friends-list/api/use-friends-list.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(app)/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(app)/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/feature/follow-button/api/use-follow-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/feature/follow-button/api/use-follow-api.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/feature/follow-button/api/use-unfollow-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/feature/follow-button/api/use-unfollow-api.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/feature/follow-button/ui/follow-button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/feature/follow-button/ui/follow-button.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/widgets/chat-list/ui/chat.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/styles/app-layout.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/widgets/users-list/ui/components/item.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/user-item/ui/item.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/widgets/users-list/ui/users-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/users-list/ui/users-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/feature/send-massage/ui/massage-input.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/feature/send-massage/ui/massage-input.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/widgets/massages/api/useGetMessagesApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/massages/api/useGetMessagesApi.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/widgets/massages/ui/messages.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/massages/ui/messages.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

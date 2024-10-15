@@ -13,26 +13,26 @@ type Props = {
 export const Messages: FC<Props> = ({}) => {
 	const { chat_id } = useParams<{chat_id: string}>()
 
-	const { data } = useGetMessagesApi(chat_id)
+	useGetMessagesApi(chat_id)
 
 	return (
 		<div className="flex flex-col bg-blue-900/40 h-dvh">
 			<div className="w-full p-3 bg-blue-950/80">
-				<span className="text-[24px] text-white">{data?.data.name}</span>
+				{/*<span className="text-[24px] text-white">{data?.data.name}</span>*/}
 			</div>
 			<div className="flex flex-col-reverse flex-grow p-5">
 				<div className="flex flex-col gap-2">
-					{data?.data.messages.map((item) => (
-						<MassageItem
-							image={data.data.image}
-							isSelf={item.isSelf}
-							text={item.text}
-							key={item.id}
-						/>
-					))}
+					{/*{data?.data.messages.map((item) => (*/}
+					{/*	<MassageItem*/}
+					{/*		image={data.data.image}*/}
+					{/*		isSelf={item.isSelf}*/}
+					{/*		text={item.text}*/}
+					{/*		key={item.id}*/}
+					{/*	/>*/}
+					{/*))}*/}
 				</div>
 			</div>
-			<MassageInput chat_id={chat_id}/>
+			<MassageInput chat_id={chat_id} />
 		</div>
 	);
 };
