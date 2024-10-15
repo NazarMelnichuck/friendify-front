@@ -13,8 +13,6 @@ type Props = {
 export const FollowButton: FC<Props> = ({
 	userId, isFollowed
 }) => {
-	const [isFollow, setIsFollow] = useState(isFollowed)
-
 	const {
 		mutate: follow,
 		isSuccess: isFollowSuccess,
@@ -27,20 +25,8 @@ export const FollowButton: FC<Props> = ({
 		isLoading: isUnFollowLoading
 	} = useUnfollowApi();
 
-	useEffect(() => {
-		if (isFollowSuccess) {
-			setIsFollow(true)
-		}
-	}, [isFollowSuccess]);
-
-	useEffect(() => {
-		if (isUnFollowSuccess) {
-			setIsFollow(false)
-		}
-	}, [isUnFollowSuccess]);
-
 	const onClick = () => {
-		if (isFollow) {
+		if (isFollowed) {
 			unFollow(userId)
 		} else {
 			follow(userId)
@@ -52,7 +38,7 @@ export const FollowButton: FC<Props> = ({
 			onClick={onClick}
 			disabled={isFollowLoading || isUnFollowLoading}
 		>
-			{isFollow ? "Unfollow" : "Follow"}
+			{isFollowed ? "Unfollow" : "Follow"}
 		</Button>
 	);
 };

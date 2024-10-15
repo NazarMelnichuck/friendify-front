@@ -1,11 +1,19 @@
-import { useMutation } from "react-query";
+import { useMutation, useQueryClient } from "react-query";
 import { $axios } from "@/shared/api/axios-instance";
 
 export const useFollowApi = () => {
+	const queryClient = useQueryClient()
+	
 	return useMutation({
 		mutationKey: "follow",
 		mutationFn: async (userId: number) => {
 			return $axios.post(`/follow/${userId}`);
+		},
+		onSuccess: async () => {
+			await Promise.all([
+				queryClient.invalidateQueries({ queryKey: ["friends-list"] }),
+				queryClient.invalidateQueries({ queryKey: ["users-list"] })
+			]);
 		},
 	})
 };

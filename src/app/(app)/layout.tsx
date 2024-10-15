@@ -1,8 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
 import "@/shared/styles/globals.css";
+import AppLayout from "@/shared/styles/app-layout.module.scss";
 import { Providers } from "@/shared";
-import { ChatList } from "@/widgets/chat-list";
+import { FriendsList } from "@/widgets/friends-list";
 
 export const metadata: Metadata = {
 	title: "Create Next App",
@@ -21,7 +22,10 @@ export default function RootLayout({
 			>
 				<Providers>
 					<div className="grid grid-cols-[minmax(300px,_1fr)_minmax(500px,_1fr)]">
-						<ChatList/>
+						<div className={AppLayout.block}>
+							<h1 className={AppLayout.title}>Friends</h1>
+							<FriendsList />
+						</div>
 						{children}
 					</div>
 				</Providers>

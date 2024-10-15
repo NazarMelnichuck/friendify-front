@@ -2,7 +2,7 @@
 
 import { FC } from "react";
 import { useGetUsersApi } from "@/widgets/users-list/api/use-get-users-api";
-import { Item } from "@/widgets/users-list/ui/components/item";
+import { Item } from "@/entities/user-item/ui/item";
 
 type Props = {};
 
@@ -14,6 +14,7 @@ export const UsersList: FC<Props> = ({}) => {
 			{data?.data.items.map((user) => (
 				<Item
 					data={user}
+					color="darker"
 					key={user.id}
 				/>
 			))}
