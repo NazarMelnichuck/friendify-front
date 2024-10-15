@@ -5,17 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2ff9a4e3-b1d5-48e7-83c3-408672637a23" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/app/(app)/users/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/feature/follow-button/api/use-follow-api.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/feature/follow-button/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/feature/follow-button/ui/follow-button.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/api/use-get-users-api.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/model/types.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/ui/components/item.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/widgets/users-list/ui/users-list.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/feature/follow-button/api/use-unfollow-api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/eslint.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/eslint.config.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/feature/follow-button/api/use-follow-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/feature/follow-button/api/use-follow-api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/feature/follow-button/ui/follow-button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/feature/follow-button/ui/follow-button.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/api/axios-instance.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/api/axios-instance.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/widgets/users-list/model/types.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/users-list/model/types.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/widgets/users-list/ui/components/item.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/widgets/users-list/ui/components/item.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,26 +68,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
-    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;18.19.1&quot;,
-    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;18.19.55&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/nazar/projects/fiberlink&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;PostCSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.standard&quot;: &quot;&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editing.templates&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/home/nazar/projects/chat/node_modules/typescript/lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "develop",
+    "javascript.nodejs.core.library.configured.version": "18.19.1",
+    "javascript.nodejs.core.library.typings.version": "18.19.55",
+    "last_opened_file_path": "/home/nazar/projects/chat/src/feature/follow-button/api",
+    "list.type.of.created.stylesheet": "PostCSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.standard": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.standard": "",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "editing.templates",
+    "ts.external.directory.path": "/home/nazar/projects/chat/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/feature/follow-button/api" />
       <recent name="$PROJECT_DIR$" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -142,6 +142,7 @@
       <workItem from="1728906176942" duration="41000" />
       <workItem from="1728906230338" duration="13000" />
       <workItem from="1728906308416" duration="8880000" />
+      <workItem from="1728972833254" duration="3380000" />
     </task>
     <servers />
   </component>

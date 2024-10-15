@@ -21,7 +21,9 @@ const overwrittenAirbnbRules = {
 	"react/jsx-props-no-spreading": [0],
 	"react/jsx-props-no-multi-spaces": "error",
 	"react/jsx-first-prop-new-line": ["error", "multiline"],
-	"react/jsx-max-props-per-line": ["error", { "maximum": 1 }],
+	"react/jsx-max-props-per-line": ["error", {
+		"maximum": 1 
+	}],
 	"react/jsx-closing-bracket-location": [2, "tag-aligned"],
 	"arrow-body-style": [0],
 	"import/prefer-default-export": [0],

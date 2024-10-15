@@ -33,7 +33,8 @@ export const Item: FC<Props> = ({
 				</span>
 			</div>
 			<FollowButton
-				followed={followed}
+				userId={id}
+				isFollowed={followed}
 			/>
 		</div>
 	);
