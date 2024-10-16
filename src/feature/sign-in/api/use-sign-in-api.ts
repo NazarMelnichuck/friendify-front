@@ -1,22 +1,17 @@
 import { useMutation } from "react-query";
 import { $axios } from "@/shared/api/axios-instance";
-import { LoginForm } from "@/feature/sign-in/model/types";
+import { LoginForm, SignInResponse } from "@/feature/sign-in/model/types";
 
 export const useSignInApi = () => {
 	return useMutation({
 		mutationFn: async ({ email, password }: LoginForm) => {
-			try {
-				return await $axios.post("auth/login", {
-					email,
-					password,
-					rememberMe: true,
-				});
-			} catch (error) {
-				console.error(error);
-			}
+			return await $axios.post<SignInResponse>("api/auth/local", {
+				identifier: email,
+				password,
+			});
 		},
 		onSuccess: (response) => {
-			localStorage.setItem("token", response?.data.data.token);
+			if (response?.data.jwt) localStorage.setItem("token", response.data.jwt);
 		}
 	})
 };

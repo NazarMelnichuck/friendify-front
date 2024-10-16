@@ -1,10 +1,10 @@
-import axios, { AxiosError } from "axios";
+import axios from "axios";
+import { AxiosErrorType, ErrorResponse } from "@/shared/api/types";
 
 export const $axios = axios.create({
 	baseURL: `${process.env.NEXT_PUBLIC_API_URL}/`,
 	headers: {
 		"Content-Type": "application/json",
-		"API-KEY": process.env.NEXT_PUBLIC_API_KEY,
 	},
 });
 
@@ -22,7 +22,7 @@ $axios.interceptors.response.use(
 	(response) => {
 		return response;
 	},
-	(error: AxiosError) => {
-		return Promise.reject(error);
+	(error: AxiosErrorType) => {
+		return Promise.reject(error.response?.data as ErrorResponse);
 	}
 );

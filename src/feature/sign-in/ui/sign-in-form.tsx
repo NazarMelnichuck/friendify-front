@@ -9,22 +9,23 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { LoginForm, Schema } from "@/feature/sign-in/model/types";
 import { redirect } from "next/navigation";
+import { ErrorResponse } from "@/shared/api/types";
 
 export const SignInForm: FC = ({}) => {
 	const methods = useForm<LoginForm>({
 		resolver: zodResolver(Schema),
 	})
 
-	const { mutate, data, isLoading, isSuccess } = useSignInApi()
+	const { mutate, isLoading, status, isError, error } = useSignInApi()
 
 	useEffect(() => {
-		if (isSuccess) redirect("/")
-	}, [isSuccess]);
+		if (status === "success") redirect("/")
+	}, [status]);
 
 	const singIn = (data: LoginForm) => {
 		mutate(data)
 	}
-	
+
 	return (
 		<FormProvider {...methods}>
 			<form
@@ -47,8 +48,11 @@ export const SignInForm: FC = ({}) => {
 					Sign In
 				</Button>
 			</form>
-			{data?.data.messages &&
-				<span className="text-error">{data?.data.messages[0]}</span>
+			{
+				isError &&
+				<span className="text-error">
+					{(error as ErrorResponse).error.message}
+				</span>
 			}
 		</FormProvider>
 	);
