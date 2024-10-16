@@ -1,17 +1,17 @@
 export type User = {
-    id: number,
-    name: string,
-    photos: {
-        small: string | null,
-        large: string | null
-    }
-    followed: boolean,
-    status: string | null,
-    uniqueUrlName: string | null
-}
+    id: number;
+    username: string;
+    image: ImageType;
+    email: string;
+    userStatus: string;
+    provider: string;
+    confirmed: boolean;
+    blocked: boolean;
+    createdAt: string;
+    updatedAt: string;
+    publishedAt: string;
+    locale: string | null;
+    documentId: string;
+};
 
-export type UsersListResponse = {
-    error: string | null,
-    items: User[],
-    totalCount: number,
-}
+export type UsersListResponse = User[];

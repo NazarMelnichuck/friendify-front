@@ -11,7 +11,7 @@ export const UsersList: FC<Props> = ({}) => {
 
 	return (
 		<div className="flex flex-col gap-4 h-full overflow-y-auto">
-			{data?.data.items.map((user) => (
+			{data?.data.map((user) => (
 				<Item
 					data={user}
 					color="darker"
