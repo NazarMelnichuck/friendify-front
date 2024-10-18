@@ -5,13 +5,20 @@ import { UserItem } from "@/entities/user-item";
 import { useFriendsList } from "@/widgets/friends-list/api/use-friends-list";
 
 export const FriendsList: FC = ({}) => {
-	const { data } = useFriendsList()
-	
-	return data?.data.items.map((user) => (
-		<UserItem
-			key={user.id}
-			data={user}
-			color="lighter"
-		/>
-	));
+	const {
+		data: friendsListData,
+	} = useFriendsList()
+
+	return (<>
+		<div>friends list</div>
+		{
+			friendsListData?.data.data.map((user) => (
+				<UserItem
+					key={user.id}
+					data={user}
+					color="lighter"
+				/>
+			))
+		}
+	</>)
 };

@@ -5,7 +5,7 @@ import { LoginForm, SignInResponse } from "@/feature/sign-in/model/types";
 export const useSignInApi = () => {
 	return useMutation({
 		mutationFn: async ({ email, password }: LoginForm) => {
-			return await $axios.post<SignInResponse>("api/auth/local", {
+			return await $axios.post<SignInResponse>("auth/local", {
 				identifier: email,
 				password,
 			});

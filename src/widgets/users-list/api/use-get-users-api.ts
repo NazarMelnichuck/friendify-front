@@ -6,7 +6,7 @@ export const useGetUsersApi = () => {
 	return useQuery({
 		queryKey: ["users-list"],
 		queryFn: async () => {
-			return await $axios.get<UsersListResponse>("api/users", {
+			return await $axios.get<UsersListResponse>("users", {
 				params: {
 					populate: [
 						"image"

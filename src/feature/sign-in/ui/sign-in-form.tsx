@@ -23,6 +23,7 @@ export const SignInForm: FC = ({}) => {
 	}, [status]);
 
 	const singIn = (data: LoginForm) => {
+		console.log(data)
 		mutate(data)
 	}
 
@@ -48,12 +49,12 @@ export const SignInForm: FC = ({}) => {
 					Sign In
 				</Button>
 			</form>
-			{
-				isError &&
-				<span className="text-error">
-					{(error as ErrorResponse).error.message}
-				</span>
-			}
+			{/*{*/}
+			{/*	isError &&*/}
+			{/*	<span className="text-error">*/}
+			{/*		{(error as ErrorResponse).error.message}*/}
+			{/*	</span>*/}
+			{/*}*/}
 		</FormProvider>
 	);
 };

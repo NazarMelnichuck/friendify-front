@@ -1,32 +1,28 @@
-import {
-	FC, useEffect, useState 
-} from "react";
+import { FC } from "react";
 import { Button } from "@/shared";
 import { useFollowApi } from "@/feature/follow-button/api/use-follow-api";
 import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api";
 
 type Props = {
 	userId: number,
-    isFollowed: boolean
+	isFriend: boolean
 };
 
 export const FollowButton: FC<Props> = ({
-	userId, isFollowed
+	userId, isFriend
 }) => {
 	const {
 		mutate: follow,
-		isSuccess: isFollowSuccess,
 		isLoading: isFollowLoading
 	} = useFollowApi();
 
 	const {
 		mutate: unFollow,
-		isSuccess: isUnFollowSuccess,
 		isLoading: isUnFollowLoading
 	} = useUnfollowApi();
 
 	const onClick = () => {
-		if (isFollowed) {
+		if (isFriend) {
 			unFollow(userId)
 		} else {
 			follow(userId)
@@ -38,7 +34,7 @@ export const FollowButton: FC<Props> = ({
 			onClick={onClick}
 			disabled={isFollowLoading || isUnFollowLoading}
 		>
-			{isFollowed ? "Unfollow" : "Follow"}
+			{isFriend ? "Unfollow" : "Follow"}
 		</Button>
 	);
 };

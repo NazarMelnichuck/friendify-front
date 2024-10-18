@@ -4,6 +4,7 @@ export type User = {
     image: ImageType;
     email: string;
     userStatus: string;
+    isFriend: boolean;
     provider: string;
     confirmed: boolean;
     blocked: boolean;

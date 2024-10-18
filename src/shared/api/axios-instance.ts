@@ -1,8 +1,9 @@
 import axios from "axios";
+import qs from "qs";
 import { AxiosErrorType, ErrorResponse } from "@/shared/api/types";
 
 export const $axios = axios.create({
-	baseURL: `${process.env.NEXT_PUBLIC_API_URL}/`,
+	baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api/`,
 	headers: {
 		"Content-Type": "application/json",
 	},

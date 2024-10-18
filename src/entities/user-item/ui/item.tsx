@@ -16,9 +16,11 @@ export const Item: FC<Props> = ({
 		username,
 		image,
 		userStatus,
+		isFriend
 	},
 	color = "lighter"
 }) => {
+
 	return (
 		<div
 			className={cn("flex items-center gap-4 p-3 rounded-md transition-all duration-200", {
@@ -40,10 +42,10 @@ export const Item: FC<Props> = ({
 				</span>
 			</div>
 			<Link href={`/messages/${id}`}>Message</Link>
-			{/*<FollowButton*/}
-			{/*	userId={id}*/}
-			{/*	isFollowed={followed}*/}
-			{/*/>*/}
+			<FollowButton
+				userId={id}
+				isFriend={isFriend}
+			/>
 		</div>
 	);
 };
