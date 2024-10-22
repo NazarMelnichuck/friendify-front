@@ -7,7 +7,9 @@ export const useFollowApi = () => {
 	return useMutation({
 		mutationKey: "follow",
 		mutationFn: async (userId: number) => {
-			return $axios.post(`/follow/${userId}`);
+			return $axios.post("/friends", {
+				friendId: userId
+			});
 		},
 		onSuccess: async () => {
 			await Promise.all([

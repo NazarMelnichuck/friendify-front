@@ -7,7 +7,7 @@ export const useUnfollowApi = () => {
 	return useMutation({
 		mutationKey: "unFollow",
 		mutationFn: async (userId: number) => {
-			return $axios.delete(`/follow/${userId}`);
+			return $axios.delete(`/friends/${userId}`);
 		},
 		onSuccess: async () => {
 			await Promise.all([
