@@ -7,11 +7,13 @@ import { Item } from "@/entities/user-item/ui/item";
 type Props = {};
 
 export const UsersList: FC<Props> = ({}) => {
-	const { data } = useGetUsersApi();
+	const {
+		data: usersData
+	} = useGetUsersApi();
 
 	return (
 		<div className="flex flex-col gap-4 h-full overflow-y-auto">
-			{data?.data.map((user) => (
+			{usersData?.data.data.map((user) => (
 				<Item
 					data={user}
 					color="darker"

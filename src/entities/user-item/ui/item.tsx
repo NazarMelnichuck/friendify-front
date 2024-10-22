@@ -15,8 +15,7 @@ export const Item: FC<Props> = ({
 		id,
 		username,
 		image,
-		userStatus,
-		isFriend
+		email
 	},
 	color = "lighter"
 }) => {
@@ -30,22 +29,19 @@ export const Item: FC<Props> = ({
 		>
 			<StrapiImage
 				className="size-12"
-				src={image.url || "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"}
+				src={image || "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"}
 				alt={username}
 			/>
 			<div className="flex flex-col mr-auto">
 				<span className="text-[20px] font-bold">
 					{username}
 				</span>
-				<span>
-					{userStatus}
-				</span>
 			</div>
 			<Link href={`/messages/${id}`}>Message</Link>
-			<FollowButton
-				userId={id}
-				isFriend={isFriend}
-			/>
+			{/*<FollowButton*/}
+			{/*	userId={id}*/}
+			{/*	isFriend={isFriend}*/}
+			{/*/>*/}
 		</div>
 	);
 };

@@ -16,4 +16,3 @@ export type SignInResponse = {
 		image: string | null;
 	}
 }
-
