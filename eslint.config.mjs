@@ -11,7 +11,7 @@ const overwrittenAirbnbRules = {
 	"import/order": [0],
 	"react/react-in-jsx-scope": [0],
 	"@/quotes": [2, "double"],
-	"@/indent": [2, "tab"],
+	"indent": [1, "tab", { "SwitchCase": 1 }],
 	"no-tabs": [0],
 	"react/jsx-indent-props": [2, "tab"],
 	"react/jsx-indent": [2, "tab"],

@@ -15,7 +15,8 @@ export const Item: FC<Props> = ({
 		id,
 		username,
 		image,
-		email
+		email,
+		friend_status
 	},
 	color = "lighter"
 }) => {
@@ -38,10 +39,10 @@ export const Item: FC<Props> = ({
 				</span>
 			</div>
 			<Link href={`/messages/${id}`}>Message</Link>
-			{/*<FollowButton*/}
-			{/*	userId={id}*/}
-			{/*	isFriend={isFriend}*/}
-			{/*/>*/}
+			<FollowButton
+				userId={id}
+				friendStatus={friend_status}
+			/>
 		</div>
 	);
 };

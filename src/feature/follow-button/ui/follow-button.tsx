@@ -2,14 +2,15 @@ import { FC } from "react";
 import { Button } from "@/shared";
 import { useFollowApi } from "@/feature/follow-button/api/use-follow-api";
 import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api";
+import { FriendStatus } from "@/widgets/users-list/model/types";
 
 type Props = {
 	userId: number,
-	isFriend: boolean
+	friendStatus: FriendStatus
 };
 
 export const FollowButton: FC<Props> = ({
-	userId, isFriend
+	userId, friendStatus
 }) => {
 	const {
 		mutate: follow,
@@ -22,10 +23,23 @@ export const FollowButton: FC<Props> = ({
 	} = useUnfollowApi();
 
 	const onClick = () => {
-		if (isFriend) {
+		if (friendStatus === FriendStatus.FRIEND) {
 			unFollow(userId)
 		} else {
 			follow(userId)
+		}
+	}
+
+	const getButtonText = (friendStatus: FriendStatus) => {
+		switch (friendStatus) {
+			case FriendStatus.FRIEND:
+				return "Unfollow";
+			case FriendStatus.NOT_FRIEND:
+				return "Follow";
+			case FriendStatus.PENDING:
+				return "Pending";
+			default:
+				return null;
 		}
 	}
 
@@ -34,7 +48,7 @@ export const FollowButton: FC<Props> = ({
 			onClick={onClick}
 			disabled={isFollowLoading || isUnFollowLoading}
 		>
-			{isFriend ? "Unfollow" : "Follow"}
+			{getButtonText(friendStatus)}
 		</Button>
 	);
 };
