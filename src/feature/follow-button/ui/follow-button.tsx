@@ -2,11 +2,11 @@ import { FC } from "react";
 import { Button } from "@/shared";
 import { useFollowApi } from "@/feature/follow-button/api/use-follow-api";
 import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api";
-import { FriendStatus } from "@/widgets/users-list/model/types";
+import { friendStatus, FriendStatusValue } from "@/widgets/users-list/model/types";
 
 type Props = {
 	userId: number,
-	friendStatus: FriendStatus
+	friendStatus: friendStatus | null
 };
 
 export const FollowButton: FC<Props> = ({
@@ -23,32 +23,40 @@ export const FollowButton: FC<Props> = ({
 	} = useUnfollowApi();
 
 	const onClick = () => {
-		if (friendStatus === FriendStatus.FRIEND) {
+		if (friendStatus?.status === FriendStatusValue.FRIEND || friendStatus?.status === FriendStatusValue.PENDING) {
 			unFollow(userId)
-		} else {
+		}
+
+		if (friendStatus?.status === FriendStatusValue.NOT_FRIEND) {
 			follow(userId)
 		}
 	}
 
-	const getButtonText = (friendStatus: FriendStatus) => {
+	const getButtonText = (friendStatus: FriendStatusValue) => {
 		switch (friendStatus) {
-			case FriendStatus.FRIEND:
+			case FriendStatusValue.FRIEND:
 				return "Unfollow";
-			case FriendStatus.NOT_FRIEND:
+			case FriendStatusValue.NOT_FRIEND:
 				return "Follow";
-			case FriendStatus.PENDING:
-				return "Pending";
+			case FriendStatusValue.PENDING:
+				return "Cancel request";
 			default:
 				return null;
 		}
 	}
 
 	return (
-		<Button
-			onClick={onClick}
-			disabled={isFollowLoading || isUnFollowLoading}
-		>
-			{getButtonText(friendStatus)}
-		</Button>
+		friendStatus ? (
+			<Button
+				onClick={onClick}
+				disabled={isFollowLoading || isUnFollowLoading}
+			>
+				{getButtonText(friendStatus.status)}
+			</Button>
+		) : (
+			<Button >
+				{getButtonText(FriendStatusValue.NOT_FRIEND)}
+			</Button>
+		)
 	);
 };

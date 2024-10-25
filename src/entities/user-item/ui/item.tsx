@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { FC, ReactNode } from "react";
 import { User } from "@/widgets/users-list/model/types";
 import { Button, StrapiImage } from "@/shared";
 import { FollowButton } from "@/feature/follow-button";
@@ -8,6 +8,7 @@ import Link from "next/link";
 type Props = {
     data: User
 	color?: "darker" | "lighter"
+	followButton: ReactNode
 };
 
 export const Item: FC<Props> = ({
@@ -18,6 +19,7 @@ export const Item: FC<Props> = ({
 		email,
 		friend_status
 	},
+	followButton,
 	color = "lighter"
 }) => {
 
@@ -39,10 +41,7 @@ export const Item: FC<Props> = ({
 				</span>
 			</div>
 			<Link href={`/messages/${id}`}>Message</Link>
-			<FollowButton
-				userId={id}
-				friendStatus={friend_status}
-			/>
+			{followButton}
 		</div>
 	);
 };
