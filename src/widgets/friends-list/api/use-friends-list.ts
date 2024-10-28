@@ -6,7 +6,7 @@ export const useFriendsList = () => {
 	return useQuery({
 		queryKey: ["friends-list"],
 		queryFn: async () => {
-			return await $axios.get<FriendsListResponse>("friends");
+			return await $axios.get<FriendsListResponse>("friends/requests");
 		}
 	})
 };

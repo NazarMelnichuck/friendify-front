@@ -24,20 +24,22 @@ export const FollowButton: FC<Props> = ({
 
 	const onClick = () => {
 		if (friendStatus?.status === FriendStatusValue.FRIEND || friendStatus?.status === FriendStatusValue.PENDING) {
-			unFollow(userId)
+			unFollow(friendStatus.id)
 		}
 
-		if (friendStatus?.status === FriendStatusValue.NOT_FRIEND) {
+		if (!friendStatus) {
 			follow(userId)
 		}
 	}
 
-	const getButtonText = (friendStatus: FriendStatusValue) => {
-		switch (friendStatus) {
+	const getButtonText = (friendStatus: friendStatus | null) => {
+		if (!friendStatus) {
+			return "Follow";
+		}
+
+		switch (friendStatus.status) {
 			case FriendStatusValue.FRIEND:
 				return "Unfollow";
-			case FriendStatusValue.NOT_FRIEND:
-				return "Follow";
 			case FriendStatusValue.PENDING:
 				return "Cancel request";
 			default:
@@ -46,17 +48,11 @@ export const FollowButton: FC<Props> = ({
 	}
 
 	return (
-		friendStatus ? (
-			<Button
-				onClick={onClick}
-				disabled={isFollowLoading || isUnFollowLoading}
-			>
-				{getButtonText(friendStatus.status)}
-			</Button>
-		) : (
-			<Button >
-				{getButtonText(FriendStatusValue.NOT_FRIEND)}
-			</Button>
-		)
+		<Button
+			onClick={onClick}
+			disabled={isFollowLoading || isUnFollowLoading}
+		>
+			{getButtonText(friendStatus)}
+		</Button>
 	);
 };

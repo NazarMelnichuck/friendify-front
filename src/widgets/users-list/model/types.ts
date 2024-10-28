@@ -1,6 +1,5 @@
 export enum FriendStatusValue {
-    FRIEND = "friend",
-    NOT_FRIEND = "not_friend",
+    FRIEND = "accepted",
     PENDING = "pending",
 }
 

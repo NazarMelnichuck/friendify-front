@@ -10,22 +10,19 @@ export const FriendsList: FC = ({}) => {
 		data: friendsListData,
 	} = useFriendsList()
 
-	return (<>
-		<div>friends list</div>
-		{
-			friendsListData?.data.data.map((user) => (
-				<UserItem
-					key={user.id}
-					data={user}
-					color="lighter"
-					followButton={
-						<AcceptButton
-							userId={user.id}
-							friendStatus={user.friend_status}
-						/>
-					}
-				/>
-			))
-		}
-	</>)
+	return(
+		friendsListData?.data.data.map((user) => (
+			<UserItem
+				key={user.id}
+				data={user}
+				color="lighter"
+				followButton={
+					<AcceptButton
+						userId={user.id}
+						friendStatus={user.friend_status}
+					/>
+				}
+			/>
+		))
+	)
 };

@@ -4,6 +4,8 @@ import { useFollowApi } from "@/feature/follow-button/api/use-follow-api";
 import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api";
 import { friendStatus } from "@/widgets/users-list/model/types";
 import { Check, X } from "lucide-react";
+import { useAcceptFriendApi } from "@/feature/follow-button/api/use-accept-friend-api";
+import { useDismissFriendApi } from "@/feature/follow-button/api/use-dismiss-friend-api";
 
 type Props = {
 	userId: number,
@@ -13,16 +15,17 @@ type Props = {
 export const AcceptButton: FC<Props> = ({
 	userId, friendStatus
 }) => {
+	const { mutate: acceptApi } = useAcceptFriendApi()
+	const { mutate: dismissApi } = useDismissFriendApi()
 
 	return (
 		<div className="flex gap-2">
-			<button >
-				<X />
-			</button>
-			<button >
+			<button onClick={() => acceptApi(friendStatus?.id)}>
 				<Check />
 			</button>
+			<button onClick={() => dismissApi(friendStatus?.id)}>
+				<X />
+			</button>
 		</div>
-
 	);
 };
