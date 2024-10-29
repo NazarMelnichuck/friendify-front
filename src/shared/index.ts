@@ -7,4 +7,4 @@ export { FormInput } from "./ui/forms/form-input"
 
 // UI
 export { Button } from "./ui/button"
-export { StrapiImage } from "./ui/strapi-image"
+export { MenuComponent } from "./ui/menu"

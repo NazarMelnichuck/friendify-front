@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import "@/shared/styles/globals.css";
 import { Providers } from "@/shared";
 import { ChatList } from "@/widgets/chat-list";
+import "@mantine/core/styles.css";
+
 
 export const metadata = {
 	title: "Next.js",

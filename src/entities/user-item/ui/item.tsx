@@ -1,7 +1,5 @@
 import { FC, ReactNode } from "react";
 import { User } from "@/widgets/users-list/model/types";
-import { Button, StrapiImage } from "@/shared";
-import { FollowButton } from "@/feature/follow-button";
 import { cn } from "@/shared/lib/utils";
 import Link from "next/link";
 
@@ -30,7 +28,7 @@ export const Item: FC<Props> = ({
 				"bg-blue-300/40": color === "lighter",
 			})}
 		>
-			<StrapiImage
+			<img
 				className="size-12"
 				src={image || "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"}
 				alt={username}

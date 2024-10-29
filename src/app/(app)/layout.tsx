@@ -4,6 +4,8 @@ import "@/shared/styles/globals.css";
 import AppLayout from "@/shared/styles/app-layout.module.scss";
 import { Providers } from "@/shared";
 import { FriendsList } from "@/widgets/friends-list";
+import { Aside } from "@/widgets/aside";
+import { Header } from "@/widgets/header";
 
 export const metadata: Metadata = {
 	title: "Create Next App",
@@ -21,12 +23,12 @@ export default function RootLayout({
 				className={"antialiased"}
 			>
 				<Providers>
+					<Header />
 					<div className="grid grid-cols-[minmax(300px,_1fr)_minmax(500px,_1fr)]">
-						<div className={AppLayout.block}>
-							<h1 className={AppLayout.title}>Friends</h1>
-							<FriendsList />
-						</div>
-						{children}
+						<Aside />
+						<main>
+							{children}
+						</main>
 					</div>
 				</Providers>
 			</body>

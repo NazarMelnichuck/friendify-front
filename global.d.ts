@@ -1,11 +1,10 @@
-type ImageType = {
-    url: string;
-    alternativeText: string;
-    width: number;
-    height: number;
-};
+declare module "*.svg" {
+    import React from "react";
+    const SVG: React.VFC<React.SVGProps<SVGSVGElement>>;
+    export default SVG;
+}
 
-type Meta = {
+export type Meta = {
     current_page: number;
     from: number;
     last_page: number;
@@ -18,4 +17,11 @@ type Meta = {
         label: string;
         active: boolean;
     }[];
-}
+};
+
+export  type User = {
+    id: number;
+    username: string;
+    email: string;
+    image: string;
+};

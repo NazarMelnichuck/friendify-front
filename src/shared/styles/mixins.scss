@@ -1,0 +1,7 @@
+@mixin truncate {
+  overflow: hidden;
+
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
