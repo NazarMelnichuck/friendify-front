@@ -1,17 +1,24 @@
 import { FC } from "react";
 import { routes } from "@/shared/lib/routes";
-import Link from "next/link";
+
+import styles from "./style.module.scss";
+import { Block, NavLink } from "@/shared";
 
 export const Aside: FC = () => {
 	return (
-		<div>
-			<ul>
+		<Block
+			classNames={{
+				container: styles.container,
+			}}
+		>
+			<div className="sdf"></div>
+			<ul className={styles.links}>
 				{routes.map((route) => (
 					<li key={route.href}>
-						<Link href={route.href}>{route.label}</Link>
+						<NavLink href={route.href}>{route.label}</NavLink>
 					</li>
 				))}
 			</ul>
-		</div>
+		</Block>
 	);
 };

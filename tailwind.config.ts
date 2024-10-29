@@ -81,9 +81,7 @@ const config: Config = {
 				"shadow-4-7-2": "0 4px 7px 0 rgb(0 0 0 / 0.02)",
 			},
 			borderRadius: {
-				lg: "var(--radius)",
-				md: "calc(var(--radius) - 2px)",
-				sm: "calc(var(--radius) - 4px)"
+				"container": "20px",
 			}
 		}
 	},

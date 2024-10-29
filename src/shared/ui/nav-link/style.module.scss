@@ -1,0 +1,13 @@
+.link {
+	transition: all 0.2s;
+
+	@media (hover: hover) {
+		&:hover {
+			color: theme("colors.blue-600");
+		}
+	}
+}
+
+.link-primary {
+	color: theme("colors.blue-600");
+}

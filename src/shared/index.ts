@@ -8,3 +8,6 @@ export { FormInput } from "./ui/forms/form-input"
 // UI
 export { Button } from "./ui/button"
 export { MenuComponent } from "./ui/menu"
+export { NavLink } from "./ui/nav-link"
+
+export { Block } from "./ui/block"
