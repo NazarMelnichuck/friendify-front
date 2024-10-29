@@ -1,0 +1,14 @@
+/** @type {import('stylelint').Config} */
+export default {
+	extends: ["stylelint-config-standard", "stylelint-prettier/recommended"],
+	plugins: [
+		// "stylelint-order"
+	],
+	rules: {
+		// "declaration-empty-line-before": "never",
+		// "block-closing-brace-newline-before": "always",
+		// "declaration-block-semicolon-newline-after": "always",
+		// "declaration-block-semicolon-space-after": "always-single-line",
+		// "declaration-block-trailing-semicolon": "always",
+	},
+};
