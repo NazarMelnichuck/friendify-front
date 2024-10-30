@@ -1,12 +1,12 @@
-import globals from "globals";
-import js from "@eslint/js";
-import tseslint from "typescript-eslint";
-import pluginReact from "eslint-plugin-react";
-import airbnb from "eslint-config-airbnb";
-import airbnbHooks from "eslint-config-airbnb/hooks";
-import airbnbTypescript from "eslint-config-airbnb-typescript";
-import prettier from "eslint-plugin-prettier";
-import eslintConfigPrettier from "eslint-config-prettier";
+import globals from "globals"
+import js from "@eslint/js"
+import tseslint from "typescript-eslint"
+import pluginReact from "eslint-plugin-react"
+import airbnb from "eslint-config-airbnb"
+import airbnbHooks from "eslint-config-airbnb/hooks"
+import airbnbTypescript from "eslint-config-airbnb-typescript"
+import prettier from "eslint-plugin-prettier"
+import eslintConfigPrettier from "eslint-config-prettier"
 
 const overwrittenAirbnbRules = {
 	"import/order": [0],
@@ -92,7 +92,7 @@ const overwrittenAirbnbRules = {
 	"@typescript-eslint/no-use-before-define": [0],
 	"no-empty-pattern": [0],
 	"object-curly-spacing": ["warn", "always"],
-};
+}
 
 const temporarilyDisabled = {
 	"@typescript-eslint/no-unused-vars": [0],
@@ -111,7 +111,7 @@ const temporarilyDisabled = {
 	"no-mixed-spaces-and-tabs": [0],
 	"@typescript-eslint/indent:": [0],
 	"react/jsx-indent": [0],
-};
+}
 
 export default [
 	js.configs.recommended,
@@ -141,4 +141,4 @@ export default [
 		},
 	},
 	eslintConfigPrettier,
-];
+]

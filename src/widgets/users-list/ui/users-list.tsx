@@ -1,19 +1,17 @@
-"use client";
+"use client"
 
-import { FC } from "react";
-import { useGetUsersApi } from "@/widgets/users-list/api/use-get-users-api";
-import { Item } from "@/entities/user-item/ui/item";
-import { FollowButton } from "@/feature/follow-button";
+import { FC } from "react"
+import { useGetUsersApi } from "@/widgets/users-list/api/use-get-users-api"
+import { Item } from "@/entities/user-item/ui/item"
+import { FollowButton } from "@/feature/follow-button"
 
-type Props = {};
+type Props = {}
 
 export const UsersList: FC<Props> = ({}) => {
-	const {
-		data: usersData
-	} = useGetUsersApi();
+	const { data: usersData } = useGetUsersApi()
 
 	return (
-		<div className="flex flex-col gap-4 h-full overflow-y-auto">
+		<div className="flex flex-col gap-4">
 			{usersData?.data.data.map((user) => (
 				<Item
 					data={user}
@@ -28,5 +26,5 @@ export const UsersList: FC<Props> = ({}) => {
 				/>
 			))}
 		</div>
-	);
-};
+	)
+}

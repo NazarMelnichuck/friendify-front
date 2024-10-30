@@ -1,20 +1,20 @@
-import React, { FC } from "react";
-import { clsx } from "clsx";
+import React, { FC } from "react"
+import { clsx } from "clsx"
 
 type Props = {
-    children: React.ReactNode;
-    classNames?: {
-        root?: string;
-        container?: string;
-    };
-};
+	children: React.ReactNode
+	classNames?: {
+		root?: string
+		container?: string
+	}
+}
 
 export const Block: FC<Props> = ({ children, classNames }) => {
 	return (
 		<div className={clsx("p-5", classNames?.root)}>
-			<div className={clsx("bg-blue-50 p-5 rounded-container", classNames?.container)}>
+			<div className={clsx("bg-white p-5 rounded-container shadow-shadow-block", classNames?.container)}>
 				{children}
 			</div>
 		</div>
-	);
-};
+	)
+}

@@ -1,6 +1,6 @@
 /** @type {import('stylelint').Config} */
 export default {
-	extends: ["stylelint-config-standard", "stylelint-prettier/recommended"],
+	extends: ["stylelint-config-standard", "stylelint-prettier/recommended", "stylelint-config-tailwindcss"],
 	plugins: [
 		// "stylelint-order"
 	],
@@ -11,4 +11,4 @@ export default {
 		// "declaration-block-semicolon-space-after": "always-single-line",
 		// "declaration-block-trailing-semicolon": "always",
 	},
-};
+}

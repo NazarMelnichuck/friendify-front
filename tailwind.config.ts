@@ -1,10 +1,8 @@
-import type { Config } from "tailwindcss";
+import type { Config } from "tailwindcss"
 
 const config: Config = {
 	darkMode: ["class"],
-	content: [
-		"./src/**/*.{js,ts,jsx,tsx,mdx}",
-	],
+	content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
 	theme: {
 		screens: {
 			xs: "375px",
@@ -79,13 +77,15 @@ const config: Config = {
 			boxShadow: {
 				"shadow-4-10-5": "0 4px 10px 0 rgb(0 0 0 / 0.05)",
 				"shadow-4-7-2": "0 4px 7px 0 rgb(0 0 0 / 0.02)",
+				"shadow-back": "0 0px 5px 2px rgb(0 0 0 / 0.05)",
+				"shadow-block": "0 0px 10px 0px rgb(0 0 0 / 20%)",
 			},
 			borderRadius: {
-				"container": "20px",
-			}
-		}
+				container: "20px",
+			},
+		},
 	},
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	plugins: [require("tailwindcss-animate")],
-};
-export default config;
+}
+export default config
