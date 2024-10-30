@@ -1,4 +1,5 @@
 import React, { FC } from "react"
+import { Pagination } from "@mantine/core"
 
 type Props = {
 	children: React.ReactNode
@@ -6,9 +7,9 @@ type Props = {
 
 export const UsersBlock: FC<Props> = ({ children }) => {
 	return (
-		<div className="flex flex-col gap-5 h-full">
+		<div className="flex flex-col gap-5 h-full overflow-hidden">
 			<div className="flex flex-col gap-2 overflow-y-scroll">{children}</div>
-			<div>Pagination block</div>
+			<Pagination total={10} />
 		</div>
 	)
 }
