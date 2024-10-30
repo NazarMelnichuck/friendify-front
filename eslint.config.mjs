@@ -92,6 +92,7 @@ const overwrittenAirbnbRules = {
 	"@typescript-eslint/no-use-before-define": [0],
 	"no-empty-pattern": [0],
 	"object-curly-spacing": ["warn", "always"],
+	semi: [1, 0],
 }
 
 const temporarilyDisabled = {

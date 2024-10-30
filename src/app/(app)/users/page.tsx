@@ -4,7 +4,7 @@ type Props = {}
 
 export default function Users(props: Props) {
 	return (
-		<div className="bg-blue-200 p-4">
+		<div>
 			<UsersList />
 		</div>
 	)

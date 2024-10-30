@@ -11,11 +11,11 @@ export const UsersList: FC<Props> = ({}) => {
 	const { data: usersData } = useGetUsersApi()
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="flex flex-col gap-2">
 			{usersData?.data.data.map((user) => (
 				<Item
 					data={user}
-					color="darker"
+					color="lighter"
 					key={user.id}
 					followButton={
 						<FollowButton

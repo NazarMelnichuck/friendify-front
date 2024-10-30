@@ -1,31 +1,24 @@
-import { FC, ReactNode } from "react";
-import { User } from "@/widgets/users-list/model/types";
-import { cn } from "@/shared/lib/utils";
-import Link from "next/link";
+import { FC, ReactNode } from "react"
+import { User } from "@/widgets/users-list/model/types"
+import { cn } from "@/shared/lib/utils"
+import Link from "next/link"
 
 type Props = {
-    data: User
+	data: User
 	color?: "darker" | "lighter"
 	followButton: ReactNode
-};
+}
 
 export const Item: FC<Props> = ({
-	data: {
-		id,
-		username,
-		image,
-		email,
-		friend_status
-	},
+	data: { id, username, image, email, friend_status },
 	followButton,
-	color = "lighter"
+	color = "lighter",
 }) => {
-
 	return (
 		<div
-			className={cn("flex items-center gap-4 p-3 rounded-md transition-all duration-200", {
+			className={cn("flex items-center gap-4 p-3 shadow-shadow-back rounded-md transition-all duration-200", {
 				"bg-blue-900/90": color === "darker",
-				"bg-blue-300/40": color === "lighter",
+				"bg-white": color === "lighter",
 			})}
 		>
 			<img
@@ -34,12 +27,10 @@ export const Item: FC<Props> = ({
 				alt={username}
 			/>
 			<div className="flex flex-col mr-auto">
-				<span className="text-[20px] font-bold">
-					{username}
-				</span>
+				<span className="text-[20px] font-bold">{username}</span>
 			</div>
 			<Link href={`/messages/${id}`}>Message</Link>
 			{followButton}
 		</div>
-	);
-};
+	)
+}

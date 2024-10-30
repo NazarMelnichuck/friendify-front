@@ -8,10 +8,11 @@ type Props = {
 	href: string
 	variant?: "default" | "primary"
 	children: ReactNode
+	isCurrentPage?: boolean
 	className?: string
 }
 
-export const NavLink: FC<Props> = ({ href, children, variant = "default", className }) => {
+export const NavLink: FC<Props> = ({ href, children, variant = "default", isCurrentPage, className }) => {
 	return (
 		<Link
 			href={href}
@@ -20,6 +21,7 @@ export const NavLink: FC<Props> = ({ href, children, variant = "default", classN
 				{
 					[styles.link]: variant === "default",
 					[styles.primary]: variant === "primary",
+					[styles.active]: isCurrentPage,
 				},
 				className,
 			)}

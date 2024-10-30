@@ -3,6 +3,8 @@ import { routes } from "@/shared/lib/routes"
 
 import styles from "./style.module.scss"
 import { Block, NavLink } from "@/shared"
+import { UserMenu } from "@/feature/user-menu"
+import { LinksList } from "@/widgets/aside/ui/components/links-list"
 
 export const Aside: FC = () => {
 	return (
@@ -12,19 +14,8 @@ export const Aside: FC = () => {
 				container: styles.container,
 			}}
 		>
-			<ul className={styles.links}>
-				{routes.map((route) => (
-					<li key={route.href}>
-						<NavLink
-							href={route.href}
-							className="w-full"
-							variant="primary"
-						>
-							{route.label}
-						</NavLink>
-					</li>
-				))}
-			</ul>
+			<LinksList />
+			<UserMenu />
 		</Block>
 	)
 }
