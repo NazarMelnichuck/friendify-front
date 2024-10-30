@@ -1,16 +1,16 @@
-import { Meta, User } from "../../../../global";
+import { Meta, User } from "../../../../global"
 
 export enum FriendStatusValue {
-    FRIEND = "accepted",
-    PENDING = "pending",
+	FRIEND = "accepted",
+	PENDING = "pending",
 }
 
 export type friendStatus = {
-    id: number;
-    status: FriendStatusValue;
+	id: number
+	status: FriendStatusValue
 }
 
 export type UsersListResponse = {
-    data: User[] & { friend_status: friendStatus | null };
-    meta: Meta;
-};
+	data: User[]
+	meta: Meta
+}

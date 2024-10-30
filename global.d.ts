@@ -1,27 +1,30 @@
+import { friendStatus } from "@/widgets/users-list/model/types"
+
 declare module "*.svg" {
-    import React from "react";
-    const SVG: React.VFC<React.SVGProps<SVGSVGElement>>;
-    export default SVG;
+	import React from "react"
+	const SVG: React.VFC<React.SVGProps<SVGSVGElement>>
+	export default SVG
 }
 
 export type Meta = {
-    current_page: number;
-    from: number;
-    last_page: number;
-    path: string;
-    per_page: number;
-    to: number;
-    total: number;
-    links: {
-        url: string | null;
-        label: string;
-        active: boolean;
-    }[];
-};
+	current_page: number
+	from: number
+	last_page: number
+	path: string
+	per_page: number
+	to: number
+	total: number
+	links: {
+		url: string | null
+		label: string
+		active: boolean
+	}[]
+}
 
-export  type User = {
-    id: number;
-    username: string;
-    email: string;
-    image: string;
-};
+export type User = {
+	id: number
+	username: string
+	email: string
+	image: string
+	friend_status: friendStatus | null
+}

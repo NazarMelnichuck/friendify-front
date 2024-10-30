@@ -11,3 +11,4 @@ export { MenuComponent } from "./ui/menu"
 export { NavLink } from "./ui/nav-link"
 
 export { Block } from "./ui/block"
+export { UsersBlock } from "./ui/users-block"

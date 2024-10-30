@@ -3,9 +3,6 @@
 }
 
 .link {
-	background-color: theme("colors.blue-100");
-	padding: 10px 20px;
-	border-radius: theme("borderRadius.container");
 	transition: all 0.2s;
 
 	@media (hover: hover) {
@@ -26,6 +23,19 @@
 	@media (hover: hover) {
 		&:hover {
 			background-color: rgba(#bfdbfe, 0.7);
+		}
+	}
+}
+
+.light {
+	padding: 5px;
+	transition: all 0.2s;
+	border-radius: 5px;
+
+	@media (hover: hover) {
+		&:hover {
+			color: theme("colors.blue-600");
+			background-color: rgba(#bfdbfe, 0.5);
 		}
 	}
 }

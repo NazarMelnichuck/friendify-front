@@ -1,31 +1,32 @@
-import { FC } from "react";
-import { Button } from "@/shared";
-import { useFollowApi } from "@/feature/follow-button/api/use-follow-api";
-import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api";
-import { friendStatus } from "@/widgets/users-list/model/types";
-import { Check, X } from "lucide-react";
-import { useAcceptFriendApi } from "@/feature/follow-button/api/use-accept-friend-api";
-import { useDismissFriendApi } from "@/feature/follow-button/api/use-dismiss-friend-api";
+import { FC } from "react"
+import { Button } from "@/shared"
+import { useFollowApi } from "@/feature/follow-button/api/use-follow-api"
+import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api"
+import { friendStatus } from "@/widgets/users-list/model/types"
+import { Check, X } from "lucide-react"
+import { useAcceptFriendApi } from "@/feature/follow-button/api/use-accept-friend-api"
+import { useDismissFriendApi } from "@/feature/follow-button/api/use-dismiss-friend-api"
 
 type Props = {
-	userId: number,
+	userId: number
 	friendStatus: friendStatus | null
-};
+}
 
-export const AcceptButton: FC<Props> = ({
-	userId, friendStatus
-}) => {
+export const AcceptButton: FC<Props> = ({ userId, friendStatus }) => {
 	const { mutate: acceptApi } = useAcceptFriendApi()
 	const { mutate: dismissApi } = useDismissFriendApi()
 
 	return (
 		<div className="flex gap-2">
-			<button onClick={() => acceptApi(friendStatus?.id)}>
+			<Button onClick={() => acceptApi(friendStatus?.id)}>
 				<Check />
-			</button>
-			<button onClick={() => dismissApi(friendStatus?.id)}>
+			</Button>
+			<Button
+				variant="danger"
+				onClick={() => dismissApi(friendStatus?.id)}
+			>
 				<X />
-			</button>
+			</Button>
 		</div>
-	);
-};
+	)
+}

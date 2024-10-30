@@ -1,7 +1,9 @@
 import { FC, ReactNode } from "react"
-import { User } from "@/widgets/users-list/model/types"
 import { cn } from "@/shared/lib/utils"
 import Link from "next/link"
+import { Send } from "lucide-react"
+import { User } from "../../../../global"
+import { NavLink } from "@/shared"
 
 type Props = {
 	data: User
@@ -29,7 +31,14 @@ export const Item: FC<Props> = ({
 			<div className="flex flex-col mr-auto">
 				<span className="text-[20px] font-bold">{username}</span>
 			</div>
-			<Link href={`/messages/${id}`}>Message</Link>
+			{friend_status && friend_status.status === "accepted" && (
+				<NavLink
+					href={`/messages/${id}`}
+					variant="light"
+				>
+					<Send />
+				</NavLink>
+			)}
 			{followButton}
 		</div>
 	)

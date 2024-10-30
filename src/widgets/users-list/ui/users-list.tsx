@@ -2,8 +2,9 @@
 
 import { FC } from "react"
 import { useGetUsersApi } from "@/widgets/users-list/api/use-get-users-api"
-import { Item } from "@/entities/user-item/ui/item"
 import { FollowButton } from "@/feature/follow-button"
+import { UsersBlock } from "@/shared"
+import { UserItem } from "@/entities/user-item"
 
 type Props = {}
 
@@ -11,9 +12,9 @@ export const UsersList: FC<Props> = ({}) => {
 	const { data: usersData } = useGetUsersApi()
 
 	return (
-		<div className="flex flex-col gap-2">
+		<UsersBlock>
 			{usersData?.data.data.map((user) => (
-				<Item
+				<UserItem
 					data={user}
 					color="lighter"
 					key={user.id}
@@ -25,6 +26,6 @@ export const UsersList: FC<Props> = ({}) => {
 					}
 				/>
 			))}
-		</div>
+		</UsersBlock>
 	)
 }

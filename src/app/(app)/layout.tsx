@@ -22,7 +22,7 @@ export default function RootLayout({
 					{/*<Header />*/}
 					<div className="grid grid-cols-[300px_1fr] gap-5 h-dvh overflow-hidden p-5">
 						<Aside />
-						<main className="overflow-y-auto h-full pr-2">{children}</main>
+						<main className="overflow-y-auto h-full">{children}</main>
 					</div>
 				</Providers>
 			</body>
