@@ -16,15 +16,24 @@ export const FriendsList: FC = ({}) => {
 	const { data: friendsRequestData } = useFriendsRequestsListApi()
 
 	const tabs = [
-		{ value: "friends", label: "Friends" },
-		{ value: "invites", label: "Invites" },
-		{ value: "requests", label: "Requests" },
+		{
+			value: "friends",
+			label: "Friends",
+		},
+		{
+			value: "invites",
+			label: "Invites",
+		},
+		{
+			value: "requests",
+			label: "Requests",
+		},
 	]
 
 	return (
 		<CustomTabs tabs={tabs}>
 			<Tabs.Panel value="friends">
-				<UsersBlock>
+				<UsersBlock paginationMeta={friendsData?.data.meta}>
 					{friendsData?.data.data.map((user) => (
 						<UserItem
 							key={user.id}
@@ -42,7 +51,7 @@ export const FriendsList: FC = ({}) => {
 			</Tabs.Panel>
 
 			<Tabs.Panel value="invites">
-				<UsersBlock>
+				<UsersBlock paginationMeta={friendsInvitesData?.data.meta}>
 					{friendsInvitesData?.data.data.map((user) => (
 						<UserItem
 							key={user.id}
@@ -60,7 +69,7 @@ export const FriendsList: FC = ({}) => {
 			</Tabs.Panel>
 
 			<Tabs.Panel value="requests">
-				<UsersBlock>
+				<UsersBlock paginationMeta={friendsRequestData?.data.meta}>
 					{friendsRequestData?.data.data.map((user) => (
 						<UserItem
 							key={user.id}

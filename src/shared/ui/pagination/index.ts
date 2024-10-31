@@ -1,0 +1,1 @@
+export { CustomPagination as Pagination } from "./ui/pagination"
