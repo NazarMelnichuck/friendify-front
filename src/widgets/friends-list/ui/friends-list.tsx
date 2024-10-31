@@ -72,7 +72,7 @@ export const FriendsList: FC = ({}) => {
 							followButton={
 								<FollowButton
 									userId={user.id}
-									friendStatus={user.friendStatus}
+									friendStatus={user.friend_status}
 								/>
 							}
 						/>

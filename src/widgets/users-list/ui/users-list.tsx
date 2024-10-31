@@ -2,13 +2,12 @@
 
 import { FC } from "react"
 import { useGetUsersApi } from "@/widgets/users-list/api/use-get-users-api"
-import { FollowButton } from "@/feature/follow-button"
+import { AcceptButton, FollowButton } from "@/feature/follow-button"
 import { UsersBlock } from "@/shared"
 import { UserItem } from "@/entities/user-item"
+import { FriendStatusValue } from "@/widgets/users-list/model/types"
 
-type Props = {}
-
-export const UsersList: FC<Props> = ({}) => {
+export const UsersList: FC = () => {
 	const { data: usersData } = useGetUsersApi()
 
 	return (
@@ -19,10 +18,17 @@ export const UsersList: FC<Props> = ({}) => {
 					color="lighter"
 					key={user.id}
 					followButton={
-						<FollowButton
-							userId={user.id}
-							friendStatus={user.friend_status}
-						/>
+						user.friend_status?.status === FriendStatusValue.PENDING && !user.friend_status.is_sender ? (
+							<AcceptButton
+								userId={user.id}
+								friendStatus={user.friend_status}
+							/>
+						) : (
+							<FollowButton
+								userId={user.id}
+								friendStatus={user.friend_status}
+							/>
+						)
 					}
 				/>
 			))}

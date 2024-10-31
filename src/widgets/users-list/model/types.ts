@@ -8,6 +8,7 @@ export enum FriendStatusValue {
 export type friendStatus = {
 	id: number
 	status: FriendStatusValue
+	is_sender: boolean
 }
 
 export type UsersListResponse = {

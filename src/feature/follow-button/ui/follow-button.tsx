@@ -11,7 +11,7 @@ type Props = {
 }
 
 export const FollowButton: FC<Props> = ({ userId, friendStatus }) => {
-	let buttonVariant: "default" | "destructive"
+	let buttonVariant: "default" | "destructive" | "outline"
 
 	const { mutate: follow, isLoading: isFollowLoading } = useFollowApi()
 
