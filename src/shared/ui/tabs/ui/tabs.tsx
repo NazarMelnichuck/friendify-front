@@ -1,0 +1,55 @@
+import React, { FC, useRef, useState } from "react"
+import { FloatingIndicator, Tabs } from "@mantine/core"
+import style from "./styles.module.scss"
+import { UsersBlock } from "@/shared"
+
+type Tab = {
+	value: string
+	label: string
+}
+
+type Props = {
+	tabs: Tab[]
+	children: React.ReactNode
+}
+
+export const CustomTabs: FC<Props> = ({ tabs, children }) => {
+	const [value, setValue] = useState<string | null>(tabs[0].value)
+	const rootRef = useRef<HTMLDivElement | null>(null)
+	const controlsRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+
+	const setControlRef = (val: string) => (node: HTMLButtonElement | null) => {
+		controlsRefs.current[val] = node
+	}
+
+	return (
+		<Tabs
+			variant="none"
+			value={value}
+			onChange={setValue}
+		>
+			<Tabs.List
+				ref={rootRef}
+				className={style.list}
+			>
+				{tabs.map((tab) => (
+					<Tabs.Tab
+						key={tab.value}
+						value={tab.value}
+						ref={setControlRef(tab.value)}
+						className={style.tab}
+					>
+						{tab.label}
+					</Tabs.Tab>
+				))}
+				<FloatingIndicator
+					target={value ? controlsRefs.current[value] : null}
+					parent={rootRef.current}
+					className={style.indicator}
+				/>
+			</Tabs.List>
+
+			{children}
+		</Tabs>
+	)
+}
