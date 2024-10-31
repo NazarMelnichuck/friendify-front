@@ -1,0 +1,1 @@
+export { SearchInput as SearchUsers } from "./ui/search-input"

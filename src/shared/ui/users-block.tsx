@@ -4,6 +4,7 @@ import React, { FC } from "react"
 import { Meta } from "../../../global"
 import { Pagination } from "@/shared/ui/pagination"
 import { EmptyMessage } from "@/shared"
+import { SearchUsers } from "@/feature/search-users-input"
 
 type Props = {
 	children: React.ReactNode
@@ -22,6 +23,7 @@ export const UsersBlock: FC<Props> = ({
 
 	return (
 		<div className="flex flex-col gap-5 h-full overflow-hidden">
+			<SearchUsers />
 			<div className="flex flex-col gap-2 h-full overflow-y-scroll">
 				{hasChildren ? children :
 					<EmptyMessage className="flex justify-center items-center h-full">

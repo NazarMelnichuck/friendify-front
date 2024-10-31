@@ -1,7 +1,7 @@
 export { Providers } from "./lib/providers"
 
 // Forms
-export { Input } from "./ui/input"
+export { Input } from "./ui/input/input"
 export { Textarea } from "./ui/textarea"
 export { FormInput } from "./ui/forms/form-input"
 
