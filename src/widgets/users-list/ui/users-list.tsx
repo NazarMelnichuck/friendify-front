@@ -9,7 +9,7 @@ import { FriendStatusValue } from "@/widgets/users-list/model/types"
 
 export const UsersList: FC = () => {
 	const [page, setPage] = useState<number>()
-	
+
 	const { data: usersData } = useGetUsersApi({
 		page: page,
 	})
@@ -18,6 +18,7 @@ export const UsersList: FC = () => {
 		<UsersBlock
 			paginationMeta={usersData?.data.meta}
 			getCurrentPage={(page) => setPage(page)}
+			emptyMessage="No users found"
 		>
 			{usersData?.data.data.map((user) => (
 				<UserItem

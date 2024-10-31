@@ -1,6 +1,5 @@
 import { FC, ReactNode } from "react"
 import { cn } from "@/shared/lib/utils"
-import Link from "next/link"
 import { Send } from "lucide-react"
 import { User } from "../../../../global"
 import { NavLink } from "@/shared"
@@ -28,7 +27,10 @@ export const Item: FC<Props> = ({
 		>
 			<img
 				className="size-12"
-				src={image || "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"}
+				src={
+					image ||
+					"https://cdn-icons-png.flaticon.com/512/6596/6596121.png"
+				}
 				alt={username}
 			/>
 			<div className="flex flex-col mr-auto">

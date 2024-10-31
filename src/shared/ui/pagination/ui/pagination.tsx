@@ -1,35 +1,48 @@
-import React, { FC, useEffect, useState } from "react"
+import React, { FC, memo, useEffect, useState } from "react"
+import { Meta } from "../../../../../global"
 import { Pagination, PaginationRootProps } from "@mantine/core"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { Meta } from "../../../../../global"
 
 type Props = {
-	meta: Meta
+	meta: Meta | null | undefined
 	onChange: (value: number) => void
-} & Omit<PaginationRootProps, "total" | "onChange">;
+} & Omit<PaginationRootProps, "total" | "onChange">
 
 export const CustomPagination: FC<Props> = ({ meta, onChange, ...props }) => {
-	const searchParams = useSearchParams()
-	const page = searchParams.get("page")
+	const searchParams = useSearchParams();
+	const page = searchParams.get("page");
 
-	const [value, setValue] = useState(Number(page) || meta.current_page)
+	const pathname = usePathname();
+	const { push } = useRouter();
 
-	const pathname = usePathname()
-	const { push } = useRouter()
+	const [currentPage, setCurrentPage] = useState(Number(page) || meta?.current_page);
+	const [metaData, setMetaData] = useState<Meta>()
 
 	useEffect(() => {
-		if (value > meta.last_page) setValue(meta.last_page)
-	}, [value])
+		const urlPage = Number(page) || meta?.current_page;
+		if (urlPage !== currentPage) {
+			setCurrentPage(urlPage);
+		}
+	}, [page, meta?.current_page, currentPage]);
+
+	useEffect(() => {
+		if (meta) setMetaData(meta);
+	}, [meta])
+
+	const handleChange = (value: number) => {
+		setCurrentPage(value);
+		onChange(value);
+		push(`${pathname}/?page=${value}`, { scroll: true });
+	};
 
 	return (
-		<Pagination
-			{...props}
-			onChange={(value) => {
-				onChange(value)
-				push(`${pathname}/?page=${value}`);
-			}}
-			total={meta.last_page}
-			value={value}
-		/>
-	)
-}
+		metaData && metaData.total > 0 && (
+			<Pagination
+				{...props}
+				onChange={handleChange}
+				total={metaData.last_page}
+				value={currentPage}
+			/>
+		)
+	);
+};

@@ -9,6 +9,7 @@ export { FormInput } from "./ui/forms/form-input"
 export { Button } from "./ui/button"
 export { MenuComponent } from "./ui/menu"
 export { NavLink } from "./ui/nav-link"
+export { EmptyMessage } from "./ui/empty-message"
 
 export { Block } from "./ui/block"
 export { UsersBlock } from "./ui/users-block"

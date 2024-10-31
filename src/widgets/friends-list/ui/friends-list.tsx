@@ -1,6 +1,6 @@
 "use client"
 
-import { FC } from "react"
+import { FC, useState } from "react"
 import { UserItem } from "@/entities/user-item"
 import { useFriendsListApi } from "../api/use-friends-list-api"
 import { AcceptButton, FollowButton } from "@/feature/follow-button"
@@ -11,7 +11,9 @@ import { CustomTabs } from "@/shared/ui/tabs"
 import { Tabs } from "@mantine/core"
 
 export const FriendsList: FC = ({}) => {
-	const { data: friendsData } = useFriendsListApi()
+	const [FriendsPage, setFriendsPage] = useState<number>()
+	
+	const { data: friendsData } = useFriendsListApi({ page: FriendsPage })
 	const { data: friendsInvitesData } = useFriendsInvitesListApi()
 	const { data: friendsRequestData } = useFriendsRequestsListApi()
 
@@ -31,9 +33,19 @@ export const FriendsList: FC = ({}) => {
 	]
 
 	return (
-		<CustomTabs tabs={tabs}>
+		<CustomTabs
+			tabs={tabs}
+			classNames={{
+				root: "flex flex-col h-full",
+				panel: "flex flex-col h-full overflow-hidden"
+			}}
+		>
 			<Tabs.Panel value="friends">
-				<UsersBlock paginationMeta={friendsData?.data.meta}>
+				<UsersBlock
+					paginationMeta={friendsData?.data.meta}
+					getCurrentPage={(page) => setFriendsPage(page)}
+					emptyMessage={"No friends found"}
+				>
 					{friendsData?.data.data.map((user) => (
 						<UserItem
 							key={user.id}
@@ -51,7 +63,10 @@ export const FriendsList: FC = ({}) => {
 			</Tabs.Panel>
 
 			<Tabs.Panel value="invites">
-				<UsersBlock paginationMeta={friendsInvitesData?.data.meta}>
+				<UsersBlock
+					paginationMeta={friendsInvitesData?.data.meta}
+					emptyMessage={"You haven`t invites"}
+				>
 					{friendsInvitesData?.data.data.map((user) => (
 						<UserItem
 							key={user.id}
@@ -69,7 +84,10 @@ export const FriendsList: FC = ({}) => {
 			</Tabs.Panel>
 
 			<Tabs.Panel value="requests">
-				<UsersBlock paginationMeta={friendsRequestData?.data.meta}>
+				<UsersBlock
+					paginationMeta={friendsRequestData?.data.meta}
+					emptyMessage={"You haven`t requests"}
+				>
 					{friendsRequestData?.data.data.map((user) => (
 						<UserItem
 							key={user.id}

@@ -10,10 +10,18 @@ type Tab = {
 
 type Props = {
 	tabs: Tab[]
+	classNames?: {
+		root?: string
+		tabSection?: string
+		tab?: string
+		list?: string
+		tabLabel?: string
+		panel?: string
+	}
 	children: React.ReactNode
 }
 
-export const CustomTabs: FC<Props> = ({ tabs, children }) => {
+export const CustomTabs: FC<Props> = ({ tabs, children, classNames }) => {
 	const [value, setValue] = useState<string | null>(tabs[0].value)
 	const rootRef = useRef<HTMLDivElement | null>(null)
 	const controlsRefs = useRef<Record<string, HTMLButtonElement | null>>({})
@@ -27,6 +35,14 @@ export const CustomTabs: FC<Props> = ({ tabs, children }) => {
 			variant="none"
 			value={value}
 			onChange={setValue}
+			classNames={{
+				root: classNames?.root,
+				tabSection: classNames?.tabSection,
+				tab: classNames?.tab,
+				list: classNames?.list,
+				tabLabel: classNames?.tabLabel,
+				panel: classNames?.panel,
+			}}
 		>
 			<Tabs.List
 				ref={rootRef}
