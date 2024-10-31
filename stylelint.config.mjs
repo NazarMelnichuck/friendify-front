@@ -5,6 +5,7 @@ export default {
 		// "stylelint-order"
 	],
 	rules: {
+		"selector-class-pattern": "^[a-zA-Z]+$"
 		// "declaration-empty-line-before": "never",
 		// "block-closing-brace-newline-before": "always",
 		// "declaration-block-semicolon-newline-after": "always",
