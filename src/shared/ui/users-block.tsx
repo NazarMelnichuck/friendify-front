@@ -5,37 +5,41 @@ import { Meta } from "../../../global"
 import { Pagination } from "@/shared/ui/pagination"
 import { EmptyMessage } from "@/shared"
 import { SearchUsers } from "../../feature/search-input"
+import { SearchInputProps } from "@/feature/search-input/ui/search-input"
 
 type Props = {
 	children: React.ReactNode
 	paginationMeta: Meta | null | undefined
 	getCurrentPage?: (page: number) => void
 	emptyMessage?: string
-	search?: {
-		onChange: (value: string) => void
-	}
+	search?: SearchInputProps
 }
 
 export const UsersBlock: FC<Props> = ({
 	children,
 	paginationMeta,
 	getCurrentPage,
-  	emptyMessage = "No data found",
-	search
+	emptyMessage = "No data found",
+	search,
 }) => {
-	const hasChildren = React.Children.count(children) > 0;
+	const hasChildren = React.Children.count(children) > 0
 
 	return (
 		<div className="flex flex-col gap-5 h-full overflow-hidden">
-			{search &&
-				<SearchUsers onChange={search.onChange} />
-			}
+			{search && (
+				<SearchUsers
+					onChange={search.onChange}
+					onEnter={search.onEnter}
+				/>
+			)}
 			<div className="flex flex-col gap-2 h-full overflow-y-scroll">
-				{hasChildren ? children :
+				{hasChildren ? (
+					children
+				) : (
 					<EmptyMessage className="flex justify-center items-center h-full">
 						{emptyMessage}
 					</EmptyMessage>
-				}
+				)}
 			</div>
 			<Pagination
 				onChange={(value: number) => {

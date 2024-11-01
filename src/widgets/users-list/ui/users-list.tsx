@@ -13,7 +13,7 @@ export const UsersList: FC = () => {
 
 	const { data: usersData } = useGetUsersApi({
 		page: page,
-		q: searchValue
+		q: searchValue,
 	})
 
 	return (
@@ -22,7 +22,7 @@ export const UsersList: FC = () => {
 			getCurrentPage={(page) => setPage(page)}
 			emptyMessage="No users found"
 			search={{
-				onChange: (value) => setSearchValue(value)
+				onChange: (value) => setSearchValue(value),
 			}}
 		>
 			{usersData?.data.data.map((user) => (
@@ -31,7 +31,9 @@ export const UsersList: FC = () => {
 					color="lighter"
 					key={user.id}
 					followButton={
-						user.friend_status?.status === FriendStatusValue.PENDING && !user.friend_status.is_sender ? (
+						user.friend_status?.status ===
+							FriendStatusValue.PENDING &&
+						!user.friend_status.is_sender ? (
 							<AcceptButton
 								userId={user.id}
 								friendStatus={user.friend_status}

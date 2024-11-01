@@ -4,15 +4,17 @@ import { FriendsListResponse } from "@/widgets/friends-list/model/types"
 
 type FriendsListApiReq = {
 	page?: number | string | null
+	q?: string
 }
 
-export const useFriendsListApi = ({ page }: FriendsListApiReq) => {
+export const useFriendsListApi = ({ page, q }: FriendsListApiReq) => {
 	return useQuery({
-		queryKey: ["friends-list", page],
+		queryKey: ["friends-list", page, q],
 		queryFn: async () => {
 			return await $axios.get<FriendsListResponse>("friends", {
 				params: {
 					page: page || 1,
+					q: q,
 				},
 			})
 		},

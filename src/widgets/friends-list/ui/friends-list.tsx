@@ -10,7 +10,10 @@ export const FriendsList: FC = ({}) => {
 	const [FriendsPage, setFriendsPage] = useState<number>()
 	const [searchValue, setSearchValue] = useState<string>()
 
-	const { data: friendsData } = useFriendsListApi({ page: FriendsPage })
+	const { data: friendsData } = useFriendsListApi({
+		page: FriendsPage,
+		q: searchValue,
+	})
 
 	return (
 		<UsersBlock

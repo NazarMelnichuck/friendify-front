@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect } from "react"
+import React from "react"
 import { CustomTabs } from "@/shared/ui/tabs"
 import { usePathname, useRouter } from "next/navigation"
 
@@ -29,14 +29,6 @@ const tabs = [
 export default function FriendsLayout({ children }: Props) {
 	const pathname = usePathname()
 	const { replace } = useRouter()
-
-	// useEffect(() => {
-	// 	const currentTab = tabs.find((tab) => tab.href.startsWith(pathname))
-	//
-	// 	if (currentTab) {
-	// 		replace(currentTab.href)
-	// 	}
-	// }, [pathname])
 
 	const clickTabHandler = (value: string | null) => {
 		const currentTab = tabs.find((tab) => tab.value === value)
