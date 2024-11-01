@@ -19,7 +19,7 @@ export const LinksList: FC<Props> = ({}) => {
 						href={route.href}
 						className="w-full"
 						variant="primary"
-						isCurrentPage={route.href === currentUrl}
+						isCurrentPage={currentUrl.startsWith(route.href)}
 					>
 						{route.label}
 					</NavLink>

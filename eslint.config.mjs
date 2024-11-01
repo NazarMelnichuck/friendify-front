@@ -137,8 +137,8 @@ export default [
 			...airbnb.rules.browser,
 			...overwrittenAirbnbRules,
 			...temporarilyDisabled,
-			// "prettier/prettier": "warn",
+			"prettier/prettier": "warn",
 		},
 	},
-	// eslintConfigPrettier,
+	eslintConfigPrettier,
 ]

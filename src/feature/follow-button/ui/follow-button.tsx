@@ -2,7 +2,10 @@ import { FC } from "react"
 import { Button } from "@/shared"
 import { useFollowApi } from "@/feature/follow-button/api/use-follow-api"
 import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api"
-import { friendStatus, FriendStatusValue } from "@/widgets/users-list/model/types"
+import {
+	friendStatus,
+	FriendStatusValue,
+} from "@/widgets/users-list/model/types"
 import { CircleOff, UserPlus, UserX } from "lucide-react"
 
 type Props = {
@@ -18,7 +21,10 @@ export const FollowButton: FC<Props> = ({ userId, friendStatus }) => {
 	const { mutate: unFollow, isLoading: isUnFollowLoading } = useUnfollowApi()
 
 	const onClick = () => {
-		if (friendStatus?.status === FriendStatusValue.FRIEND || friendStatus?.status === FriendStatusValue.PENDING) {
+		if (
+			friendStatus?.status === FriendStatusValue.FRIEND ||
+			friendStatus?.status === FriendStatusValue.PENDING
+		) {
 			unFollow(friendStatus.id)
 		}
 
@@ -51,10 +57,7 @@ export const FollowButton: FC<Props> = ({ userId, friendStatus }) => {
 	}
 
 	return (
-		<Button
-			onClick={onClick}
-			variant={buttonVariant}
-		>
+		<Button onClick={onClick} variant={buttonVariant}>
 			{getButtonText(friendStatus)}
 		</Button>
 	)
