@@ -4,15 +4,17 @@ import { UsersListResponse } from "@/widgets/users-list/model/types";
 
 type getUsersApiReq = {
 	page?: number | string | null;
+	q?: string | null;
 }
 
-export const useGetUsersApi = ({ page }: getUsersApiReq) => {
+export const useGetUsersApi = ({ page, q }: getUsersApiReq) => {
 	return useQuery({
-		queryKey: ["users-list", page],
+		queryKey: ["users-list", page, q],
 		queryFn: async () => {
 			return await $axios.get<UsersListResponse>("users", {
 				params: {
 					page: page || 1,
+					q
 				},
 			});
 		},
