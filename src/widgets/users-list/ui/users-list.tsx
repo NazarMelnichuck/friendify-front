@@ -16,8 +16,6 @@ export const UsersList: FC = () => {
 		q: searchValue
 	})
 
-	console.log(searchValue)
-
 	return (
 		<UsersBlock
 			paginationMeta={usersData?.data.meta}

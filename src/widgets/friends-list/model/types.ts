@@ -1,4 +1,4 @@
-import { User } from "@/widgets/users-list/model/types";
+import { Meta, User } from "../../../../global"
 
 export type FriendsListResponse = {
     data: User[];

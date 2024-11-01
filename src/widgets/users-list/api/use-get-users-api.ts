@@ -2,7 +2,7 @@ import { useQuery } from "react-query";
 import { $axios } from "@/shared/api/axios-instance";
 import { UsersListResponse } from "@/widgets/users-list/model/types";
 
-type getUsersApiReq = {
+export type getUsersApiReq = {
 	page?: number | string | null;
 	q?: string | null;
 }

@@ -1,11 +1,10 @@
 import React, { FC, useRef, useState } from "react"
 import { FloatingIndicator, Tabs } from "@mantine/core"
 import style from "./styles.module.scss"
-import { UsersBlock } from "@/shared"
 
 type Tab = {
 	value: string
-	label: string
+	label: string | React.ReactNode
 }
 
 type Props = {
@@ -18,10 +17,11 @@ type Props = {
 		tabLabel?: string
 		panel?: string
 	}
+	onChange?: (value: string | null) => void
 	children: React.ReactNode
 }
 
-export const CustomTabs: FC<Props> = ({ tabs, children, classNames }) => {
+export const CustomTabs: FC<Props> = ({ tabs, children, classNames, onChange }) => {
 	const [value, setValue] = useState<string | null>(tabs[0].value)
 	const rootRef = useRef<HTMLDivElement | null>(null)
 	const controlsRefs = useRef<Record<string, HTMLButtonElement | null>>({})
@@ -30,11 +30,16 @@ export const CustomTabs: FC<Props> = ({ tabs, children, classNames }) => {
 		controlsRefs.current[val] = node
 	}
 
+	const onChangeHandler = (value: string | null) => {
+		setValue(value)
+		onChange?.(value)
+	}
+
 	return (
 		<Tabs
 			variant="none"
 			value={value}
-			onChange={setValue}
+			onChange={onChangeHandler}
 			classNames={{
 				root: classNames?.root,
 				tabSection: classNames?.tabSection,
