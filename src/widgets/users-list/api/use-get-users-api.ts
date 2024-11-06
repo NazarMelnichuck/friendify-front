@@ -1,10 +1,10 @@
-import { useQuery } from "react-query";
-import { $axios } from "@/shared/api/axios-instance";
-import { UsersListResponse } from "@/widgets/users-list/model/types";
+import { useQuery } from "react-query"
+import { $axios } from "@/shared/api/axios-instance"
+import { UsersListResponse } from "@/widgets/users-list/model/types"
 
 export type getUsersApiReq = {
-	page?: number | string | null;
-	q?: string | null;
+	page?: number | string | null
+	q?: string | null
 }
 
 export const useGetUsersApi = ({ page, q }: getUsersApiReq) => {
@@ -13,10 +13,10 @@ export const useGetUsersApi = ({ page, q }: getUsersApiReq) => {
 		queryFn: async () => {
 			return await $axios.get<UsersListResponse>("users", {
 				params: {
-					page: page || 1,
-					q
+					page: page,
+					q,
 				},
-			});
+			})
 		},
 	})
-};
+}

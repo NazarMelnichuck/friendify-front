@@ -22,7 +22,7 @@ export const AcceptButton: FC<Props> = ({ userId, friendStatus }) => {
 				<Check />
 			</Button>
 			<Button
-				variant="danger"
+				variant="destructive"
 				onClick={() => dismissApi(friendStatus?.id)}
 			>
 				<X />

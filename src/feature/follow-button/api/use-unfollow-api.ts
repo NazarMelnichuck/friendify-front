@@ -13,8 +13,12 @@ export const useUnfollowApi = () => {
 			await Promise.all([
 				queryClient.invalidateQueries({ queryKey: ["users-list"] }),
 				queryClient.invalidateQueries({ queryKey: ["friends-list"] }),
-				queryClient.invalidateQueries({ queryKey: ["friends-invites-list"] }),
-				queryClient.invalidateQueries({ queryKey: ["friends-requests-list"] }),
+				queryClient.invalidateQueries({
+					queryKey: ["friends-invites-list"],
+				}),
+				queryClient.invalidateQueries({
+					queryKey: ["friends-requests-list"],
+				}),
 			])
 		},
 	})

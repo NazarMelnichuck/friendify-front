@@ -7,6 +7,7 @@ import {
 	FriendStatusValue,
 } from "@/widgets/users-list/model/types"
 import { CircleOff, UserPlus, UserX } from "lucide-react"
+import { useDismissFriendApi } from "@/feature/follow-button/api/use-dismiss-friend-api"
 
 type Props = {
 	userId: number
@@ -16,16 +17,17 @@ type Props = {
 export const FollowButton: FC<Props> = ({ userId, friendStatus }) => {
 	let buttonVariant: "default" | "destructive" | "outline"
 
-	const { mutate: follow, isLoading: isFollowLoading } = useFollowApi()
-
-	const { mutate: unFollow, isLoading: isUnFollowLoading } = useUnfollowApi()
+	const { mutate: follow } = useFollowApi()
+	const { mutate: unFollow } = useUnfollowApi()
+	const { mutate: dismiss } = useDismissFriendApi()
 
 	const onClick = () => {
-		if (
-			friendStatus?.status === FriendStatusValue.FRIEND ||
-			friendStatus?.status === FriendStatusValue.PENDING
-		) {
+		if (friendStatus?.status === FriendStatusValue.FRIEND) {
 			unFollow(friendStatus.id)
+		}
+
+		if (friendStatus?.status === FriendStatusValue.PENDING) {
+			dismiss(friendStatus.id)
 		}
 
 		if (!friendStatus) {
@@ -41,7 +43,7 @@ export const FollowButton: FC<Props> = ({ userId, friendStatus }) => {
 		buttonVariant = "default"
 	}
 
-	const getButtonText = (friendStatus: friendStatus | null) => {
+	const getButtonIcon = (friendStatus: friendStatus | null) => {
 		if (!friendStatus) {
 			return <UserPlus />
 		}
@@ -58,7 +60,7 @@ export const FollowButton: FC<Props> = ({ userId, friendStatus }) => {
 
 	return (
 		<Button onClick={onClick} variant={buttonVariant}>
-			{getButtonText(friendStatus)}
+			{getButtonIcon(friendStatus)}
 		</Button>
 	)
 }
