@@ -6,5 +6,9 @@ export const routes = [
 	{
 		href: "/users",
 		label: "Users",
-	}
+	},
+	{
+		href: "/messages",
+		label: "Messages",
+	},
 ]

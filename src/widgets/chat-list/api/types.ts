@@ -1,6 +1,7 @@
+import { User } from "../../../../global"
+
 export type ChatListItemType = {
-    id: number;
-    image: string
-    username: string;
-    lastMessage: string;
+	id: number
+	friend: User
+	last_message: string | null
 }

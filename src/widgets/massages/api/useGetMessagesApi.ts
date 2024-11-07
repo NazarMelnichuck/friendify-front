@@ -1,33 +1,36 @@
-import { useQuery } from "react-query";
-import { $axios } from "@/shared/api/axios-instance";
-import { messageDTO } from "@/widgets/massages/model/types";
-import { io } from "socket.io-client";
-
-
+import { useQuery } from "react-query"
+import { $axios } from "@/shared/api/axios-instance"
+import { User } from "../../../../global"
 
 type Params = {
 	chat_id: string
-};
+}
+
+export type MassageItem = {
+	id: number
+	user: User
+	chat_id: number
+	content: string
+	is_owner: boolean
+	created_at: string
+	updated_at: string
+}
+
+type GetMessagesRes = {
+	data: MassageItem[]
+}
 
 export const useGetMessagesApi = (chat_id: string) => {
-	// const ws = new WebSocket("wss://social-network.samuraijs.com/handlers/ChatHandler.ashx");
-	//
-	// ws.onopen = () => {
-	// 	console.log("Connected to WebSocket server");
-	// };
-	//
-	// ws.onmessage = (event) => {
-	// 	console.log("Message from server: ", event.data);
-	// };
-
-	// return useQuery({
-	// 	queryKey: ["messages"],
-	// 	queryFn: async () => {
-	// 		try {
-	// 			return await $axios.get<messageDTO>(`messages/${chat_id}`);
-	// 		} catch (error) {
-	// 			console.error(error)
-	// 		}
-	// 	},
-	// })
-};
+	return useQuery({
+		queryKey: ["messages"],
+		queryFn: async () => {
+			try {
+				return await $axios.get<GetMessagesRes>(
+					`chats/${chat_id}/messages`,
+				)
+			} catch (error) {
+				console.error(error)
+			}
+		},
+	})
+}
