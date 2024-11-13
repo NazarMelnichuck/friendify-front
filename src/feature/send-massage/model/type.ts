@@ -1,3 +1,3 @@
-export type SandMassageRequest = {
+export type SandMessageRequest = {
 	content: string
 }

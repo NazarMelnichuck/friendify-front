@@ -3,17 +3,17 @@
 import { FC, useEffect, useState } from "react"
 import { useParams } from "next/navigation"
 
-import { MassageItem } from "@/entities/massage-item"
-import { MassageInput } from "@/feature/send-massage/ui/massage-input"
+import { MessageItem } from "@/entities/massage-item"
+import { MessageInput } from "@/feature/send-massage/ui/massage-input"
 import { useGetMessageWs } from "@/widgets/massages/api/use-get-message-ws"
 
 import {
-	Massage,
+	Message,
 	useGetMessagesApi,
 } from "@/widgets/massages/api/use-get-messages-api"
 
 export const Messages: FC = ({}) => {
-	const [messages, setMessages] = useState<Massage[]>()
+	const [messages, setMessages] = useState<Message[]>()
 
 	const { chat_id } = useParams<{ chat_id: string }>()
 
@@ -40,11 +40,11 @@ export const Messages: FC = ({}) => {
 			<div className="flex flex-col-reverse p-5 h-[64%] overflow-auto">
 				<div className="flex flex-col gap-2">
 					{messages?.map((item) => (
-						<MassageItem data={item} key={item.id} />
+						<MessageItem data={item} key={item.id} />
 					))}
 				</div>
 			</div>
-			<MassageInput chat_id={chat_id} />
+			<MessageInput chat_id={chat_id} />
 		</div>
 	)
 }

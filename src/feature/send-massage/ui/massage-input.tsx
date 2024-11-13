@@ -9,15 +9,15 @@ type Props = {
 	chat_id: string
 }
 
-export const MassageInput: FC<Props> = ({ chat_id }) => {
+export const MessageInput: FC<Props> = ({ chat_id }) => {
 	const [message, setMessage] = useState("")
 
-	const { mutate: sendMassage } = useSendApi({ chat_id })
+	const { mutate: sendMessage } = useSendApi({ chat_id })
 
 	const sentMessage = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
 		if (e.key === "Enter") {
 			e.preventDefault()
-			sendMassage({ content: message })
+			sendMessage({ content: message })
 			setMessage("")
 		}
 	}

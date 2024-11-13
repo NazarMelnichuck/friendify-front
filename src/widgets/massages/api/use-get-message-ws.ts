@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useEcho } from "@/shared/lib/useEcho"
-import { Massage } from "@/widgets/massages/api/use-get-messages-api"
+import { Message } from "@/widgets/massages/api/use-get-messages-api"
 
 type Params = {
 	chatId: string
@@ -8,7 +8,7 @@ type Params = {
 
 type MessageResponse = {
 	chat_id: number
-	message: Massage
+	message: Message
 }
 
 export const useGetMessageWs = ({ chatId }: Params) => {

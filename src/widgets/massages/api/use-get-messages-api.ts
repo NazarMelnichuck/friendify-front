@@ -6,7 +6,7 @@ type Params = {
 	chat_id: string
 }
 
-export type Massage = {
+export type Message = {
 	id: number
 	user: User
 	chat_id: number
@@ -17,7 +17,7 @@ export type Massage = {
 }
 
 type GetMessagesRes = {
-	data: Massage[]
+	data: Message[]
 }
 
 export const useGetMessagesApi = (chat_id: string) => {

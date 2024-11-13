@@ -5,10 +5,10 @@ import { cn } from "@/shared/lib/utils"
 
 import { useUserStore } from "@/shared"
 
-import { Massage } from "@/widgets/massages/api/use-get-messages-api"
+import { Message } from "@/widgets/massages/api/use-get-messages-api"
 
 type Props = {
-	data: Massage
+	data: Message
 }
 
 export const Item: FC<Props> = ({

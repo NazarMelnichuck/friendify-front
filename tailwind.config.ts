@@ -72,6 +72,7 @@ const config: Config = {
 					blue: "#3C54D0",
 					danger: "#E21D02",
 					success: "#3DAD2A",
+					active: "#60a5fa",
 				},
 			},
 			boxShadow: {
