@@ -25,7 +25,7 @@ export const UsersBlock: FC<Props> = ({
 	const hasChildren = React.Children.count(children) > 0
 
 	return (
-		<div className="flex flex-col gap-5 h-full overflow-hidden">
+		<div className="flex flex-col gap-5 h-full">
 			{search && (
 				<SearchUsers
 					onChange={search.onChange}
