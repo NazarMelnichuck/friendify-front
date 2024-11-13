@@ -18,6 +18,7 @@ export type Message = {
 
 type GetMessagesRes = {
 	data: Message[]
+	friend: User
 }
 
 export const useGetMessagesApi = (chat_id: string) => {

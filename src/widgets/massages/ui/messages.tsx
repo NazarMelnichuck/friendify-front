@@ -34,8 +34,13 @@ export const Messages: FC = ({}) => {
 
 	return (
 		<div className="flex flex-col h-full bg-green-200">
-			<div className="w-full p-3 bg-white">
-				{/* <span className="text-[24px] text-white">{data?.data.name}</span> */}
+			<div className="flex items-center gap-4 w-full p-3 bg-white">
+				<img
+					src={data?.data.friend.image}
+					className="w-10 h-10 rounded-full object-cover"
+					alt="avatar"
+				/>
+				<span className="">{data?.data.friend.username}</span>
 			</div>
 			<div className="flex flex-col-reverse p-5 flex-grow h-1 overflow-y-auto">
 				<div className="flex flex-col gap-2">
