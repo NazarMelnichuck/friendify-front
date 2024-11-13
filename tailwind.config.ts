@@ -62,7 +62,7 @@ const config: Config = {
 
 				gray: {
 					primary: "#6E757E",
-					border: "#F0F0F1",
+					border: "#d8d8d8",
 					muted: "#B5BBC1",
 				},
 

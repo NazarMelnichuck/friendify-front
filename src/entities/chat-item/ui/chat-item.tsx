@@ -16,7 +16,7 @@ export const ChatItem: FC<Props> = ({
 		<Link
 			href={`/messages/${id}`}
 			className={cn(
-				"flex gap-4 bg-white p-3 transition-all duration-200",
+				"flex gap-4 bg-white p-3 w-full transition-all duration-200",
 				{
 					"bg-status-active": isOpen,
 					"hover:bg-blue-100": !isOpen,
@@ -28,7 +28,7 @@ export const ChatItem: FC<Props> = ({
 				src={friend.image}
 				alt="avatar"
 			/>
-			<div className="flex flex-col items-start gap2">
+			<div className="flex flex-col items-start gap-2 w-[calc(100%-70px)]">
 				<span
 					className={cn("font-bold transition-all", {
 						"text-white": isOpen,
@@ -39,7 +39,7 @@ export const ChatItem: FC<Props> = ({
 				</span>
 				{last_message && (
 					<span
-						className={cn("transition-all", {
+						className={cn("transition-all truncate w-full", {
 							"text-white": isOpen,
 							"text-gray-primary": !isOpen,
 						})}

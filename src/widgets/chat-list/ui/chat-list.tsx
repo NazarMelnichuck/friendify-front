@@ -18,7 +18,12 @@ export const ChatList: FC<Props> = ({ className }) => {
 	const { chat_id } = useParams()
 
 	return (
-		<div className={clsx(className)}>
+		<div
+			className={clsx(
+				"w-[25vw] min-w-[300px] border-r border-gray-border",
+				className,
+			)}
+		>
 			{chats?.data.data &&
 				chats.data.data.map((chat) => (
 					<ChatItem

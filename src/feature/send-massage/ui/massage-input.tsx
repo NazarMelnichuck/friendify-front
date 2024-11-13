@@ -1,7 +1,7 @@
 "use client"
 
-import React, { FC, useState } from "react"
-import { Textarea } from "@/shared"
+import React, { FC, useEffect, useRef, useState } from "react"
+import { Button, Textarea } from "@/shared"
 import { useSendApi } from "@/feature/send-massage/api/use-send-api"
 import { Send } from "lucide-react"
 
@@ -9,13 +9,39 @@ type Props = {
 	chat_id: string
 }
 
+type formEventType = React.KeyboardEvent<HTMLTextAreaElement> &
+	React.MouseEvent<HTMLButtonElement>
+
 export const MessageInput: FC<Props> = ({ chat_id }) => {
 	const [message, setMessage] = useState("")
+	const textareaRef = useRef<HTMLTextAreaElement>(null)
 
 	const { mutate: sendMessage } = useSendApi({ chat_id })
 
-	const sentMessage = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-		if (e.key === "Enter") {
+	const handleInput = () => {
+		if (textareaRef.current) {
+			textareaRef.current.style.height = "auto"
+
+			if (textareaRef.current.scrollHeight < 150) {
+				textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`
+			} else {
+				textareaRef.current.style.height = "150px"
+				textareaRef.current.style.overflowY = "auto"
+			}
+
+			if (textareaRef.current.value === "") {
+				textareaRef.current.style.height = "auto"
+				textareaRef.current.style.overflowY = "hidden"
+			}
+		}
+	}
+
+	useEffect(() => {
+		handleInput()
+	}, [message])
+
+	const sentMessage = (e: formEventType) => {
+		if (e.key === "Enter" || e.type === "click") {
 			e.preventDefault()
 			sendMessage({ content: message })
 			setMessage("")
@@ -23,17 +49,18 @@ export const MessageInput: FC<Props> = ({ chat_id }) => {
 	}
 
 	return (
-		<form className="flex bg-blue-950/80">
+		<form className="flex items-center bg-white pr-2">
 			<Textarea
 				placeholder="Type message"
-				className="text-white rounded-none placeholder:text-gray-300 resize-none"
+				className="rounded-none placeholder:text-gray-400 resize-none"
 				value={message}
 				onChange={(e) => setMessage(e.target.value)}
 				onKeyDown={sentMessage}
+				ref={textareaRef}
 			/>
-			<button className="p-3" type="submit">
-				<Send stroke="white" />
-			</button>
+			<Button className="p-2" variant="ghost" onClick={sentMessage}>
+				<Send />
+			</Button>
 		</form>
 	)
 }

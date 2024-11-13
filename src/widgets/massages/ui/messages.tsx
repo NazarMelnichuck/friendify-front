@@ -33,11 +33,11 @@ export const Messages: FC = ({}) => {
 	}, [newMessage])
 
 	return (
-		<div className="flex flex-col bg-blue-900/40">
-			<div className="w-full p-3 bg-blue-950/80">
-				{/*<span className="text-[24px] text-white">{data?.data.name}</span>*/}
+		<div className="flex flex-col h-full bg-green-200">
+			<div className="w-full p-3 bg-white">
+				{/* <span className="text-[24px] text-white">{data?.data.name}</span> */}
 			</div>
-			<div className="flex flex-col-reverse p-5 h-[64%] overflow-auto">
+			<div className="flex flex-col-reverse p-5 flex-grow h-1 overflow-y-auto">
 				<div className="flex flex-col gap-2">
 					{messages?.map((item) => (
 						<MessageItem data={item} key={item.id} />

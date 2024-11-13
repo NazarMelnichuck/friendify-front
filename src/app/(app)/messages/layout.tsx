@@ -11,7 +11,7 @@ export default function Layout({ children }: Props) {
 		<Block
 			classNames={{
 				root: "h-full !p-0",
-				container: "grid grid-cols-[300px_1fr] h-full overflow-hidden",
+				container: "grid grid-cols-[auto_1fr] h-full overflow-hidden",
 			}}
 		>
 			<ChatList />
