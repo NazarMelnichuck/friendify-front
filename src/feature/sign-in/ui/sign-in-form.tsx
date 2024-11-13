@@ -1,29 +1,33 @@
-"use client";
+"use client"
 
-import { FC, useEffect } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import { FC, useEffect } from "react"
+import { FormProvider, useForm } from "react-hook-form"
 
-import { Button, FormInput } from "@/shared";
-import { useSignInApi } from "@/feature/sign-in/api/use-sign-in-api";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { Button, FormInput, useUserStore } from "@/shared"
+import { useSignInApi } from "@/feature/sign-in/api/use-sign-in-api"
+import { zodResolver } from "@hookform/resolvers/zod"
 
-import { LoginForm, Schema } from "@/feature/sign-in/model/types";
-import { redirect } from "next/navigation";
-import { ErrorResponse } from "@/shared/api/types";
+import { LoginForm, Schema } from "@/feature/sign-in/model/types"
+import { redirect } from "next/navigation"
+import { ErrorResponse } from "@/shared/api/types"
 
 export const SignInForm: FC = ({}) => {
 	const methods = useForm<LoginForm>({
 		resolver: zodResolver(Schema),
 	})
 
-	const { mutate, isLoading, status, isError, error } = useSignInApi()
+	const { mutate, data, isLoading, status, isError, error } = useSignInApi()
+
+	const { setUser, id } = useUserStore()
 
 	useEffect(() => {
-		if (status === "success") redirect("/")
-	}, [status]);
+		if (status === "success") {
+			setUser(data.data.user)
+			redirect("/")
+		}
+	}, [status])
 
 	const singIn = (data: LoginForm) => {
-		console.log(data)
 		mutate(data)
 	}
 
@@ -33,19 +37,13 @@ export const SignInForm: FC = ({}) => {
 				className="flex flex-col gap-4 mb-2"
 				onSubmit={methods.handleSubmit(singIn)}
 			>
-				<FormInput
-					name="email"
-					placeholder="Email"
-				/>
+				<FormInput name="email" placeholder="Email" />
 				<FormInput
 					name="password"
 					placeholder="Password"
 					type="password"
 				/>
-				<Button
-					disabled={isLoading}
-					type="submit"
-				>
+				<Button disabled={isLoading} type="submit">
 					Sign In
 				</Button>
 			</form>
@@ -56,5 +54,5 @@ export const SignInForm: FC = ({}) => {
 			{/*	</span>*/}
 			{/*}*/}
 		</FormProvider>
-	);
-};
+	)
+}

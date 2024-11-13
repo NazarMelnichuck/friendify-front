@@ -1,18 +1,15 @@
-import { z } from "zod";
+import { z } from "zod"
+import { UserMe } from "@/shared/store/use-user-state"
 
 export const Schema = z.object({
 	email: z.string().min(1, "Enter email").email("Invalid email address"),
 	password: z.string(),
-});
+})
 
 export type LoginForm = z.TypeOf<typeof Schema>
 
 export type SignInResponse = {
-	message: string;
-	token: string;
-	user: {
-		name: string;
-		email: string;
-		image: string | null;
-	}
+	message: string
+	token: string
+	user: UserMe
 }

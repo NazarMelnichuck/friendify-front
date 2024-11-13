@@ -1,15 +1,20 @@
-"use client";
+"use client"
 
-import { FC } from "react";
-import { MenuComponent } from "@/shared";
-import { useGetMeApi } from "@/feature/user-menu/api/use-get-me-api";
-import Link from "next/link";
-import { Menu } from "@mantine/core";
+import { FC, useEffect } from "react"
+import { MenuComponent, useUserStore } from "@/shared"
+import { useGetMeApi } from "@/feature/user-menu/api/use-get-me-api"
+import Link from "next/link"
+import { Menu } from "@mantine/core"
 
 export const UserMenu: FC = () => {
-	const {
-		data: user
-	} = useGetMeApi()
+	const { data: user } = useGetMeApi()
+	const { setUser } = useUserStore()
+
+	useEffect(() => {
+		if (user) {
+			setUser(user.data)
+		}
+	}, [user])
 
 	if (!user) {
 		return null
@@ -20,7 +25,10 @@ export const UserMenu: FC = () => {
 			triggerContent={
 				<>
 					<img
-						src={user.data.image || "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnSA1zygA3rubv-VK0DrVcQ02Po79kJhXo_A&s"}
+						src={
+							user.data.image ||
+							"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnSA1zygA3rubv-VK0DrVcQ02Po79kJhXo_A&s"
+						}
 						alt="avatar"
 						className="w-8 h-8 rounded-full"
 					/>
@@ -32,15 +40,11 @@ export const UserMenu: FC = () => {
 			contentBody={
 				<>
 					<Menu.Item>
-						<Link href="/profile">
-							Profile
-						</Link>
+						<Link href="/profile">Profile</Link>
 					</Menu.Item>
 				</>
 			}
-			contentFooter={
-				<span>Logout</span>
-			}
+			contentFooter={<span>Logout</span>}
 		/>
-	);
-};
+	)
+}

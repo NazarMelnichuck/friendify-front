@@ -13,3 +13,6 @@ export { EmptyMessage } from "./ui/empty-message"
 
 export { Block } from "./ui/block"
 export { UsersBlock } from "./ui/users-block"
+
+// Hooks
+export { useUserStore } from "@/shared/store/use-user-state"

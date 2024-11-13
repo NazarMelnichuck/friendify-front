@@ -1,37 +1,38 @@
 import { $axios } from "@/shared/api/axios-instance"
 import { useEffect, useState } from "react"
 import Echo from "laravel-echo"
+import Pusher from "pusher-js"
 
 declare global {
 	interface Window {
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		Pusher: any
+		Echo: Echo
+		Pusher: typeof Pusher
 	}
 }
 
-import Pusher from "pusher-js"
-window.Pusher = Pusher
-
 export const useEcho = () => {
-	const [echoInstance, setEchoInstance] = useState<Echo | null>(null)
+	const [echo, setEcho] = useState<Echo | undefined>(undefined)
 
 	useEffect(() => {
-		const echo = new Echo({
+		// Initialize Pusher and Echo
+		window.Pusher = window.Pusher || Pusher
+
+		window.Echo = new Echo({
 			broadcaster: "reverb",
 			key: process.env.NEXT_PUBLIC_REVERB_APP_KEY,
 			wsHost: process.env.NEXT_PUBLIC_REVERB_HOST,
+			wsPath: process.env.NEXT_PUBLIC_REVERB_PATH,
 			wsPort: process.env.NEXT_PUBLIC_REVERB_PORT,
 			wssPort: process.env.NEXT_PUBLIC_REVERB_PORT,
-			forceTLS:
-				(process.env.NEXT_PUBLIC_REVERB_SCHEME ?? "https") === "https",
-			enabledTransports: ["ws", "wss"],
+			forceTLS: false,
+			enabledTransports: ["ws"],
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			authorizer: (channel: any, options: any) => {
 				return {
 					// eslint-disable-next-line @typescript-eslint/no-explicit-any
 					authorize: (socketId: any, callback: any) => {
 						$axios
-							.post("/api/broadcasting/auth", {
+							.post("/broadcasting/auth", {
 								socket_id: socketId,
 								channel_name: channel.name,
 							})
@@ -46,8 +47,8 @@ export const useEcho = () => {
 			},
 		})
 
-		setEchoInstance(echo)
+		setEcho(window.Echo)
 	}, [])
 
-	return echoInstance
+	return echo
 }

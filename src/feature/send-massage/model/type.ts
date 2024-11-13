@@ -1,3 +1,3 @@
 export type SandMassageRequest = {
-    message: string;
+	content: string
 }

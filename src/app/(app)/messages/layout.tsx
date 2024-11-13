@@ -8,7 +8,7 @@ type Props = {
 export default function Layout({ children }: Props) {
 	return (
 		<div className="grid grid-cols-[300px_1fr] gap-5 h-full overflow-hidden">
-			<ChatList />
+			{/*<ChatList />*/}
 			{children}
 		</div>
 	)

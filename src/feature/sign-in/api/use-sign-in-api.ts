@@ -1,6 +1,6 @@
-import { useMutation } from "react-query";
-import { $axios } from "@/shared/api/axios-instance";
-import { LoginForm, SignInResponse } from "@/feature/sign-in/model/types";
+import { useMutation } from "react-query"
+import { $axios } from "@/shared/api/axios-instance"
+import { LoginForm, SignInResponse } from "@/feature/sign-in/model/types"
 
 export const useSignInApi = () => {
 	return useMutation({
@@ -8,10 +8,12 @@ export const useSignInApi = () => {
 			return await $axios.post<SignInResponse>("login", {
 				email,
 				password,
-			});
+			})
 		},
 		onSuccess: (response) => {
-			if (response?.data.token) localStorage.setItem("token", response.data.token);
-		}
+			if (response?.data.token) {
+				localStorage.setItem("token", response.data.token)
+			}
+		},
 	})
-};
+}

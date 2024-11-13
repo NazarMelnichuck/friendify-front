@@ -6,31 +6,25 @@ type Params = {
 	chat_id: string
 }
 
-export type MassageItem = {
+export type Massage = {
 	id: number
 	user: User
 	chat_id: number
 	content: string
-	is_owner: boolean
+	// is_owner: boolean
 	created_at: string
 	updated_at: string
 }
 
 type GetMessagesRes = {
-	data: MassageItem[]
+	data: Massage[]
 }
 
 export const useGetMessagesApi = (chat_id: string) => {
 	return useQuery({
-		queryKey: ["messages"],
+		queryKey: ["messages", chat_id],
 		queryFn: async () => {
-			try {
-				return await $axios.get<GetMessagesRes>(
-					`chats/${chat_id}/messages`,
-				)
-			} catch (error) {
-				console.error(error)
-			}
+			return await $axios.get<GetMessagesRes>(`chats/${chat_id}/messages`)
 		},
 	})
 }
