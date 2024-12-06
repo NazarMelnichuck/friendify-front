@@ -5,7 +5,6 @@ import { Button, Textarea } from "@/shared"
 import { useSendApi } from "@/feature/send-massage/api/use-send-api"
 import { Send } from "lucide-react"
 import { EmojiPicker } from "@/widgets/emoji-picker"
-import { EmojiClickData } from "emoji-picker-react"
 
 type Props = {
 	chat_id: string
@@ -65,7 +64,7 @@ export const MessageInput: FC<Props> = ({ chat_id }) => {
 				ref={textareaRef}
 			/>
 			<div className="flex gap-1 items-center">
-				<EmojiPicker setEmoji={(emoji) => emojiHandler(emoji.emoji)} />
+				<EmojiPicker setEmoji={(emoji) => emojiHandler(emoji)} />
 				<Button className="p-2" variant="ghost" onClick={sentMessage}>
 					<Send />
 				</Button>

@@ -1,12 +1,16 @@
 import React, { FC, useRef } from "react"
-import { Smile } from "lucide-react"
-import { Button } from "@/shared"
-import data from "@emoji-mart/data"
+
 import Picker from "@emoji-mart/react"
+import data from "@emoji-mart/data"
+
+import { Button } from "@/shared"
+
 import { useOpenPicker } from "@/widgets/emoji-picker/model/use-open-picker"
 
+import { Smile } from "lucide-react"
+
 type Props = {
-	setEmoji: (emoji: undefined) => void
+	setEmoji: (emoji: string) => void
 }
 
 export const EmojiPicker: FC<Props> = ({ setEmoji }) => {
@@ -27,7 +31,9 @@ export const EmojiPicker: FC<Props> = ({ setEmoji }) => {
 				>
 					<Picker
 						data={data}
-						onEmojiSelect={console.log}
+						onEmojiSelect={(e: { native: string }) =>
+							setEmoji(e.native)
+						}
 						previewPosition="none"
 						theme="light"
 					/>
