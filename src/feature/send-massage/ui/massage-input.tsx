@@ -4,6 +4,8 @@ import React, { FC, useEffect, useRef, useState } from "react"
 import { Button, Textarea } from "@/shared"
 import { useSendApi } from "@/feature/send-massage/api/use-send-api"
 import { Send } from "lucide-react"
+import { EmojiPicker } from "@/widgets/emoji-picker"
+import { EmojiClickData } from "emoji-picker-react"
 
 type Props = {
 	chat_id: string
@@ -36,6 +38,10 @@ export const MessageInput: FC<Props> = ({ chat_id }) => {
 		}
 	}
 
+	const emojiHandler = (emoji: string) => {
+		setMessage((prev) => prev + emoji)
+	}
+
 	useEffect(() => {
 		handleInput()
 	}, [message])
@@ -58,9 +64,12 @@ export const MessageInput: FC<Props> = ({ chat_id }) => {
 				onKeyDown={sentMessage}
 				ref={textareaRef}
 			/>
-			<Button className="p-2" variant="ghost" onClick={sentMessage}>
-				<Send />
-			</Button>
+			<div className="flex gap-1 items-center">
+				<EmojiPicker setEmoji={(emoji) => emojiHandler(emoji.emoji)} />
+				<Button className="p-2" variant="ghost" onClick={sentMessage}>
+					<Send />
+				</Button>
+			</div>
 		</form>
 	)
 }

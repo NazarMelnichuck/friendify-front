@@ -16,20 +16,13 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html lang="en">
-			<body className={"antialiased"}>
-				<Providers>
-					{/*<Header />*/}
-					<div className="grid grid-cols-[300px_1fr] gap-5 h-dvh p-5">
-						<Aside />
-						<div className="m-[-10px] h-[calc(100svh-20px)]">
-							<main className="overflow-y-auto h-full p-[10px]">
-								{children}
-							</main>
-						</div>
-					</div>
-				</Providers>
-			</body>
-		</html>
+		<div className="grid grid-cols-[300px_1fr] gap-5 h-dvh p-5">
+			<Aside />
+			<div className="m-[-10px] h-[calc(100svh-20px)]">
+				<main className="overflow-y-auto h-full p-[10px]">
+					{children}
+				</main>
+			</div>
+		</div>
 	)
 }
