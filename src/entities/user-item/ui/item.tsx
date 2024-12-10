@@ -3,17 +3,23 @@ import { cn } from "@/shared/lib/utils"
 import { Send } from "lucide-react"
 import { User } from "../../../../global"
 import { NavLink } from "@/shared"
+import { OnlineIndicator } from "@/shared/ui/online-indicator"
 
 type Props = {
 	data: User
 	color?: "darker" | "lighter"
 	followButton: ReactNode
+	onlineIndicator?: {
+		isActive: boolean
+		isOnline: boolean
+	}
 }
 
 export const Item: FC<Props> = ({
 	data: { id, username, image, email, friend_status },
 	followButton,
 	color = "lighter",
+	onlineIndicator,
 }) => {
 	return (
 		<div
@@ -25,22 +31,19 @@ export const Item: FC<Props> = ({
 				},
 			)}
 		>
-			<img
-				className="size-12"
-				src={
-					image ||
-					"https://cdn-icons-png.flaticon.com/512/6596/6596121.png"
-				}
-				alt={username}
-			/>
+			<div className="relative">
+				<img
+					className="size-12 rounded-full"
+					src={image || "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"}
+					alt={username}
+				/>
+				{onlineIndicator?.isActive && <OnlineIndicator isOnline={onlineIndicator.isOnline} />}
+			</div>
 			<div className="flex flex-col mr-auto">
 				<span className="text-[20px] font-bold">{username}</span>
 			</div>
 			{friend_status && friend_status.status === "accepted" && (
-				<NavLink
-					href={`/messages/${id}`}
-					variant="light"
-				>
+				<NavLink href={`/messages/${id}`} variant="light">
 					<Send />
 				</NavLink>
 			)}

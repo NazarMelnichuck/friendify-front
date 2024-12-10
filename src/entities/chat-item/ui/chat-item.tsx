@@ -2,32 +2,27 @@ import { FC } from "react"
 import { ChatListItemType } from "@/widgets/chat-list/api/types"
 import Link from "next/link"
 import { cn } from "@/shared/lib/utils"
+import { OnlineIndicator } from "@/shared"
 
 type Props = {
 	data: ChatListItemType
 	isOpen: boolean
+	isOnline: boolean
 }
 
-export const ChatItem: FC<Props> = ({
-	data: { id, friend, last_message },
-	isOpen,
-}) => {
+export const ChatItem: FC<Props> = ({ data: { id, friend, last_message }, isOpen, isOnline }) => {
 	return (
 		<Link
 			href={`/messages/${id}`}
-			className={cn(
-				"flex gap-4 bg-white p-3 w-full transition-all duration-200",
-				{
-					"bg-status-active": isOpen,
-					"hover:bg-blue-100": !isOpen,
-				},
-			)}
+			className={cn("flex gap-4 bg-white p-3 w-full transition-all duration-200", {
+				"bg-status-active": isOpen,
+				"hover:bg-blue-100": !isOpen,
+			})}
 		>
-			<img
-				className="w-14 h-14 object-cover rounded-full"
-				src={friend.image}
-				alt="avatar"
-			/>
+			<div className="relative">
+				<img className="w-14 h-14 object-cover rounded-full" src={friend.image} alt="avatar" />
+				<OnlineIndicator isOnline={isOnline} />
+			</div>
 			<div className="flex flex-col items-start gap-2 w-[calc(100%-70px)]">
 				<span
 					className={cn("font-bold transition-all", {
