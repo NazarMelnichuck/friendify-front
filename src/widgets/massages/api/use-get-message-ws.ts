@@ -17,12 +17,9 @@ export const useGetMessageWs = ({ chatId }: Params) => {
 
 	useEffect(() => {
 		if (echo) {
-			echo.private(`chat.${chatId}`).listen(
-				"SentMessageEvent",
-				(data: MessageResponse) => {
-					setMessage(data)
-				},
-			)
+			echo.private(`chat.${chatId}`).listen("SentMessageEvent", (data: MessageResponse) => {
+				setMessage(data)
+			})
 		}
 	}, [echo])
 
