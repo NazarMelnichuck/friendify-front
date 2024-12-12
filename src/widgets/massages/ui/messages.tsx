@@ -8,6 +8,7 @@ import { useGetMessageWs } from "@/widgets/massages/api/use-get-message-ws"
 
 import { Message, useGetMessagesApi } from "@/widgets/massages/api/use-get-messages-api"
 import { MassagesInner } from "@/widgets/massages/ui/components/massages-inner"
+import { TypingMessage } from "@/feature/typing-message"
 
 export const Messages: FC = ({}) => {
 	const [messages, setMessages] = useState<Message[]>()
@@ -42,6 +43,7 @@ export const Messages: FC = ({}) => {
 			<div className="flex flex-col-reverse p-5 flex-grow h-1 overflow-y-auto">
 				<div className="flex flex-col gap-2">{messages && <MassagesInner messages={messages} />}</div>
 			</div>
+			<TypingMessage chatId={data.data.chat_id} friend={data.data.friend} />
 			<MessageInput chatId={data.data.chat_id} friendId={data.data.friend.id} />
 		</div>
 	)

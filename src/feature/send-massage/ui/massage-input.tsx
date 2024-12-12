@@ -5,6 +5,7 @@ import { Button, Textarea } from "@/shared"
 import { useSendApi } from "@/feature/send-massage/api/use-send-api"
 import { Send } from "lucide-react"
 import { EmojiPicker } from "@/widgets/emoji-picker"
+import { useTypingWs } from "@/feature/send-massage/api/use-typing-ws"
 
 type Props = {
 	chatId: number | null
@@ -18,6 +19,7 @@ export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
 	const textareaRef = useRef<HTMLTextAreaElement>(null)
 
 	const { mutate: sendMessage } = useSendApi({ chat_id: chatId, friend_id: friendId })
+	const { typingWSHandle } = useTypingWs({ chatId, friend: friendId })
 
 	const handleInput = () => {
 		if (textareaRef.current) {
@@ -41,9 +43,11 @@ export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
 		setMessage((prev) => prev + emoji)
 	}
 
-	useEffect(() => {
+	const handleTyping = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+		typingWSHandle()
+		setMessage(e.target.value)
 		handleInput()
-	}, [message])
+	}
 
 	const sentMessage = (e: formEventType) => {
 		if (e.key === "Enter" || e.type === "click") {
@@ -59,7 +63,7 @@ export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
 				placeholder="Type message"
 				className="rounded-none placeholder:text-gray-400 resize-none"
 				value={message}
-				onChange={(e) => setMessage(e.target.value)}
+				onChange={(e) => handleTyping(e)}
 				onKeyDown={sentMessage}
 				ref={textareaRef}
 			/>
