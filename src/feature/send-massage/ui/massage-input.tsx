@@ -7,17 +7,17 @@ import { Send } from "lucide-react"
 import { EmojiPicker } from "@/widgets/emoji-picker"
 
 type Props = {
-	chat_id: string
+	chatId: number | null
+	friendId: number
 }
 
-type formEventType = React.KeyboardEvent<HTMLTextAreaElement> &
-	React.MouseEvent<HTMLButtonElement>
+type formEventType = React.KeyboardEvent<HTMLTextAreaElement> & React.MouseEvent<HTMLButtonElement>
 
-export const MessageInput: FC<Props> = ({ chat_id }) => {
+export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
 	const [message, setMessage] = useState("")
 	const textareaRef = useRef<HTMLTextAreaElement>(null)
 
-	const { mutate: sendMessage } = useSendApi({ chat_id })
+	const { mutate: sendMessage } = useSendApi({ chat_id: chatId, friend_id: friendId })
 
 	const handleInput = () => {
 		if (textareaRef.current) {
@@ -48,7 +48,7 @@ export const MessageInput: FC<Props> = ({ chat_id }) => {
 	const sentMessage = (e: formEventType) => {
 		if (e.key === "Enter" || e.type === "click") {
 			e.preventDefault()
-			sendMessage({ content: message })
+			sendMessage({ content: message, friend_id: friendId })
 			setMessage("")
 		}
 	}

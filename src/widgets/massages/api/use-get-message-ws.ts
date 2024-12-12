@@ -3,7 +3,7 @@ import { useEcho } from "@/shared/lib/useEcho"
 import { Message } from "@/widgets/massages/api/use-get-messages-api"
 
 type Params = {
-	chatId: string
+	chatId: number | null | undefined
 }
 
 type MessageResponse = {
@@ -16,12 +16,12 @@ export const useGetMessageWs = ({ chatId }: Params) => {
 	const echo = useEcho()
 
 	useEffect(() => {
-		if (echo) {
+		if (echo && chatId) {
 			echo.private(`chat.${chatId}`).listen("SentMessageEvent", (data: MessageResponse) => {
 				setMessage(data)
 			})
 		}
-	}, [echo])
+	}, [echo, chatId])
 
 	return message
 }

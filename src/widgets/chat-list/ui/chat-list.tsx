@@ -17,7 +17,7 @@ export const ChatList: FC<Props> = ({ className }) => {
 	const { data: chats } = useChatApi()
 	const { users } = useOnlineUsersStore()
 
-	const { chat_id } = useParams()
+	const { username } = useParams()
 
 	return (
 		<div className={clsx("w-[25vw] min-w-[300px] border-r border-gray-border", className)}>
@@ -25,7 +25,7 @@ export const ChatList: FC<Props> = ({ className }) => {
 				chats.data.data.map((chat) => (
 					<ChatItem
 						data={chat}
-						isOpen={Number(chat_id) == chat.id}
+						isOpen={username === chat.friend.username}
 						isOnline={users.includes(chat.friend.id)}
 						key={chat.id}
 					/>

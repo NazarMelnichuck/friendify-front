@@ -1,23 +1,21 @@
 "use client"
 
-import { FC, Fragment, useEffect, useState } from "react"
+import { FC, useEffect, useState } from "react"
 import { useParams } from "next/navigation"
 
-import { MessageItem } from "@/entities/massage-item"
 import { MessageInput } from "@/feature/send-massage/ui/massage-input"
 import { useGetMessageWs } from "@/widgets/massages/api/use-get-message-ws"
 
 import { Message, useGetMessagesApi } from "@/widgets/massages/api/use-get-messages-api"
-import { compareMessageDate } from "@/widgets/massages/model/compare-message-date"
 import { MassagesInner } from "@/widgets/massages/ui/components/massages-inner"
 
 export const Messages: FC = ({}) => {
 	const [messages, setMessages] = useState<Message[]>()
 
-	const { chat_id } = useParams<{ chat_id: string }>()
+	const { username } = useParams<{ username: string }>()
 
-	const { data } = useGetMessagesApi(chat_id)
-	const newMessage = useGetMessageWs({ chatId: chat_id })
+	const { data, isFetching } = useGetMessagesApi(username)
+	const newMessage = useGetMessageWs({ chatId: data?.data.chat_id })
 
 	useEffect(() => {
 		if (data && data.data.data) {
@@ -31,6 +29,10 @@ export const Messages: FC = ({}) => {
 		}
 	}, [newMessage])
 
+	if (!data || isFetching) {
+		return null
+	}
+
 	return (
 		<div className="flex flex-col h-full bg-green-200">
 			<div className="flex items-center gap-4 w-full p-3 bg-white">
@@ -40,7 +42,7 @@ export const Messages: FC = ({}) => {
 			<div className="flex flex-col-reverse p-5 flex-grow h-1 overflow-y-auto">
 				<div className="flex flex-col gap-2">{messages && <MassagesInner messages={messages} />}</div>
 			</div>
-			<MessageInput chat_id={chat_id} />
+			<MessageInput chatId={data.data.chat_id} friendId={data.data.friend.id} />
 		</div>
 	)
 }

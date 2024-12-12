@@ -13,7 +13,7 @@ type Props = {
 export const ChatItem: FC<Props> = ({ data: { id, friend, last_message }, isOpen, isOnline }) => {
 	return (
 		<Link
-			href={`/messages/${id}`}
+			href={`/messages/${friend.username}`}
 			className={cn("flex gap-4 bg-white p-3 w-full transition-all duration-200", {
 				"bg-status-active": isOpen,
 				"hover:bg-blue-100": !isOpen,
