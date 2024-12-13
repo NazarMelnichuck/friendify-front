@@ -1,9 +1,8 @@
 import React from "react"
 import type { Metadata } from "next"
 import "@/shared/styles/globals.scss"
-import { Providers } from "@/shared"
 import { Aside } from "@/widgets/aside"
-import { Header } from "@/widgets/header"
+import { Notifications } from "@/widgets/notifications"
 
 export const metadata: Metadata = {
 	title: "Create Next App",
@@ -23,6 +22,7 @@ export default function RootLayout({
 					{children}
 				</main>
 			</div>
+			<Notifications />
 		</div>
 	)
 }
