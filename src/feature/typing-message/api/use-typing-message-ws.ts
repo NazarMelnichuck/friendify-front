@@ -4,11 +4,11 @@ import { User } from "../../../../global"
 
 type Params = {
 	chatId: number | null
-	friend: User
 }
 
-export const useTypingMessageWs = ({ chatId, friend }: Params) => {
+export const useTypingMessageWs = ({ chatId }: Params) => {
 	const [isTyping, setIsTyping] = useState(false)
+	const [userTyping, setUserTyping] = useState<number>()
 
 	const Echo = useEcho()
 	const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -18,7 +18,7 @@ export const useTypingMessageWs = ({ chatId, friend }: Params) => {
 			const channel = Echo.private(`chat.${chatId}`)
 
 			channel.listenForWhisper("typing", (e: { id: number }) => {
-				console.log(e)
+				setUserTyping(e.id)
 				setIsTyping(true)
 
 				// Очистка попереднього таймера перед створенням нового
@@ -43,5 +43,5 @@ export const useTypingMessageWs = ({ chatId, friend }: Params) => {
 		}
 	}, [Echo, chatId])
 
-	return { isTyping }
+	return { isTyping, userTyping }
 }

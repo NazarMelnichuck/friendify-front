@@ -19,7 +19,7 @@ export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
 	const textareaRef = useRef<HTMLTextAreaElement>(null)
 
 	const { mutate: sendMessage } = useSendApi({ chat_id: chatId, friend_id: friendId })
-	const { typingWSHandle } = useTypingWs({ chatId, friend: friendId })
+	const { typingWSHandle } = useTypingWs({ chatId })
 
 	const handleInput = () => {
 		if (textareaRef.current) {

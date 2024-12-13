@@ -6,11 +6,12 @@ import { useUserStore } from "@/shared"
 type Props = {
 	chatId: number | null
 	friend: User
+	classname?: string
 }
 
-export const TypingMessage: FC<Props> = ({ chatId, friend }) => {
+export const TypingMessage: FC<Props> = ({ chatId, friend, classname }) => {
 	const { id } = useUserStore()
-	const { isTyping } = useTypingMessageWs({ chatId, friend })
+	const { isTyping, userTyping } = useTypingMessageWs({ chatId })
 
-	return friend.id !== id && isTyping && <div>Typing...</div>
+	return userTyping !== id && userTyping === friend.id && isTyping && <div className={classname}>Typing...</div>
 }

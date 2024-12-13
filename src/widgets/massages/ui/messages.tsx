@@ -37,14 +37,29 @@ export const Messages: FC = ({}) => {
 	return (
 		<div className="flex flex-col h-full bg-green-200">
 			<div className="flex items-center gap-4 w-full p-3 bg-white">
-				<img src={data?.data.friend.image} className="w-10 h-10 rounded-full object-cover" alt="avatar" />
+				<img
+					src={data?.data.friend.image}
+					className="w-10 h-10 rounded-full object-cover"
+					alt="avatar"
+				/>
 				<span className="">{data?.data.friend.username}</span>
 			</div>
-			<div className="flex flex-col-reverse p-5 flex-grow h-1 overflow-y-auto">
-				<div className="flex flex-col gap-2">{messages && <MassagesInner messages={messages} />}</div>
+			<div className="flex flex-col h-full relative">
+				<div className="flex flex-col-reverse p-5 pb-8 flex-grow h-1 overflow-y-auto">
+					<div className="flex flex-col gap-2">
+						{messages && <MassagesInner messages={messages} />}
+					</div>
+				</div>
+				<TypingMessage
+					chatId={data.data.chat_id}
+					friend={data.data.friend}
+					classname="absolute bottom-[5px] left-[5px]"
+				/>
 			</div>
-			<TypingMessage chatId={data.data.chat_id} friend={data.data.friend} />
-			<MessageInput chatId={data.data.chat_id} friendId={data.data.friend.id} />
+			<MessageInput
+				chatId={data.data.chat_id}
+				friendId={data.data.friend.id}
+			/>
 		</div>
 	)
 }
