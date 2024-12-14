@@ -1,8 +1,6 @@
 import React from "react"
-import type { Metadata } from "next"
 import "@/shared/styles/globals.scss"
 import { Providers } from "@/shared"
-import { ChatList } from "@/widgets/chat-list"
 
 export const metadata = {
 	title: "Next.js",

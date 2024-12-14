@@ -15,7 +15,7 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<div className="grid grid-cols-[300px_1fr] gap-5 h-dvh p-5">
+		<div className="grid grid-cols-[300px_1fr] gap-5 h-dvh p-5 -xl:grid-cols-[minmax(200px,_25vw),_1fr]">
 			<Aside />
 			<div className="m-[-10px] h-[calc(100svh-20px)]">
 				<main className="overflow-y-auto h-full p-[10px]">

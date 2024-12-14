@@ -1,4 +1,5 @@
 export { Providers } from "./lib/providers"
+export { routes } from "./lib/routes"
 
 // Forms
 export { CustomInput as Input } from "./ui/input/input"

@@ -2,9 +2,9 @@
 export default {
 	extends: [
 		"stylelint-config-standard",
-		"stylelint-prettier/recommended",
-		"stylelint-config-tailwindcss",
 		"stylelint-config-standard-scss",
+		"stylelint-config-tailwindcss",
+		"stylelint-prettier/recommended",
 	],
 	plugins: [
 		// "stylelint-order"
@@ -16,6 +16,13 @@ export default {
 		"media-feature-range-notation": false,
 
 		"color-hex-length": "short",
+
+		"scss/at-rule-no-unknown": [
+			true,
+			{
+				ignoreAtRules: ["screen", "tailwind", "apply", "layer", "variants", "responsive"],
+			},
+		],
 
 		// "declaration-empty-line-before": "never",
 		// "block-closing-brace-newline-before": "always",

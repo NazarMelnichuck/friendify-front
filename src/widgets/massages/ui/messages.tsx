@@ -9,8 +9,9 @@ import { useGetMessageWs } from "@/widgets/massages/api/use-get-message-ws"
 import { Message, useGetMessagesApi } from "@/widgets/massages/api/use-get-messages-api"
 import { MassagesInner } from "@/widgets/massages/ui/components/massages-inner"
 import { TypingMessage } from "@/feature/typing-message"
+import { clsx } from "clsx"
 
-export const Messages: FC = ({}) => {
+export const Messages: FC = () => {
 	const [messages, setMessages] = useState<Message[]>()
 
 	const { username } = useParams<{ username: string }>()

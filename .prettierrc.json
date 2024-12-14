@@ -1,5 +1,7 @@
 {
+  "tabWidth": 4,
   "useTabs": true,
   "semi": false,
-  "printWidth": 120
+  "printWidth": 120,
+  "endOfLine": "auto"
 }

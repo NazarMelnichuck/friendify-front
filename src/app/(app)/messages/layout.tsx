@@ -1,3 +1,5 @@
+"use client"
+
 import React from "react"
 import { ChatList } from "@/widgets/chat-list"
 import { Block } from "@/shared"
@@ -11,7 +13,7 @@ export default function Layout({ children }: Props) {
 		<Block
 			classNames={{
 				root: "h-full !p-0",
-				container: "grid grid-cols-[auto_1fr] h-full overflow-hidden",
+				container: "md:grid md:grid-cols-[minmax(80px,_auto)_1fr] h-full overflow-hidden",
 			}}
 		>
 			<ChatList />
