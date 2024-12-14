@@ -35,7 +35,7 @@ export const FriendsList: FC = ({}) => {
 						isActive: true,
 						isOnline: users.includes(user.id),
 					}}
-					followButton={<FollowButton userId={user.id} friendStatus={user.friend_status} />}
+					actions={<FollowButton userId={user.id} friendStatus={user.friend_status} />}
 				/>
 			))}
 		</UsersBlock>

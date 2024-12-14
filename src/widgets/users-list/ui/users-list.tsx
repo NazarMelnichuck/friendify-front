@@ -36,7 +36,7 @@ export const UsersList: FC = () => {
 						isActive: user.friend_status?.status === FriendStatusValue.FRIEND,
 						isOnline: users.includes(user.id),
 					}}
-					followButton={
+					actions={
 						user.friend_status?.status === FriendStatusValue.PENDING && !user.friend_status.is_sender ? (
 							<AcceptButton userId={user.id} friendStatus={user.friend_status} />
 						) : (

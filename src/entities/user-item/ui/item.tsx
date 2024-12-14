@@ -8,7 +8,7 @@ import { OnlineIndicator } from "@/shared/ui/online-indicator"
 type Props = {
 	data: User
 	color?: "darker" | "lighter"
-	followButton: ReactNode
+	actions: ReactNode
 	onlineIndicator?: {
 		isActive: boolean
 		isOnline: boolean
@@ -17,7 +17,7 @@ type Props = {
 
 export const Item: FC<Props> = ({
 	data: { id, username, image, email, friend_status },
-	followButton,
+	actions,
 	color = "lighter",
 	onlineIndicator,
 }) => {
@@ -47,7 +47,7 @@ export const Item: FC<Props> = ({
 					<Send />
 				</NavLink>
 			)}
-			{followButton}
+			{actions}
 		</div>
 	)
 }

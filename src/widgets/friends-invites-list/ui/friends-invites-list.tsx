@@ -31,7 +31,7 @@ export const FriendsInvitesList: FC<Props> = ({}) => {
 					key={user.id}
 					data={user}
 					color="lighter"
-					followButton={
+					actions={
 						<AcceptButton
 							userId={user.id}
 							friendStatus={user.friend_status}
