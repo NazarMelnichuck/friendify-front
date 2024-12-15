@@ -7,10 +7,15 @@ import { UsersBlock } from "@/shared"
 import { UserItem } from "@/entities/user-item"
 import { FriendStatusValue } from "@/widgets/users-list/model/types"
 import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
+import { useSearchParams } from "next/navigation"
 
 export const UsersList: FC = () => {
-	const [page, setPage] = useState<number>()
+	const searchParams = useSearchParams()
+	const pageParam = searchParams.get("page")
+
+	const [page, setPage] = useState(Number(pageParam))
 	const [searchValue, setSearchValue] = useState<string>()
+
 	const { users } = useOnlineUsersStore()
 
 	const { data: usersData } = useGetUsersApi({

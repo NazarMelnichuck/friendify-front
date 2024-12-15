@@ -14,7 +14,7 @@ export const useGetUsersApi = ({ page, q }: getUsersApiReq) => {
 			return await $axios.get<UsersListResponse>("users", {
 				params: {
 					page: page,
-					q,
+					q: q || null,
 				},
 			})
 		},
