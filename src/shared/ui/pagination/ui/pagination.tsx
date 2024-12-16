@@ -30,7 +30,7 @@ export const CustomPagination: FC<Props> = ({ meta, onChange, ...props }) => {
 
 	useEffect(() => {
 		if (currentPage > 1) {
-			push(`${pathname}/?${createQueryString("page", currentPage)}`, { scroll: true });
+			push(`${pathname}?${createQueryString("page", currentPage)}`, { scroll: true });
 		} else {
 			const params = new URLSearchParams(searchParams.toString());
 			params.delete("page");
@@ -40,7 +40,9 @@ export const CustomPagination: FC<Props> = ({ meta, onChange, ...props }) => {
 	}, [currentPage])
 
 	useEffect(() => {
-		setCurrentPage(1)
+		if (qParam) {
+			setCurrentPage(1)
+		}
 	}, [qParam])
 
 	return (
