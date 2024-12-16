@@ -13,6 +13,7 @@ type Props = {
 	getCurrentPage?: (page: number) => void
 	emptyMessage?: string
 	search?: SearchInputProps
+	isUrlSync?: boolean
 }
 
 export const UsersBlock: FC<Props> = ({
@@ -21,6 +22,7 @@ export const UsersBlock: FC<Props> = ({
 	getCurrentPage,
 	emptyMessage = "No data found",
 	search,
+	isUrlSync
 }) => {
 	const hasChildren = React.Children.count(children) > 0
 
@@ -30,6 +32,7 @@ export const UsersBlock: FC<Props> = ({
 				<SearchUsers
 					onChange={search.onChange}
 					onEnter={search.onEnter}
+					isUrlSync={isUrlSync}
 				/>
 			)}
 			<div className="flex flex-col gap-2 h-full overflow-y-scroll">

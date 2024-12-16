@@ -1,7 +1,7 @@
 "use client"
 
 import { FC, useState } from "react"
-import { useGetUsersApi } from "@/widgets/users-list/api/use-get-users-api"
+import { useGetUsersApi } from "@/widgets/users-list/api/get-users-api"
 import { AcceptButton, FollowButton } from "@/feature/follow-button"
 import { UsersBlock } from "@/shared"
 import { UserItem } from "@/entities/user-item"
@@ -12,9 +12,10 @@ import { useSearchParams } from "next/navigation"
 export const UsersList: FC = () => {
 	const searchParams = useSearchParams()
 	const pageParam = searchParams.get("page")
+	const qParam = searchParams.get("q")
 
-	const [page, setPage] = useState(Number(pageParam))
-	const [searchValue, setSearchValue] = useState<string>()
+	const [page, setPage] = useState(Number(pageParam) || 1)
+	const [searchValue, setSearchValue] = useState(qParam)
 
 	const { users } = useOnlineUsersStore()
 
@@ -29,8 +30,9 @@ export const UsersList: FC = () => {
 			getCurrentPage={(page) => setPage(page)}
 			emptyMessage="No users found"
 			search={{
-				onChange: (value) => setSearchValue(value),
+				onEnter: (value) => setSearchValue(value),
 			}}
+			isUrlSync={false}
 		>
 			{usersData?.data.data.map((user) => (
 				<UserItem

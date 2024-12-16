@@ -121,9 +121,9 @@ export default [
 		},
 	},
 	{
-		plugins: {
-			prettier: prettier,
-		},
+		// plugins: {
+		// 	prettier: prettier,
+		// },
 	},
 	{
 		rules: {
