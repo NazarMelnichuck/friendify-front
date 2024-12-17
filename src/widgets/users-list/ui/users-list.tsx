@@ -1,47 +1,37 @@
 "use client"
 
-import { FC, useState } from "react"
+import { FC } from "react"
+
 import { useGetUsersApi } from "@/widgets/users-list/api/get-users-api"
 import { AcceptButton, FollowButton } from "@/feature/follow-button"
-import { UsersBlock } from "@/shared"
 import { UserItem } from "@/entities/user-item"
 import { FriendStatusValue } from "@/widgets/users-list/model/types"
-import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
-import { useSearchParams } from "next/navigation"
+import { UsersBlock, useUserBlockContext } from "@/widgets/users-block"
 
 export const UsersList: FC = () => {
-	const searchParams = useSearchParams()
-	const pageParam = searchParams.get("page")
-	const qParam = searchParams.get("q")
-
-	const [page, setPage] = useState(Number(pageParam) || 1)
-	const [searchValue, setSearchValue] = useState(qParam)
-
-	const { users } = useOnlineUsersStore()
+	const {
+		page,
+		searchValue,
+		onlineUsers
+	} = useUserBlockContext()
 
 	const { data: usersData } = useGetUsersApi({
 		page: page,
-		q: searchValue,
+		q: searchValue
 	})
 
 	return (
 		<UsersBlock
+			usersApiData={usersData?.data.data}
 			paginationMeta={usersData?.data.meta}
-			getCurrentPage={(page) => setPage(page)}
 			emptyMessage="No users found"
-			search={{
-				onEnter: (value) => setSearchValue(value),
-			}}
-			isUrlSync={false}
 		>
-			{usersData?.data.data.map((user) => (
+			{({ user }) => (
 				<UserItem
 					data={user}
-					color="lighter"
-					key={user.id}
 					onlineIndicator={{
 						isActive: user.friend_status?.status === FriendStatusValue.FRIEND,
-						isOnline: users.includes(user.id),
+						isOnline: onlineUsers.includes(user.id)
 					}}
 					actions={
 						user.friend_status?.status === FriendStatusValue.PENDING && !user.friend_status.is_sender ? (
@@ -50,8 +40,9 @@ export const UsersList: FC = () => {
 							<FollowButton userId={user.id} friendStatus={user.friend_status} />
 						)
 					}
+					key={user.id}
 				/>
-			))}
+			)}
 		</UsersBlock>
 	)
 }

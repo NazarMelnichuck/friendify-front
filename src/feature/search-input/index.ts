@@ -1,1 +1,1 @@
-export { SearchInput as SearchUsers } from "./ui/search-input"
+export { SearchInput } from "./ui/search-input"

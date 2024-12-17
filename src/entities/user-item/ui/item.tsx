@@ -16,7 +16,7 @@ type Props = {
 }
 
 export const Item: FC<Props> = ({
-	data: { id, username, image, email, friend_status },
+	data: { id, username, image, friend_status },
 	actions,
 	color = "lighter",
 	onlineIndicator,
