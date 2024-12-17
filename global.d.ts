@@ -1,4 +1,4 @@
-import { friendStatus } from "@/widgets/users-list/model/types"
+import { friendStatus } from "@/app/(app)/users/components/users-list/model/types"
 
 declare module "*.svg" {
 	import React from "react"

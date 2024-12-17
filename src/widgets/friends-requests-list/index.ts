@@ -1,1 +1,0 @@
-export { FriendsRequestsList } from "./ui/friends-requests-list"

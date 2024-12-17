@@ -1,9 +1,14 @@
-import { FriendsRequestsList } from "@/widgets/friends-requests-list"
+"use client"
 
-type Props = {};
+import {
+	FriendsRequestsList
+} from "@/app/(app)/friends/requests/components/friends-requests-list/ui/friends-requests-list"
+import { UsersBlockProvider } from "@/widgets/users-block"
 
-export default function FriendsRequestsPage(props: Props) {
+export default function FriendsRequestsPage() {
 	return (
-		<FriendsRequestsList />
+		<UsersBlockProvider>
+			<FriendsRequestsList />
+		</UsersBlockProvider>
 	)
 };

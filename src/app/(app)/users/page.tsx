@@ -1,10 +1,12 @@
 "use client"
 
-import { UsersList } from "@/widgets/users-list"
-import { UserBlockProvider } from "@/widgets/users-block"
+import { UsersBlockProvider } from "@/widgets/users-block"
+import { UsersList } from "@/app/(app)/users/components/users-list/ui/users-list"
 
-type Props = {}
-
-export default function Users(props: Props) {
-	return <UserBlockProvider><UsersList /></UserBlockProvider>
+export default function Users() {
+	return (
+		<UsersBlockProvider>
+			<UsersList />
+		</UsersBlockProvider>
+	)
 }

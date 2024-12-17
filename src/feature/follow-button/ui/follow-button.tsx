@@ -5,7 +5,7 @@ import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api"
 import {
 	friendStatus,
 	FriendStatusValue,
-} from "@/widgets/users-list/model/types"
+} from "@/app/(app)/users/components/users-list/model/types"
 import { CircleOff, UserPlus, UserX } from "lucide-react"
 import { useDismissFriendApi } from "@/feature/follow-button/api/use-dismiss-friend-api"
 

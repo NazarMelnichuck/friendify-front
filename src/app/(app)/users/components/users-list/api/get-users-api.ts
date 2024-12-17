@@ -1,6 +1,6 @@
 import { useQuery } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
-import { UsersListResponse } from "@/widgets/users-list/model/types"
+import { UsersListResponse } from "@/app/(app)/users/components/users-list/model/types"
 
 export type getUsersApiReq = {
 	page?: number | string | null

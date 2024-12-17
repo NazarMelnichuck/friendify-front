@@ -4,8 +4,8 @@ import React, { FC, ReactNode, useEffect, useRef } from "react"
 import { Meta, User } from "../../../../global"
 import { EmptyMessage } from "@/shared"
 import { useIntersection } from "@mantine/hooks"
-import { useUserBlockContext } from "@/widgets/users-block"
 import { SearchInput } from "@/feature/search-input"
+import { useUsersBlockContext } from "@/widgets/users-block"
 
 type Props = {
 	usersApiData: User[] | null | undefined
@@ -26,7 +26,7 @@ export const UsersBlock: FC<Props> = ({
 		page,
 		setPage,
 		setSearchValue,
-	} = useUserBlockContext()
+	} = useUsersBlockContext()
 
 	useEffect(() => {
 		if (usersApiData) {

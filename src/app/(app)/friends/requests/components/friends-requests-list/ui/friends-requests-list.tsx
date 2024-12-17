@@ -1,30 +1,29 @@
 "use client"
 
 import { FC } from "react"
-
-import { useGetUsersApi } from "@/widgets/users-list/api/get-users-api"
-import { AcceptButton, FollowButton } from "@/feature/follow-button"
+import { useFriendsRequestsListApi } from "../api/use-friends-requests-list-api"
 import { UserItem } from "@/entities/user-item"
-import { FriendStatusValue } from "@/widgets/users-list/model/types"
-import { UsersBlock, useUserBlockContext } from "@/widgets/users-block"
+import { AcceptButton, FollowButton } from "@/feature/follow-button"
+import { FriendStatusValue } from "@/app/(app)/users/components/users-list/model/types"
+import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
 
-export const UsersList: FC = () => {
+export const FriendsRequestsList: FC = () => {
 	const {
 		page,
 		searchValue,
 		onlineUsers
-	} = useUserBlockContext()
+	} = useUsersBlockContext()
 
-	const { data: usersData } = useGetUsersApi({
+	const { data: usersData } = useFriendsRequestsListApi({
 		page: page,
-		q: searchValue
+		q: searchValue,
 	})
 
 	return (
 		<UsersBlock
 			usersApiData={usersData?.data.data}
 			paginationMeta={usersData?.data.meta}
-			emptyMessage="No users found"
+			emptyMessage="You have no friend requests"
 		>
 			{({ user }) => (
 				<UserItem

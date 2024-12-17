@@ -4,7 +4,7 @@ import { FriendsListResponse } from "@/widgets/friends-list/model/types"
 
 type FriendsListApiReq = {
 	page?: number | string | null
-	q?: string
+	q?: string | null
 }
 
 export const useFriendsListApi = ({ page, q }: FriendsListApiReq) => {
