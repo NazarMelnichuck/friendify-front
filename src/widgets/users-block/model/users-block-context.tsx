@@ -3,7 +3,7 @@ import { User } from "../../../../global"
 import { useSearchParams } from "next/navigation"
 import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
 
-interface userBlockContextType {
+interface usersBlockContextType {
 	users: User[];
 	setUsers: Dispatch<SetStateAction<User[]>>;
 
@@ -16,13 +16,13 @@ interface userBlockContextType {
 	onlineUsers: number[];
 }
 
-const userBlockContext = createContext<userBlockContextType | null>(null);
+const UsersBlockContext = createContext<usersBlockContextType | null>(null);
 
-interface userBlockContextProps {
+interface usersBlockContextProps {
 	children: ReactNode;
 }
 
-export const UserBlockProvider: FC<userBlockContextProps> = ({ children }) => {
+export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => {
 	const [users, setUsers] = useState<User[]>([]);
 
 	const searchParams = useSearchParams()
@@ -45,17 +45,17 @@ export const UserBlockProvider: FC<userBlockContextProps> = ({ children }) => {
 	}
 
 	return (
-		<userBlockContext.Provider value={values}>
+		<UsersBlockContext.Provider value={values}>
 			{children}
-		</userBlockContext.Provider>
+		</UsersBlockContext.Provider>
 	);
 };
 
-export const useUserBlockContext = () => {
-	const context = useContext(userBlockContext);
+export const useUsersBlockContext = () => {
+	const context = useContext(UsersBlockContext);
 
 	if (!context) {
-		throw new Error("useUser must be used within a UserBlockProvider");
+		throw new Error("useUser must be used within a UsersBlockProvider");
 	}
 
 	return context;
