@@ -24,7 +24,7 @@ interface usersBlockContextProps {
 
 export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => {
 	const [users, setUsers] = useState<User[]>([]);
-	
+
 	const searchParams = useSearchParams()
 	const pageParam = searchParams.get("page")
 	const qParam = searchParams.get("q")

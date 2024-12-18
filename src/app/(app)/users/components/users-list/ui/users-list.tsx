@@ -13,6 +13,7 @@ export const UsersList: FC = () => {
 		onlineUsers
 	} = useUsersBlockContext()
 
+	const a = [ 1, 2, 3, 3 ]
 	const { data: usersData } = useGetUsersApi({
 		page: page,
 		q: searchValue
@@ -32,11 +33,19 @@ export const UsersList: FC = () => {
 						isOnline: onlineUsers.includes(user.id)
 					}}
 					actions={
-						user.friend_status?.status === FriendStatusValue.PENDING && !user.friend_status.is_sender ? (
-							<AcceptButton userId={user.id} friendStatus={user.friend_status} />
-						) : (
-							<FollowButton userId={user.id} friendStatus={user.friend_status} />
-						)
+						user.friend_status?.status === FriendStatusValue.PENDING &&
+						!user.friend_status.is_sender
+							? (
+								<AcceptButton
+									userId={user.id}
+									friendStatus={user.friend_status}
+								/>
+							) : (
+								<FollowButton
+									userId={user.id}
+									friendStatus={user.friend_status}
+								/>
+							)
 					}
 					key={user.id}
 				/>
