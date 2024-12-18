@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en">
+		<html lang="en" data-mantine-color-scheme="light">
 			<body className={"antialiased"}>
 				<Providers>{children}</Providers>
 			</body>

@@ -1,7 +1,7 @@
 "use client"
 import React from "react"
 import { QueryClient, QueryClientProvider } from "react-query"
-import { ColorSchemeScript, MantineProvider } from "@mantine/core"
+import { createTheme, MantineProvider } from "@mantine/core"
 
 const queryClient = new QueryClient({
 	defaultOptions: {
@@ -11,11 +11,14 @@ const queryClient = new QueryClient({
 	},
 })
 
+const theme = createTheme({
+	cursorType: "pointer",
+});
+
 export const Providers = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<QueryClientProvider client={queryClient}>
-			<MantineProvider>
-				<ColorSchemeScript />
+			<MantineProvider theme={theme} defaultColorScheme="light">
 				{children}
 			</MantineProvider>
 		</QueryClientProvider>
