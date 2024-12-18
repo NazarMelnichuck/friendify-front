@@ -7,9 +7,10 @@ type Props = {
 };
 
 export const MessagesHeader: FC<Props> = ({ username, image }) => {
+
 	return (
 		<div className="flex items-center gap-4 w-full p-3 bg-white">
-			<ButtonPreviousPage />
+			<ButtonPreviousPage className="md:hidden" />
 			<img
 				src={image}
 				className="w-10 h-10 rounded-full object-cover"
