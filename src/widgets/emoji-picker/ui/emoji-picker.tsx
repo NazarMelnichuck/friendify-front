@@ -26,7 +26,7 @@ export const EmojiPicker: FC<Props> = ({ setEmoji }) => {
 		<div className="relative">
 			{isOpen && (
 				<div
-					className="absolute bottom-10 right-[-20px]"
+					className="absolute bottom-10 right-[-70px] md:right-[-20px]"
 					ref={emojiPickerRef}
 				>
 					<Picker

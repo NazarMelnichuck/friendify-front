@@ -69,7 +69,11 @@ export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
 			/>
 			<div className="flex gap-1 items-center">
 				<EmojiPicker setEmoji={(emoji) => emojiHandler(emoji)} />
-				<Button className="p-2" variant="ghost" onClick={sentMessage}>
+				<Button
+					className="p-2"
+					variant="ghost"
+					onClick={sentMessage}
+				>
 					<Send />
 				</Button>
 			</div>
