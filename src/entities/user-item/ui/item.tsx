@@ -25,7 +25,7 @@ export const Item: FC<Props> = ({
 	return (
 		<div
 			className={cn(
-				"flex items-center gap-4 p-3 shadow-shadow-back rounded-container transition-all duration-200 mr-2",
+				" flex items-center gap-4 p-3 shadow-shadow-block rounded-container transition-all duration-200 mr-2",
 				{
 					"bg-blue-900/90": color === "darker",
 					"bg-white": color === "lighter"

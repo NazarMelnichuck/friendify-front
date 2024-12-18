@@ -11,7 +11,7 @@ import styles from "./style.module.scss"
 import { useMediaQuery } from "@mantine/hooks"
 
 export const Aside: FC = () => {
-	const matches = useMediaQuery("(min-width: 768px)")
+	// const matches = useMediaQuery("(min-width: 768px)")
 
 	return (
 		<Block
@@ -21,7 +21,7 @@ export const Aside: FC = () => {
 			}}
 		>
 			<LinksList />
-			{matches && <UserMenu />}
+			{/*{matches && <UserMenu />}*/}
 		</Block>
 	)
 }
