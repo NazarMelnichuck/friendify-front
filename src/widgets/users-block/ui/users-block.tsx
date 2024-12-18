@@ -26,7 +26,10 @@ export const UsersBlock: FC<Props> = ({ children, usersApiData, paginationMeta, 
 					return usersApiData
 				}
 
-				return [...prev, ...usersApiData]
+				const newUsers = usersApiData.filter(
+					(newUser) => !prev.some((user) => user.id === newUser.id)
+				);
+				return [...prev, ...newUsers];
 			})
 		}
 	}, [usersApiData])
@@ -36,6 +39,8 @@ export const UsersBlock: FC<Props> = ({ children, usersApiData, paginationMeta, 
 			setPage(Number(page))
 		}
 	}, [])
+
+	console.log(users)
 
 	return (
 		<div className="flex flex-col gap-5 h-full">
