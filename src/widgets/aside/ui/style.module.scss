@@ -1,16 +1,41 @@
 .root {
-	height: 100%;
+	height: auto;
+
+	@screen -md {
+		padding: 10px;
+	}
+
+	@screen md {
+		height: 100%;
+	}
 }
 
 .container {
 	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	height: 100%;
+	justify-content: center;
+	height: auto;
+
+	@screen md {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		height: 100%;
+	}
 }
 
 .links {
 	display: flex;
-	flex-direction: column;
 	gap: 10px;
+
+	span {
+		display: none;
+	}
+
+	@screen md {
+		flex-direction: column;
+
+		span {
+			display: inline;
+		}
+	}
 }

@@ -1,8 +1,9 @@
 import React from "react"
 import type { Metadata } from "next"
-import "@/shared/styles/globals.scss"
 import { Aside } from "@/widgets/aside"
 import { Notifications } from "@/widgets/notifications"
+
+import styles from "@/shared/styles/app-layout.module.scss"
 
 export const metadata: Metadata = {
 	title: "Create Next App",
@@ -16,7 +17,7 @@ export default function RootLayout({
 }>) {
 	return (
 		// <div className="grid grid-cols-[300px_1fr] gap-5 h-dvh p-5 -xl:grid-cols-[minmax(200px,_25vw),_1fr]">
-		<div className="grid grid-cols-[300px_1fr] gap-5 h-dvh p-5 -xl:grid-cols-[minmax(200px,_25vw),_1fr]">
+		<div className={styles.appLayout}>
 			<Aside />
 			<div className="m-[-10px] h-[calc(100svh-20px)]">
 				<main className="overflow-y-auto h-full p-[10px]">

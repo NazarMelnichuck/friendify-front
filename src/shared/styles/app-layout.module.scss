@@ -1,15 +1,33 @@
+.appLayout {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 20px;
+	padding: 10px;
+	height: 100vh;
+
+	@screen md {
+		display: grid;
+		grid-template-columns: minmax(200px, 25vw) 1fr;
+		padding: 20px;
+	}
+
+	@screen xl {
+		grid-template-columns: 300px 1fr;
+	}
+}
+
 .block {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: theme("colors.blue.950");
-    height: 100dvh;
-    padding: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	background: theme("colors.blue.950");
+	height: 100dvh;
+	padding: 20px;
 }
 
 .title {
-    font-size: theme("fontSize.4xl");
-    color: theme("colors.white");
-    font-weight: 600;
-    margin-bottom: 20px;
+	font-size: theme("fontSize.4xl");
+	color: theme("colors.white");
+	font-weight: 600;
+	margin-bottom: 20px;
 }

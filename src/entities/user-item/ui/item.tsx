@@ -31,7 +31,7 @@ export const Item: FC<Props> = ({
 				}
 			)}
 		>
-			<div className="relative">
+			<div className="relative flex-shrink-0">
 				<img
 					className="size-12 rounded-full"
 					src={image || "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"}
@@ -39,8 +39,8 @@ export const Item: FC<Props> = ({
 				/>
 				{onlineIndicator?.isActive && <OnlineIndicator isOnline={onlineIndicator.isOnline} />}
 			</div>
-			<div className="flex flex-col mr-auto">
-				<span className="text-[20px] font-bold">{username}</span>
+			<div className="flex flex-col mr-auto min-w-0">
+				<span className="text-[20px] font-bold truncate w-full">{username}</span>
 			</div>
 			{friend_status && friend_status.status === "accepted" && (
 				<NavLink
