@@ -11,11 +11,11 @@ import styles from "./style.module.scss"
 import { useMediaQuery } from "@mantine/hooks"
 
 export const Aside: FC = () => {
-	const matches =  useMediaQuery("(min-width: 768px)")
+	const matches = useMediaQuery("(min-width: 768px)")
 
 	return (
 		<Block
-			classNames={{
+			 classNames={{
 				root: styles.root,
 				container: styles.container,
 			}}

@@ -9,7 +9,7 @@ import { useGetMessageWs } from "@/widgets/massages/api/use-get-message-ws"
 import { Message, useGetMessagesApi } from "@/widgets/massages/api/use-get-messages-api"
 import { MassagesInner } from "@/widgets/massages/ui/components/massages-inner"
 import { TypingMessage } from "@/feature/typing-message"
-import { clsx } from "clsx"
+import { MessagesHeader } from "@/widgets/massages/ui/components/messages-header"
 
 export const Messages: FC = () => {
 	const [messages, setMessages] = useState<Message[]>()
@@ -37,14 +37,7 @@ export const Messages: FC = () => {
 
 	return (
 		<div className="flex flex-col h-full bg-green-200">
-			<div className="flex items-center gap-4 w-full p-3 bg-white">
-				<img
-					src={data?.data.friend.image}
-					className="w-10 h-10 rounded-full object-cover"
-					alt="avatar"
-				/>
-				<span className="">{data?.data.friend.username}</span>
-			</div>
+			<MessagesHeader image={data.data.friend.image} username={data.data.friend.username} />
 			<div className="flex flex-col h-full relative">
 				<div className="flex flex-col-reverse p-5 pb-8 flex-grow h-1 overflow-y-auto">
 					<div className="flex flex-col gap-2">
