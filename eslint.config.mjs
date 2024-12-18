@@ -5,7 +5,7 @@ import pluginReact from "eslint-plugin-react"
 import airbnb from "eslint-config-airbnb"
 import airbnbHooks from "eslint-config-airbnb/hooks"
 import airbnbTypescript from "eslint-config-airbnb-typescript"
-import prettier from "eslint-plugin-prettier"
+import prettier from "eslint-plugin-prettier/recommended"
 import eslintConfigPrettier from "eslint-config-prettier"
 
 const importRules = {
@@ -18,9 +18,9 @@ const importRules = {
 	"eslint/no-restricted-imports": [
 		0,
 		{
-			allowTypeImports: true,
-		},
-	],
+			allowTypeImports: true
+		}
+	]
 }
 
 const reactRules = {
@@ -30,16 +30,16 @@ const reactRules = {
 	"react/jsx-max-props-per-line": [
 		2,
 		{
-			maximum: 1,
-		},
+			maximum: 1
+		}
 	],
 	"react/jsx-no-useless-fragment": [0],
 	"react/jsx-props-no-spreading": [0],
 	"react/jsx-tag-spacing": [
 		1,
 		{
-			beforeSelfClosing: "always",
-		},
+			beforeSelfClosing: "always"
+		}
 	],
 	"react/no-array-index-key": [0],
 	"react/no-children-prop": [0],
@@ -56,11 +56,11 @@ const reactRules = {
 			arrow: "parens",
 			condition: "ignore",
 			logical: "ignore",
-			prop: "ignore",
-		},
+			prop: "ignore"
+		}
 	],
 	"react-hooks/exhaustive-deps": [0],
-	"react-hooks/rules-of-hooks": [0],
+	"react-hooks/rules-of-hooks": [0]
 }
 
 const typescriptRules = {
@@ -70,7 +70,7 @@ const typescriptRules = {
 	"@typescript-eslint/no-shadow": [0],
 	"@typescript-eslint/no-throw-literal": [0],
 	"@typescript-eslint/no-use-before-define": [0],
-	"@typescript-eslint/ban-ts-comment": [0],
+	"@typescript-eslint/ban-ts-comment": [0]
 }
 
 const otherRules = {
@@ -90,7 +90,7 @@ const otherRules = {
 	"linebreak-style": [0],
 	"quote-props": [0],
 	"react/jsx-one-expression-per-line": [0],
-	"react/jsx-boolean-value": [0],
+	"react/jsx-boolean-value": [0]
 }
 
 const formattingRules = {
@@ -99,32 +99,33 @@ const formattingRules = {
 	"react/jsx-max-props-per-line": [
 		2,
 		{
-			maximum: 1,
-		},
+			maximum: 1
+		}
 	],
 	"react/jsx-indent-props": [2, "tab"],
 	"react/jsx-indent": [2, "tab"],
 	"object-curly-spacing": ["warn", "always"],
-	"react/jsx-closing-tag-location": ["warn", "tag-aligned"],
+	"react/jsx-closing-tag-location": ["warn", "tag-aligned"]
 }
 
 export default [
 	js.configs.recommended,
 	...tseslint.configs.recommended,
 	pluginReact.configs.flat.recommended,
+	eslintConfigPrettier,
 	{
-		files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],
+		files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"]
 	},
 	{
 		languageOptions: {
-			globals: globals.browser,
-		},
+			globals: globals.browser
+		}
 	},
-	{
-		plugins: {
-			prettier: prettier,
-		},
-	},
+	// {
+	// 	plugins: {
+	// 		prettier: prettier,
+	// 	},
+	// },
 	{
 		rules: {
 			...airbnbHooks.rules.browser,
@@ -134,9 +135,9 @@ export default [
 			...reactRules,
 			...typescriptRules,
 			...otherRules,
-			...formattingRules,
-			"prettier/prettier": "warn",
-		},
+			...formattingRules
+			// "prettier/prettier": "warn"
+		}
 	},
-	eslintConfigPrettier,
+	prettier
 ]

@@ -8,15 +8,11 @@ import { FriendStatusValue } from "@/app/(app)/users/components/users-list/model
 import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
 
 export const FriendsRequestsList: FC = () => {
-	const {
-		page,
-		searchValue,
-		onlineUsers
-	} = useUsersBlockContext()
+	const { page, searchValue, onlineUsers } = useUsersBlockContext()
 
 	const { data: usersData } = useFriendsRequestsListApi({
 		page: page,
-		q: searchValue,
+		q: searchValue
 	})
 
 	return (
@@ -34,9 +30,15 @@ export const FriendsRequestsList: FC = () => {
 					}}
 					actions={
 						user.friend_status?.status === FriendStatusValue.PENDING && !user.friend_status.is_sender ? (
-							<AcceptButton userId={user.id} friendStatus={user.friend_status} />
+							<AcceptButton
+								userId={user.id}
+								friendStatus={user.friend_status}
+							/>
 						) : (
-							<FollowButton userId={user.id} friendStatus={user.friend_status} />
+							<FollowButton
+								userId={user.id}
+								friendStatus={user.friend_status}
+							/>
 						)
 					}
 					key={user.id}

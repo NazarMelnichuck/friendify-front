@@ -12,7 +12,7 @@ export const IntersectionPagination: FC<Props> = ({ paginationMeta, containerRef
 	const { ref, entry } = useIntersection({
 		root: containerRef.current,
 		threshold: 0.1,
-		rootMargin: "200px",
+		rootMargin: "200px"
 	})
 
 	useEffect(() => {

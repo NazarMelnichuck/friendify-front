@@ -40,7 +40,10 @@ export const UsersBlock: FC<Props> = ({ children, usersApiData, paginationMeta, 
 	return (
 		<div className="flex flex-col gap-5 h-full">
 			<SearchInput onEnter={(value) => setSearchValue(value)} />
-			<div className="flex flex-col gap-2 h-full overflow-y-scroll" ref={containerRef}>
+			<div
+				className="flex flex-col gap-2 h-full overflow-y-scroll"
+				ref={containerRef}
+			>
 				{children && users ? (
 					users.map((user, index) => children({ user, index }))
 				) : (

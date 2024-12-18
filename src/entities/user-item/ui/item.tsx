@@ -19,7 +19,7 @@ export const Item: FC<Props> = ({
 	data: { id, username, image, friend_status },
 	actions,
 	color = "lighter",
-	onlineIndicator,
+	onlineIndicator
 }) => {
 	return (
 		<div
@@ -27,8 +27,8 @@ export const Item: FC<Props> = ({
 				"flex items-center gap-4 p-3 shadow-shadow-back rounded-container transition-all duration-200 mr-2",
 				{
 					"bg-blue-900/90": color === "darker",
-					"bg-white": color === "lighter",
-				},
+					"bg-white": color === "lighter"
+				}
 			)}
 		>
 			<div className="relative">
@@ -43,7 +43,10 @@ export const Item: FC<Props> = ({
 				<span className="text-[20px] font-bold">{username}</span>
 			</div>
 			{friend_status && friend_status.status === "accepted" && (
-				<NavLink href={`/messages/${id}`} variant="light">
+				<NavLink
+					href={`/messages/${id}`}
+					variant="light"
+				>
 					<Send />
 				</NavLink>
 			)}
