@@ -44,7 +44,7 @@ export const UsersBlock: FC<Props> = ({ children, usersApiData, paginationMeta, 
 				className="flex flex-col gap-2 h-full overflow-y-scroll"
 				ref={containerRef}
 			>
-				{children && users ? (
+				{children && !!users.length ? (
 					users.map((user, index) => children({ user, index }))
 				) : (
 					<EmptyMessage className="flex justify-center items-center h-full">{emptyMessage}</EmptyMessage>
