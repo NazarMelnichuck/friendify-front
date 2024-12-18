@@ -19,7 +19,7 @@ export const ChatList: FC<Props> = ({ className }) => {
 	const { data: chats } = useChatApi()
 	const { users } = useOnlineUsersStore()
 
-	const matches = useMediaQuery("(min-width: 768px)");
+	const matches = useMediaQuery("(min-width: 768px)")
 
 	const { username } = useParams()
 
@@ -35,7 +35,7 @@ export const ChatList: FC<Props> = ({ className }) => {
 							classNames={{
 								root: styles.chatItem,
 								img: styles.img,
-								content: styles.content
+								content: styles.content,
 							}}
 							key={chat.id}
 						/>

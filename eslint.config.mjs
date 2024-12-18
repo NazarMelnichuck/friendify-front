@@ -21,7 +21,7 @@ const importRules = {
 			allowTypeImports: true,
 		},
 	],
-};
+}
 
 const reactRules = {
 	"react/jsx-first-prop-new-line": ["error", "multiline"],
@@ -30,7 +30,7 @@ const reactRules = {
 	"react/jsx-max-props-per-line": [
 		2,
 		{
-			maximum: 2,
+			maximum: 1,
 		},
 	],
 	"react/jsx-no-useless-fragment": [0],
@@ -61,7 +61,7 @@ const reactRules = {
 	],
 	"react-hooks/exhaustive-deps": [0],
 	"react-hooks/rules-of-hooks": [0],
-};
+}
 
 const typescriptRules = {
 	"@/quotes": [2, "double"],
@@ -71,7 +71,7 @@ const typescriptRules = {
 	"@typescript-eslint/no-throw-literal": [0],
 	"@typescript-eslint/no-use-before-define": [0],
 	"@typescript-eslint/ban-ts-comment": [0],
-};
+}
 
 const otherRules = {
 	"arrow-body-style": [0],
@@ -83,30 +83,30 @@ const otherRules = {
 	"no-return-assign": [0],
 	"no-underscore-dangle": [0],
 	"func-names": [0],
-	"eqeqeq": [0],
+	eqeqeq: [0],
 	"consistent-return": [0],
 	"operator-linebreak": [0],
-	"radix": [0],
+	radix: [0],
 	"linebreak-style": [0],
 	"quote-props": [0],
 	"react/jsx-one-expression-per-line": [0],
 	"react/jsx-boolean-value": [0],
-};
+}
 
 const formattingRules = {
-	"indent": [1, "tab", { SwitchCase: 1 }],
+	indent: [1, "tab", { SwitchCase: 1 }],
 	"react/jsx-first-prop-new-line": ["error", "multiline"],
 	"react/jsx-max-props-per-line": [
 		2,
 		{
-			maximum: 2,
+			maximum: 1,
 		},
 	],
 	"react/jsx-indent-props": [2, "tab"],
 	"react/jsx-indent": [2, "tab"],
 	"object-curly-spacing": ["warn", "always"],
-};
-
+	"react/jsx-closing-tag-location": ["warn", "tag-aligned"],
+}
 
 export default [
 	js.configs.recommended,
@@ -121,9 +121,9 @@ export default [
 		},
 	},
 	{
-		// plugins: {
-		// 	prettier: prettier,
-		// },
+		plugins: {
+			prettier: prettier,
+		},
 	},
 	{
 		rules: {
@@ -135,8 +135,8 @@ export default [
 			...typescriptRules,
 			...otherRules,
 			...formattingRules,
-			// "prettier/prettier": "warn",
+			"prettier/prettier": "warn",
 		},
 	},
-	// eslintConfigPrettier,
+	eslintConfigPrettier,
 ]
