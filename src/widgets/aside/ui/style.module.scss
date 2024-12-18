@@ -13,6 +13,7 @@
 .container {
 	display: flex;
 	justify-content: center;
+	gap: 10px;
 	height: auto;
 
 	@screen md {
@@ -24,14 +25,19 @@
 }
 
 .links {
-	display: flex;
+	display: contents;
 	gap: 10px;
+
+	a {
+		padding: 10px;
+	}
 
 	span {
 		display: none;
 	}
 
 	@screen md {
+		display: flex;
 		flex-direction: column;
 
 		span {

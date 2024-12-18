@@ -10,19 +10,13 @@ export const useGetOnlineUsersWs = () => {
 		if (echo) {
 			echo.join("online")
 				.here((usersIds: number[]) => {
-					console.log("here", usersIds)
 					setUser(usersIds)
 				})
 				.joining((usersId: number) => {
-					console.log("joining", usersId)
 					setUser(usersId)
 				})
 				.leaving((usersId: number) => {
-					console.log("leaving", usersId)
 					deleteUser(usersId)
-				})
-				.listen("UserOnlineEvent", (data: number) => {
-					console.log("listen", data)
 				})
 		}
 	}, [echo])

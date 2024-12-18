@@ -1,5 +1,4 @@
-@import url("@mantine/core/styles.css");
-
+@import "@mantine/core/styles.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,6 +11,7 @@
 
 body {
 	background-color: theme("colors.blue-50");
+	min-width: 320px;
 }
 
 ::-webkit-scrollbar {
