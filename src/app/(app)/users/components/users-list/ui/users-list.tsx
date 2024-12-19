@@ -13,7 +13,6 @@ export const UsersList: FC = () => {
 		onlineUsers
 	} = useUsersBlockContext()
 
-	const a = [ 1, 2, 3, 3 ]
 	const { data: usersData } = useGetUsersApi({
 		page: page,
 		q: searchValue
@@ -21,33 +20,32 @@ export const UsersList: FC = () => {
 
 	return (
 		<UsersBlock
-			usersApiData={usersData?.data.data}
-			paginationMeta={usersData?.data.meta}
+			usersApiData={ usersData?.data.data }
+			paginationMeta={ usersData?.data.meta }
 			emptyMessage="No users found"
 		>
 			{({ user }) => (
 				<UserItem
-					data={user}
+					data={ user }
 					onlineIndicator={{
 						isActive: user.friend_status?.status === FriendStatusValue.FRIEND,
 						isOnline: onlineUsers.includes(user.id)
 					}}
 					actions={
-						user.friend_status?.status === FriendStatusValue.PENDING &&
-						!user.friend_status.is_sender
+						user.friend_status?.status === FriendStatusValue.PENDING && !user.friend_status.is_sender
 							? (
 								<AcceptButton
-									userId={user.id}
-									friendStatus={user.friend_status}
+									userId={ user.id }
+									friendStatus={ user.friend_status }
 								/>
 							) : (
 								<FollowButton
-									userId={user.id}
-									friendStatus={user.friend_status}
+									userId={ user.id }
+									friendStatus={ user.friend_status }
 								/>
 							)
 					}
-					key={user.id}
+					key={ user.id }
 				/>
 			)}
 		</UsersBlock>

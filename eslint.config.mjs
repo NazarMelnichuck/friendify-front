@@ -8,6 +8,10 @@ import airbnbTypescript from "eslint-config-airbnb-typescript"
 import prettier from "eslint-plugin-prettier"
 import eslintConfigPrettier from "eslint-config-prettier"
 
+import stylisticJs from "@stylistic/eslint-plugin-js"
+import stylisticTs from "@stylistic/eslint-plugin-ts"
+import stylisticJsx from "@stylistic/eslint-plugin-jsx"
+
 const importRules = {
 	"import/extensions": [ 0 ],
 	"import/order": [ 0 ],
@@ -24,48 +28,91 @@ const importRules = {
 };
 
 const reactRules = {
-	"react/jsx-first-prop-new-line": [ "error", "multiline" ],
-	"react/jsx-indent": [ 2, "tab" ],
-	"react/jsx-indent-props": [ 2, "tab" ],
-	"react/jsx-max-props-per-line": [
-		2,
+	"@stylistic/jsx/jsx-indent": [
+		"error",
+		"tab",
 		{
-			maximum: 1,
-		},
+			checkAttributes: true,
+			indentLogicalExpressions: true
+		}
 	],
+
+	"@stylistic/jsx/jsx-indent-props": [
+		"error",
+		{
+			indentMode: "tab",
+			ignoreTernaryOperator: true
+		}
+	],
+
+	"@stylistic/jsx/jsx-max-props-per-line": [
+		"error",
+		{
+			"when": "always",
+			maximum: 1
+		}
+	],
+
 	"react/jsx-no-useless-fragment": [ 0 ],
 	"react/jsx-props-no-spreading": [ 0 ],
-	"react/jsx-tag-spacing": [
-		1,
-		{
-			beforeSelfClosing: "always",
-		},
-	],
 	"react/no-array-index-key": [ 0 ],
 	"react/no-children-prop": [ 0 ],
 	"react/no-danger": [ 0 ],
 	"react/prop-types": [ 0 ],
 	"react/react-in-jsx-scope": [ 0 ],
 	"react/require-default-props": [ 0 ],
-	"react/jsx-wrap-multilines": [
-		1,
-		{
-			declaration: "parens",
-			assignment: "parens",
-			return: "parens",
-			arrow: "parens",
-			condition: "ignore",
-			logical: "ignore",
-			prop: "ignore",
-		},
-	],
+	// "react/jsx-wrap-multilines": [
+	// 	1,
+	// 	{
+	// 		declaration: "parens",
+	// 		assignment: "parens",
+	// 		return: "parens",
+	// 		arrow: "parens",
+	// 		condition: "ignore",
+	// 		logical: "ignore",
+	// 		prop: "ignore",
+	// 	},
+	// ],
 	"react-hooks/exhaustive-deps": [ 0 ],
 	"react-hooks/rules-of-hooks": [ 0 ],
-	"react/jsx-closing-bracket-location": [
+	"@stylistic/jsx/jsx-closing-bracket-location": [
 		"error",
 		{
 			nonEmpty: "line-aligned",
 			selfClosing: "line-aligned"
+		}
+	],
+	"@stylistic/jsx/jsx-closing-tag-location": [ "error", "tag-aligned" ],
+	"@stylistic/jsx/jsx-curly-spacing": [
+		2,
+		{
+			"when": "always",
+			"spacing": {
+				"objectLiterals": "never"
+			}
+		}
+	],
+	"@stylistic/jsx/jsx-equals-spacing": [ "error", "never" ],
+
+	"@stylistic/jsx/jsx-tag-spacing": [
+		"error",
+		{
+			"closingSlash": "never",
+			"beforeSelfClosing": "always",
+			"afterOpening": "never",
+			"beforeClosing": "never"
+		}
+	],
+
+	"@stylistic/jsx/jsx-wrap-multilines": [
+		"error",
+		{
+			declaration: "parens-new-line",
+			assignment: "parens-new-line",
+			return: "parens-new-line",
+			arrow: "parens-new-line",
+			condition: "parens-new-line",
+			logical: "parens-new-line"
 		}
 	],
 };
@@ -100,8 +147,11 @@ const otherRules = {
 };
 
 const formattingRules = {
-	"indent": [ 1, "tab", { SwitchCase: 1 } ],
-	"react/jsx-first-prop-new-line": [ "error", "multiline" ],
+	"indent": "off",
+	"@stylistic/js/indent": [ "error", "tab", {
+		"SwitchCase": 1
+	} ],
+	"@stylistic/jsx/jsx-first-prop-new-line": [ "error", "multiline" ],
 	"object-curly-spacing": [ "warn", "always" ],
 	"no-mixed-spaces-and-tabs": [ "error", "smart-tabs" ],
 	"no-multi-spaces": [ 0 ],
@@ -127,11 +177,14 @@ export default [
 			globals: globals.browser,
 		},
 	},
-	// {
-	// 	plugins: {
-	// 		prettier: prettier,
-	// 	},
-	// },
+	{
+		plugins: {
+			"@stylistic/js": stylisticJs,
+			"@stylistic/ts": stylisticTs,
+			"@stylistic/jsx": stylisticJsx,
+			// prettier: prettier,
+		},
+	},
 	{
 		rules: {
 			...airbnbHooks.rules.browser,

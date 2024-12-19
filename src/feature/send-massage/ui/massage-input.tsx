@@ -1,6 +1,6 @@
 "use client"
 
-import React, { FC, useEffect, useRef, useState } from "react"
+import React, { FC, useRef, useState } from "react"
 import { Button, Textarea } from "@/shared"
 import { useSendApi } from "@/feature/send-massage/api/use-send-api"
 import { Send } from "lucide-react"
@@ -15,7 +15,7 @@ type Props = {
 type formEventType = React.KeyboardEvent<HTMLTextAreaElement> & React.MouseEvent<HTMLButtonElement>
 
 export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
-	const [message, setMessage] = useState("")
+	const [ message, setMessage ] = useState("")
 	const textareaRef = useRef<HTMLTextAreaElement>(null)
 
 	const { mutate: sendMessage } = useSendApi({ chat_id: chatId, friend_id: friendId })
