@@ -9,7 +9,6 @@ import { UserItem } from "@/entities/user-item"
 import { Meta, User } from "../../../../global"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 
-
 type Props = {
 	usersApiData: User[] | null | undefined
 	paginationMeta: Meta | null | undefined
@@ -28,7 +27,6 @@ export const UsersBlock: FC<Props> = ({
 		setPage,
 		setSearchValue,
 		onlineUsers,
-		changeStatus
 	} = useUsersBlockContext()
 
 	const containerRef = useRef<HTMLDivElement>(null)
@@ -68,9 +66,6 @@ export const UsersBlock: FC<Props> = ({
 								isActive: user.friend_status?.status === FriendStatusValue.FRIEND,
 								isOnline: onlineUsers.includes(user.id)
 							}}
-							// onFollowSuccess={ changeStatus.followRequest }
-							// onUnfollowSuccess={ changeStatus.unfollowRequest }
-							// onCancelFollowSuccess={ changeStatus.onCancelFollowSuccess }
 							key={ user.id }
 						/>
 					) )

@@ -28,10 +28,6 @@ export const Item: FC<Props> = ({
 }) => {
 	const [ friendStatusData, setFriendStatusData ] = useState<FriendStatus | null>(friend_status)
 
-	useEffect(() => {
-		setFriendStatusData(friend_status)
-	}, [ friend_status ])
-
 	return (
 		<div
 			className={ cn(
