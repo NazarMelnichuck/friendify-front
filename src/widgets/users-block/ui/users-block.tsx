@@ -13,12 +13,14 @@ type Props = {
 	usersApiData: User[] | null | undefined
 	paginationMeta: Meta | null | undefined
 	emptyMessage?: string
+	removeOnFriendStatusChange?: boolean
 }
 
 export const UsersBlock: FC<Props> = ({
 	usersApiData,
 	paginationMeta,
-	emptyMessage = "No data found"
+	emptyMessage = "No data found",
+	removeOnFriendStatusChange = false
 }) => {
 	const {
 		users,
@@ -51,6 +53,12 @@ export const UsersBlock: FC<Props> = ({
 		}
 	}, [])
 
+	const onRemoveHandle = (userId: number) => {
+		if (removeOnFriendStatusChange) {
+			setUsers((prev) => prev.filter((user) => user.id !== userId))
+		}
+	}
+
 	return (
 		<div className="flex flex-col gap-5 h-full">
 			<SearchInput onEnter={ (value) => setSearchValue(value) } />
@@ -67,6 +75,7 @@ export const UsersBlock: FC<Props> = ({
 								isOnline: onlineUsers.includes(user.id)
 							}}
 							key={ user.id }
+							onFriendStatusChange={ onRemoveHandle }
 						/>
 					) )
 				) : (

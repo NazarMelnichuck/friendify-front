@@ -8,7 +8,7 @@ type Props = {
 
 export const EmptyMessage: FC<Props> = ({ children, className }) => {
 	return (
-		<div className={clsx("text-gray-500", className)}>
+		<div className={ clsx("text-gray-500 select-none", className) }>
 			<span>{children}</span>
 		</div>
 	)

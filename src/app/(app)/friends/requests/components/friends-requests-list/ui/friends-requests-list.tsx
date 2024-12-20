@@ -20,6 +20,7 @@ export const FriendsRequestsList: FC = () => {
 			usersApiData={ usersData?.data.data }
 			paginationMeta={ usersData?.data.meta }
 			emptyMessage="You have no friend requests"
+			removeOnFriendStatusChange
 		/>
 	)
 }

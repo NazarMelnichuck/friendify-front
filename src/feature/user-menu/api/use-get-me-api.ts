@@ -14,7 +14,7 @@ export const useGetMeApi = () => {
 				const response = await $axios.get<MeResponse>("/me");
 				return response.data
 			} catch (error) {
-				console.log("An error occurred:", error);
+				console.error("An error occurred:", error);
 			}
 		}
 	})

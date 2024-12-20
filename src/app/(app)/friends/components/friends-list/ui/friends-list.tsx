@@ -21,6 +21,7 @@ export const FriendsList: FC = () => {
 			usersApiData={ friendsData?.data.data }
 			paginationMeta={ friendsData?.data.meta }
 			emptyMessage="Friends not found"
+			removeOnFriendStatusChange
 		/>
 	)
 }

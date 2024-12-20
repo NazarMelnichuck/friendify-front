@@ -20,6 +20,7 @@ export const FriendsInvitesList: FC = () => {
 			usersApiData={ usersData?.data.data }
 			paginationMeta={ usersData?.data.meta }
 			emptyMessage="You have no friend invites"
+			removeOnFriendStatusChange
 		/>
 	)
 }

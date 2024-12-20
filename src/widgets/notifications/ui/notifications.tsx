@@ -24,15 +24,14 @@ export const Notifications = () => {
 		if (Echo && id) {
 			Echo.private("App.Models.User." + id)
 				.notification((notification: MassageNotificationsProps) => {
-					console.log(notification)
 					toast((t) => (
-						<NewMassageToast {...notification} />
+						<NewMassageToast { ...notification } />
 					), {
 						position: "bottom-right"
 					});
 				})
 		}
-	}, [Echo, id])
+	}, [ Echo, id ])
 
 	return <Toaster />
 }

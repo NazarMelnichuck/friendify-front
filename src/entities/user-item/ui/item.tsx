@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect, useState } from "react"
+import { FC, ReactNode, SetStateAction, useState } from "react"
 import { cn } from "@/shared/lib/utils"
 import { Send } from "lucide-react"
 import { FriendStatus, User } from "../../../../global"
@@ -15,9 +15,7 @@ type Props = {
 		isActive: boolean
 		isOnline: boolean
 	}
-	onFollowSuccess?: (userId: number, friendRequestId: number) => void
-	onUnfollowSuccess?: (userId: number) => void
-	onCancelFollowSuccess?: (userId: number) => void
+	onFriendStatusChange?: (userId: number) => void
 }
 
 export const Item: FC<Props> = ({
@@ -25,8 +23,14 @@ export const Item: FC<Props> = ({
 	actions,
 	color = "lighter",
 	onlineIndicator,
+	onFriendStatusChange
 }) => {
 	const [ friendStatusData, setFriendStatusData ] = useState<FriendStatus | null>(friend_status)
+
+	const updateFriendStatus = (newFriendStatus: SetStateAction<FriendStatus | null>) => {
+		setFriendStatusData(newFriendStatus)
+		onFriendStatusChange?.(id)
+	}
 
 	return (
 		<div
@@ -59,8 +63,8 @@ export const Item: FC<Props> = ({
 			)}
 			<FriendshipButton
 				id={ id }
-				friendStatusData={ friendStatusData }
-				setFriendStatusData={ friendStatus => setFriendStatusData(friendStatus) }
+				friendStatusData={ friend_status }
+				setFriendStatusData={ updateFriendStatus }
 			/>
 			{actions && actions}
 		</div>
