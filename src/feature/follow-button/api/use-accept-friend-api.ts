@@ -1,21 +1,28 @@
-import { useMutation, useQueryClient } from "react-query"
+import { useMutation } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
+import { ApiHookParam, FriendStatusValue } from "@/feature/follow-button/model/type"
 
-export const useAcceptFriendApi = () => {
-	const queryClient = useQueryClient()
-
+export const useAcceptFriendApi = (setState: ApiHookParam) => {
 	return useMutation({
 		mutationKey: "acceptFriend",
-		mutationFn: async (id?: number) => {
+		mutationFn: async (id: number) => {
+			setState({
+				id: id,
+				status: FriendStatusValue.FRIEND,
+				is_sender: false,
+			})
 			return $axios.put(`/friends/accept/${id}`)
 		},
-		onSuccess: async () => {
-			await Promise.all([
-				queryClient.invalidateQueries({ queryKey: ["users-list"] }),
-				queryClient.invalidateQueries({ queryKey: ["friends-list"] }),
-				queryClient.invalidateQueries({ queryKey: ["friends-invites-list"] }),
-				queryClient.invalidateQueries({ queryKey: ["friends-requests-list"] }),
-			])
+		onError: (error, variables) => {
+			console.error("Accept error: ", error)
+
+			if (variables) {
+				setState({
+					id: variables,
+					status: FriendStatusValue.PENDING,
+					is_sender: true,
+				})
+			}
 		},
 	})
 }

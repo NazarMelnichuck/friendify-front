@@ -1,5 +1,3 @@
-import { friendStatus } from "@/app/(app)/users/components/users-list/model/types"
-
 declare module "*.svg" {
 	import React from "react"
 	const SVG: React.VFC<React.SVGProps<SVGSVGElement>>
@@ -21,10 +19,16 @@ export type Meta = {
 	}[]
 }
 
+export type FriendStatus = {
+	id: number
+	status: FriendStatusValue
+	is_sender: boolean
+}
+
 export type User = {
 	id: number
 	username: string
 	email: string
 	image: string
-	friend_status: friendStatus | null
+	friend_status: FriendStatus | null
 }

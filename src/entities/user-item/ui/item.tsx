@@ -1,11 +1,11 @@
-import { FC, ReactNode } from "react"
+import { FC, ReactNode, useEffect, useState } from "react"
 import { cn } from "@/shared/lib/utils"
 import { Send } from "lucide-react"
-import { User } from "../../../../global"
+import { FriendStatus, User } from "../../../../global"
 import { NavLink } from "@/shared"
 import { OnlineIndicator } from "@/shared/ui/online-indicator"
-import { FriendStatusValue } from "@/app/(app)/users/components/users-list/model/types"
 import { AcceptButton, FollowButton } from "@/feature/follow-button"
+import { FriendStatusValue } from "@/feature/follow-button/model/type"
 
 type Props = {
 	data: User
@@ -15,18 +15,27 @@ type Props = {
 		isActive: boolean
 		isOnline: boolean
 	}
+	onFollowSuccess?: (userId: number, friendRequestId: number) => void
+	onUnfollowSuccess?: (userId: number) => void
+	onCancelFollowSuccess?: (userId: number) => void
 }
 
 export const Item: FC<Props> = ({
 	data: { id, username, image, friend_status },
 	actions,
 	color = "lighter",
-	onlineIndicator
+	onlineIndicator,
 }) => {
+	const [ friendStatusData, setFriendStatusData ] = useState<FriendStatus | null>(friend_status)
+
+	useEffect(() => {
+		setFriendStatusData(friend_status)
+	}, [ friend_status ])
+
 	return (
 		<div
 			className={ cn(
-				" flex items-center gap-4 p-3 shadow-shadow-block rounded-container transition-all duration-200 mr-2",
+				"flex items-center gap-4 p-3 shadow-shadow-block rounded-container transition-all duration-200 mr-2",
 				{
 					"bg-blue-900/90": color === "darker",
 					"bg-white": color === "lighter"
@@ -44,7 +53,7 @@ export const Item: FC<Props> = ({
 			<div className="flex flex-col mr-auto min-w-0">
 				<span className="text-[20px] font-bold truncate w-full">{username}</span>
 			</div>
-			{friend_status && friend_status.status === FriendStatusValue.FRIEND && (
+			{friendStatusData && friendStatusData.status === FriendStatusValue.FRIEND && (
 				<NavLink
 					href={ `/messages/${username}` }
 					variant="light"
@@ -52,16 +61,18 @@ export const Item: FC<Props> = ({
 					<Send />
 				</NavLink>
 			)}
-			{friend_status?.status === FriendStatusValue.PENDING && !friend_status.is_sender
+			{friendStatusData?.status === FriendStatusValue.PENDING &&
+			!friendStatusData?.is_sender
 				? (
 					<AcceptButton
-						userId={ id }
-						friendStatus={ friend_status }
+						friendStatus={ friendStatusData }
+						onChangeFriendStatus={ setFriendStatusData }
 					/>
 				) : (
 					<FollowButton
 						userId={ id }
-						friendStatus={ friend_status }
+						friendStatus={ friendStatusData }
+						onChangeFriendStatus={ setFriendStatusData }
 					/>
 				)}
 			{actions && actions}

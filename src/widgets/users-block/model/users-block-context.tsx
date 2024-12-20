@@ -1,4 +1,4 @@
-import { createContext, Dispatch, FC, ReactNode, SetStateAction, useContext, useState } from "react"
+import { createContext, Dispatch, FC, ReactNode, SetStateAction, useContext, useEffect, useState } from "react"
 import { User } from "../../../../global"
 import { useSearchParams } from "next/navigation"
 import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
@@ -23,16 +23,22 @@ interface usersBlockContextProps {
 }
 
 export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => {
-	const [users, setUsers] = useState<User[]>([]);
+	const [ users, setUsers ] = useState<User[]>([]);
 
 	const searchParams = useSearchParams()
 	const pageParam = searchParams.get("page")
 	const qParam = searchParams.get("q")
 
-	const [page, setPage] = useState(Number(pageParam) || 1)
-	const [searchValue, setSearchValue] = useState(qParam)
+	const [ page, setPage ] = useState(Number(pageParam) || 1)
+	const [ searchValue, setSearchValue ] = useState(qParam)
 
 	const { users: onlineUsers } = useOnlineUsersStore()
+
+	useEffect(() => {
+		return () => {
+			setUsers([])
+		}
+	}, [])
 
 	const values = {
 		users,
@@ -41,11 +47,11 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 		setPage,
 		searchValue,
 		setSearchValue,
-		onlineUsers
+		onlineUsers,
 	}
 
 	return (
-		<UsersBlockContext.Provider value={values}>
+		<UsersBlockContext.Provider value={ values }>
 			{children}
 		</UsersBlockContext.Provider>
 	);

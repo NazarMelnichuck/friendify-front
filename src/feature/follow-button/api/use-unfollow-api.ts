@@ -1,25 +1,24 @@
-import { useMutation, useQueryClient } from "react-query"
+import { useMutation } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
+import { ApiHookParam, FriendResponse, FriendStatusValue } from "@/feature/follow-button/model/type"
 
-export const useUnfollowApi = () => {
-	const queryClient = useQueryClient()
-
+export const useUnfollowApi = (setState: ApiHookParam) => {
 	return useMutation({
 		mutationKey: "unFollow",
 		mutationFn: async (id: number) => {
-			return $axios.delete(`/friends/${id}`)
+			setState(null)
+			return $axios.delete<FriendResponse>(`/friends/${id}`)
 		},
-		onSuccess: async () => {
-			await Promise.all([
-				queryClient.invalidateQueries({ queryKey: ["users-list"] }),
-				queryClient.invalidateQueries({ queryKey: ["friends-list"] }),
-				queryClient.invalidateQueries({
-					queryKey: ["friends-invites-list"],
-				}),
-				queryClient.invalidateQueries({
-					queryKey: ["friends-requests-list"],
-				}),
-			])
+		onError: (error, variables) => {
+			console.error("Unfollow error: ", error)
+
+			if (variables) {
+				setState({
+					id: variables,
+					status: FriendStatusValue.PENDING,
+					is_sender: true,
+				})
+			}
 		},
 	})
 }

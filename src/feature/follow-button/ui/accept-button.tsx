@@ -1,29 +1,33 @@
-import { FC } from "react"
+import { FC, useEffect, useState } from "react"
 import { Button } from "@/shared"
-import { useFollowApi } from "@/feature/follow-button/api/use-follow-api"
-import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api"
-import { friendStatus } from "@/app/(app)/users/components/users-list/model/types"
 import { Check, X } from "lucide-react"
 import { useAcceptFriendApi } from "@/feature/follow-button/api/use-accept-friend-api"
 import { useDismissFriendApi } from "@/feature/follow-button/api/use-dismiss-friend-api"
+import { FriendStatus } from "../../../../global"
 
 type Props = {
-	userId: number
-	friendStatus: friendStatus | null
+	friendStatus: FriendStatus | null
+	onChangeFriendStatus?: (friendStatus: FriendStatus | null) => void
 }
 
-export const AcceptButton: FC<Props> = ({ userId, friendStatus }) => {
-	const { mutate: acceptApi } = useAcceptFriendApi()
-	const { mutate: dismissApi } = useDismissFriendApi()
+export const AcceptButton: FC<Props> = ({ friendStatus, onChangeFriendStatus }) => {
+	const [ friendStatusData, setFriendStatusData ] = useState<FriendStatus | null>(friendStatus)
+
+	const { mutate: acceptApi } = useAcceptFriendApi(setFriendStatusData)
+	const { mutate: dismissApi } = useDismissFriendApi(setFriendStatusData)
+
+	useEffect(() => {
+		onChangeFriendStatus?.(friendStatusData)
+	}, [ friendStatusData ])
 
 	return (
 		<div className="flex gap-2">
-			<Button onClick={() => acceptApi(friendStatus?.id)}>
+			<Button onClick={ () => acceptApi(friendStatusData?.id as number) }>
 				<Check />
 			</Button>
 			<Button
 				variant="destructive"
-				onClick={() => dismissApi(friendStatus?.id)}
+				onClick={ () => dismissApi(friendStatusData?.id as number) }
 			>
 				<X />
 			</Button>

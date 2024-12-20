@@ -1,54 +1,72 @@
-import { FC } from "react"
+import { FC, SetStateAction, useState } from "react"
 import { Button } from "@/shared"
 import { useFollowApi } from "@/feature/follow-button/api/use-follow-api"
 import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api"
-import {
-	friendStatus,
-	FriendStatusValue,
-} from "@/app/(app)/users/components/users-list/model/types"
 import { CircleOff, UserPlus, UserX } from "lucide-react"
 import { useDismissFriendApi } from "@/feature/follow-button/api/use-dismiss-friend-api"
+import { FriendStatus } from "../../../../global"
+import { FriendStatusValue } from "@/feature/follow-button/model/type"
+
+type ButtonVariant = "default" | "destructive" | "outline"
 
 type Props = {
 	userId: number
-	friendStatus: friendStatus | null
+	friendStatus: FriendStatus | null
+	onChangeFriendStatus?: (friendStatus: SetStateAction<FriendStatus | null>) => void
 }
 
-export const FollowButton: FC<Props> = ({ userId, friendStatus }) => {
-	let buttonVariant: "default" | "destructive" | "outline"
+export const FollowButton: FC<Props> = ({
+	userId,
+	friendStatus,
+	onChangeFriendStatus
+}) => {
+	const [ localFriendStatus, setLocalFriendStatus ] = useState<FriendStatus | null>(friendStatus)
 
-	const { mutate: follow } = useFollowApi()
-	const { mutate: unFollow } = useUnfollowApi()
-	const { mutate: dismiss } = useDismissFriendApi()
+	let buttonVariant: ButtonVariant
+
+	const { mutate: follow } = useFollowApi((updateStatus) => {
+		setLocalFriendStatus(updateStatus);
+		onChangeFriendStatus?.(updateStatus)
+	});
+
+	const { mutate: unFollow } = useUnfollowApi((updateStatus) => {
+		setLocalFriendStatus(updateStatus);
+		onChangeFriendStatus?.(updateStatus)
+	});
+
+	const { mutate: cancel } = useDismissFriendApi((updateStatus) => {
+		setLocalFriendStatus(updateStatus);
+		onChangeFriendStatus?.(updateStatus)
+	});
 
 	const onClick = () => {
-		if (friendStatus?.status === FriendStatusValue.FRIEND) {
-			unFollow(friendStatus.id)
+		if (localFriendStatus?.status === FriendStatusValue.FRIEND) {
+			unFollow(localFriendStatus.id)
 		}
 
-		if (friendStatus?.status === FriendStatusValue.PENDING) {
-			dismiss(friendStatus.id)
+		if (localFriendStatus?.status === FriendStatusValue.PENDING) {
+			cancel(localFriendStatus.id)
 		}
 
-		if (!friendStatus) {
+		if (!localFriendStatus) {
 			follow(userId)
 		}
 	}
 
-	if (friendStatus?.status === FriendStatusValue.FRIEND) {
+	if (localFriendStatus?.status === FriendStatusValue.FRIEND) {
 		buttonVariant = "destructive"
-	} else if (friendStatus?.status === FriendStatusValue.PENDING) {
+	} else if (localFriendStatus?.status === FriendStatusValue.PENDING) {
 		buttonVariant = "outline"
 	} else {
 		buttonVariant = "default"
 	}
 
-	const getButtonIcon = (friendStatus: friendStatus | null) => {
+	const getButtonIcon = (friendStatus: FriendStatus | null) => {
 		if (!friendStatus) {
 			return <UserPlus />
 		}
 
-		switch (friendStatus.status) {
+		switch (friendStatus?.status) {
 			case FriendStatusValue.FRIEND:
 				return <UserX />
 			case FriendStatusValue.PENDING:
@@ -59,8 +77,11 @@ export const FollowButton: FC<Props> = ({ userId, friendStatus }) => {
 	}
 
 	return (
-		<Button onClick={onClick} variant={buttonVariant}>
-			{getButtonIcon(friendStatus)}
+		<Button
+			onClick={ onClick }
+			variant={ buttonVariant }
+		>
+			{getButtonIcon(localFriendStatus)}
 		</Button>
 	)
 }
