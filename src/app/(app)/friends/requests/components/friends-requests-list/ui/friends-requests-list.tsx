@@ -2,12 +2,13 @@
 
 import { FC } from "react"
 import { useFriendsRequestsListApi } from "../api/use-friends-requests-list-api"
-import { UserItem } from "@/entities/user-item"
-import { FriendStatusValue } from "@/app/(app)/users/components/users-list/model/types"
 import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
 
 export const FriendsRequestsList: FC = () => {
-	const { page, searchValue, onlineUsers } = useUsersBlockContext()
+	const {
+		page,
+		searchValue
+	} = useUsersBlockContext()
 
 	const { data: usersData } = useFriendsRequestsListApi({
 		page: page,
@@ -19,17 +20,6 @@ export const FriendsRequestsList: FC = () => {
 			usersApiData={ usersData?.data.data }
 			paginationMeta={ usersData?.data.meta }
 			emptyMessage="You have no friend requests"
-		>
-			{({ user }) => (
-				<UserItem
-					data={ user }
-					onlineIndicator={{
-						isActive: user.friend_status?.status === FriendStatusValue.FRIEND,
-						isOnline: onlineUsers.includes(user.id)
-					}}
-					key={ user.id }
-				/>
-			)}
-		</UsersBlock>
+		/>
 	)
 }
