@@ -1,6 +1,6 @@
 import { useMutation } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
-import { ApiHookParam, FriendStatusValue } from "@/feature/follow-button/model/type"
+import { ApiHookParam, FriendStatusValue } from "@/feature/friendship-button/model/type"
 
 export const useAcceptFriendApi = (setState: ApiHookParam) => {
 	return useMutation({

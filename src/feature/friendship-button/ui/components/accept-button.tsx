@@ -1,9 +1,9 @@
 import { FC, useEffect, useState } from "react"
 import { Button } from "@/shared"
 import { Check, X } from "lucide-react"
-import { useAcceptFriendApi } from "@/feature/follow-button/api/use-accept-friend-api"
-import { useDismissFriendApi } from "@/feature/follow-button/api/use-dismiss-friend-api"
-import { FriendStatus } from "../../../../global"
+import { useAcceptFriendApi } from "@/feature/friendship-button/api/use-accept-friend-api"
+import { useDismissFriendApi } from "@/feature/friendship-button/api/use-dismiss-friend-api"
+import { FriendStatus } from "../../../../../global"
 
 type Props = {
 	friendStatus: FriendStatus | null

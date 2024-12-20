@@ -1,13 +1,14 @@
 import { useMutation } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
-import { ApiHookParam, FriendResponse, FriendStatusValue } from "@/feature/follow-button/model/type"
+import { ApiHookParam, FriendStatusValue } from "@/feature/friendship-button/model/type"
 
-export const useUnfollowApi = (setState: ApiHookParam) => {
+export const useDismissFriendApi = (setState: ApiHookParam) => {
+
 	return useMutation({
-		mutationKey: "unFollow",
-		mutationFn: async (id: number) => {
+		mutationKey: "dismissFriend",
+		mutationFn: async (id?: number) => {
 			setState(null)
-			return $axios.delete<FriendResponse>(`/friends/${id}`)
+			return $axios.delete(`/friends/dismiss/${id}`)
 		},
 		onError: (error, variables) => {
 			console.error("Unfollow error: ", error)

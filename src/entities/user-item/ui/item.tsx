@@ -4,8 +4,8 @@ import { Send } from "lucide-react"
 import { FriendStatus, User } from "../../../../global"
 import { NavLink } from "@/shared"
 import { OnlineIndicator } from "@/shared/ui/online-indicator"
-import { AcceptButton, FollowButton } from "@/feature/follow-button"
-import { FriendStatusValue } from "@/feature/follow-button/model/type"
+import { FriendStatusValue } from "@/feature/friendship-button/model/type"
+import { FriendshipButton } from "@/feature/friendship-button"
 
 type Props = {
 	data: User
@@ -61,20 +61,11 @@ export const Item: FC<Props> = ({
 					<Send />
 				</NavLink>
 			)}
-			{friendStatusData?.status === FriendStatusValue.PENDING &&
-			!friendStatusData?.is_sender
-				? (
-					<AcceptButton
-						friendStatus={ friendStatusData }
-						onChangeFriendStatus={ setFriendStatusData }
-					/>
-				) : (
-					<FollowButton
-						userId={ id }
-						friendStatus={ friendStatusData }
-						onChangeFriendStatus={ setFriendStatusData }
-					/>
-				)}
+			<FriendshipButton
+				id={ id }
+				friendStatusData={ friendStatusData }
+				setFriendStatusData={ friendStatus => setFriendStatusData(friendStatus) }
+			/>
 			{actions && actions}
 		</div>
 	)

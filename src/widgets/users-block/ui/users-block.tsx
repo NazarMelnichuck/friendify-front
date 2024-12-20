@@ -7,7 +7,7 @@ import { useUsersBlockContext } from "@/widgets/users-block"
 import { IntersectionPagination } from "@/feature/intersection-pagination"
 import { UserItem } from "@/entities/user-item"
 import { Meta, User } from "../../../../global"
-import { FriendStatusValue } from "@/feature/follow-button/model/type"
+import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 
 
 type Props = {

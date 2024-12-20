@@ -1,11 +1,11 @@
 import { FC, SetStateAction, useState } from "react"
 import { Button } from "@/shared"
-import { useFollowApi } from "@/feature/follow-button/api/use-follow-api"
-import { useUnfollowApi } from "@/feature/follow-button/api/use-unfollow-api"
+import { useFollowApi } from "@/feature/friendship-button/api/use-follow-api"
+import { useUnfollowApi } from "@/feature/friendship-button/api/use-unfollow-api"
 import { CircleOff, UserPlus, UserX } from "lucide-react"
-import { useDismissFriendApi } from "@/feature/follow-button/api/use-dismiss-friend-api"
-import { FriendStatus } from "../../../../global"
-import { FriendStatusValue } from "@/feature/follow-button/model/type"
+import { useDismissFriendApi } from "@/feature/friendship-button/api/use-dismiss-friend-api"
+import { FriendStatus } from "../../../../../global"
+import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 
 type ButtonVariant = "default" | "destructive" | "outline"
 
