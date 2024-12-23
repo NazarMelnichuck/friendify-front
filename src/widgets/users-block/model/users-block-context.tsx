@@ -1,5 +1,5 @@
-import { createContext, Dispatch, FC, ReactNode, SetStateAction, useContext, useEffect, useState } from "react"
-import { User } from "../../../../global"
+import { createContext, Dispatch, FC, ReactNode, SetStateAction, useContext, useState } from "react"
+import { FriendStatus, User } from "../../../../global"
 import { useSearchParams } from "next/navigation"
 import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
 
@@ -14,6 +14,8 @@ interface usersBlockContextType {
 	setSearchValue: Dispatch<SetStateAction<string | null>>;
 
 	onlineUsers: number[];
+
+	updateUserStatus: (userId: number, newStatus: FriendStatus) => void;
 }
 
 const UsersBlockContext = createContext<usersBlockContextType | null>(null);
@@ -34,11 +36,13 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 
 	const { users: onlineUsers } = useOnlineUsersStore()
 
-	useEffect(() => {
-		return () => {
-			setUsers([])
-		}
-	}, [])
+	const updateUserStatus = (userId: number, newStatus: FriendStatus) => {
+		setUsers((prev) =>
+			prev.map((user) =>
+				user.id === userId ? { ...user, friend_status: newStatus } : user
+			)
+		);
+	};
 
 	const values = {
 		users,
@@ -48,6 +52,7 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 		searchValue,
 		setSearchValue,
 		onlineUsers,
+		updateUserStatus
 	}
 
 	return (

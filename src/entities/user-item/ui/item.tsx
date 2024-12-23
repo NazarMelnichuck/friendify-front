@@ -1,4 +1,4 @@
-import { FC, ReactNode, SetStateAction, useState } from "react"
+import { FC, ReactNode } from "react"
 import { cn } from "@/shared/lib/utils"
 import { Send } from "lucide-react"
 import { FriendStatus, User } from "../../../../global"
@@ -15,7 +15,7 @@ type Props = {
 		isActive: boolean
 		isOnline: boolean
 	}
-	onFriendStatusChange?: (userId: number) => void
+	onFriendStatusChange?: (userId: number, newStatus: FriendStatus) => void
 }
 
 export const Item: FC<Props> = ({
@@ -25,13 +25,6 @@ export const Item: FC<Props> = ({
 	onlineIndicator,
 	onFriendStatusChange
 }) => {
-	const [ friendStatusData, setFriendStatusData ] = useState<FriendStatus | null>(friend_status)
-
-	const updateFriendStatus = (newFriendStatus: SetStateAction<FriendStatus | null>) => {
-		setFriendStatusData(newFriendStatus)
-		onFriendStatusChange?.(id)
-	}
-
 	return (
 		<div
 			className={ cn(
@@ -53,7 +46,7 @@ export const Item: FC<Props> = ({
 			<div className="flex flex-col mr-auto min-w-0">
 				<span className="text-[20px] font-bold truncate w-full">{username}</span>
 			</div>
-			{friendStatusData && friendStatusData.status === FriendStatusValue.FRIEND && (
+			{friend_status && friend_status.status === FriendStatusValue.FRIEND && (
 				<NavLink
 					href={ `/messages/${username}` }
 					variant="light"
@@ -63,8 +56,8 @@ export const Item: FC<Props> = ({
 			)}
 			<FriendshipButton
 				id={ id }
-				friendStatusData={ friend_status }
-				setFriendStatusData={ updateFriendStatus }
+				friendStatus={ friend_status }
+				onStatusChange={ onFriendStatusChange }
 			/>
 			{actions && actions}
 		</div>

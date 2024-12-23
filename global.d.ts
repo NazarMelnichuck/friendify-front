@@ -23,7 +23,7 @@ export type FriendStatus = {
 	id: number
 	status: FriendStatusValue
 	is_sender: boolean
-}
+} | null
 
 export type User = {
 	id: number

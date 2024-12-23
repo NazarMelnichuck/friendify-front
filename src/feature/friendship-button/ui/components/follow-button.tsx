@@ -1,4 +1,4 @@
-import { FC, SetStateAction, useState } from "react"
+import { FC, SetStateAction } from "react"
 import { Button } from "@/shared"
 import { useFollowApi } from "@/feature/friendship-button/api/use-follow-api"
 import { useUnfollowApi } from "@/feature/friendship-button/api/use-unfollow-api"
@@ -20,42 +20,37 @@ export const FollowButton: FC<Props> = ({
 	friendStatus,
 	onChangeFriendStatus
 }) => {
-	const [ localFriendStatus, setLocalFriendStatus ] = useState<FriendStatus | null>(friendStatus)
-
 	let buttonVariant: ButtonVariant
 
 	const { mutate: follow } = useFollowApi((updateStatus) => {
-		setLocalFriendStatus(updateStatus);
 		onChangeFriendStatus?.(updateStatus)
 	});
 
 	const { mutate: unFollow } = useUnfollowApi((updateStatus) => {
-		setLocalFriendStatus(updateStatus);
 		onChangeFriendStatus?.(updateStatus)
 	});
 
 	const { mutate: cancel } = useDismissFriendApi((updateStatus) => {
-		setLocalFriendStatus(updateStatus);
 		onChangeFriendStatus?.(updateStatus)
 	});
 
 	const onClick = () => {
-		if (localFriendStatus?.status === FriendStatusValue.FRIEND) {
-			unFollow(localFriendStatus.id)
+		if (friendStatus?.status === FriendStatusValue.FRIEND) {
+			unFollow(friendStatus.id)
 		}
 
-		if (localFriendStatus?.status === FriendStatusValue.PENDING) {
-			cancel(localFriendStatus.id)
+		if (friendStatus?.status === FriendStatusValue.PENDING) {
+			cancel(friendStatus.id)
 		}
 
-		if (!localFriendStatus) {
+		if (!friendStatus) {
 			follow(userId)
 		}
 	}
 
-	if (localFriendStatus?.status === FriendStatusValue.FRIEND) {
+	if (friendStatus?.status === FriendStatusValue.FRIEND) {
 		buttonVariant = "destructive"
-	} else if (localFriendStatus?.status === FriendStatusValue.PENDING) {
+	} else if (friendStatus?.status === FriendStatusValue.PENDING) {
 		buttonVariant = "outline"
 	} else {
 		buttonVariant = "default"
@@ -81,7 +76,7 @@ export const FollowButton: FC<Props> = ({
 			onClick={ onClick }
 			variant={ buttonVariant }
 		>
-			{getButtonIcon(localFriendStatus)}
+			{getButtonIcon(friendStatus)}
 		</Button>
 	)
 }
