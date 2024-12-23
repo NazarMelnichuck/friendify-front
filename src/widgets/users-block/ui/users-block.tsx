@@ -8,6 +8,7 @@ import { IntersectionPagination } from "@/feature/intersection-pagination"
 import { UserItem } from "@/entities/user-item"
 import { Meta, User } from "../../../../global"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
+import { useQueryClient } from "react-query"
 
 type Props = {
 	usersApiData: User[] | null | undefined
@@ -33,6 +34,9 @@ export const UsersBlock: FC<Props> = ({
 
 	const containerRef = useRef<HTMLDivElement>(null)
 
+
+	const queryClient = useQueryClient();
+
 	useEffect(() => {
 		if (usersApiData) {
 			setUsers((prev) => {
@@ -51,6 +55,10 @@ export const UsersBlock: FC<Props> = ({
 		if (page) {
 			setPage(Number(page))
 		}
+
+		return () => {
+			queryClient.removeQueries("users-list");
+		};
 	}, [])
 
 	return (
