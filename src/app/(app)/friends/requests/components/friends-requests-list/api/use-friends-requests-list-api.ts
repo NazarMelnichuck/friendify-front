@@ -12,7 +12,7 @@ export const useFriendsRequestsListApi = ({
 	q,
 }: FriendsRequestsListReq) => {
 	return useQuery({
-		queryKey: ["friends-requests-list", page, q],
+		queryKey: [ "friends-requests-list", page, q ],
 		queryFn: async () => {
 			return await $axios.get<FriendsListResponse>("friends/requests", {
 				params: {

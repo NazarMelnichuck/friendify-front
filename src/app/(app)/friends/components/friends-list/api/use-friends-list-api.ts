@@ -1,6 +1,6 @@
 import { useQuery } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
-import { FriendsListResponse } from "@/widgets/friends-list/model/types"
+import { FriendsListResponse } from "@/app/(app)/friends/components/friends-list/model/types"
 
 type FriendsListApiReq = {
 	page?: number | string | null
@@ -9,8 +9,8 @@ type FriendsListApiReq = {
 
 export const useFriendsListApi = ({ page, q }: FriendsListApiReq) => {
 	return useQuery({
-		queryKey: ["friends-list", page, q],
-		queryFn: async () => {
+		queryKey: [ "friends-list", page, q ],
+		queryFn: async () => { 
 			return await $axios.get<FriendsListResponse>("friends", {
 				params: {
 					page: page || 1,

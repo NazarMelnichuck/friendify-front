@@ -12,7 +12,7 @@ export const useFriendsInvitesListApi = ({
 	q,
 }: FriendsInvitesListReq) => {
 	return useQuery({
-		queryKey: ["friends-invites-list", page, q],
+		queryKey: [ "friends-invites-list",  page, q ],
 		queryFn: async () => {
 			return await $axios.get<FriendsListResponse>("friends/invites", {
 				params: {

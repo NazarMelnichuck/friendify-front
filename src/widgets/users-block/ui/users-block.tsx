@@ -6,9 +6,8 @@ import { SearchInput } from "@/feature/search-input"
 import { useUsersBlockContext } from "@/widgets/users-block"
 import { IntersectionPagination } from "@/feature/intersection-pagination"
 import { UserItem } from "@/entities/user-item"
-import { Meta, User } from "../../../../global"
+import { FriendStatus, Meta, User } from "../../../../global"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
-import { useQueryClient } from "react-query"
 
 type Props = {
 	usersApiData: User[] | null | undefined
@@ -21,21 +20,19 @@ export const UsersBlock: FC<Props> = ({
 	usersApiData,
 	paginationMeta,
 	emptyMessage = "No data found",
+	removeOnFriendStatusChange = false
 }) => {
 	const {
 		users,
 		setUsers,
-		page,
 		setPage,
 		setSearchValue,
 		onlineUsers,
-		updateUserStatus
+		updateUserStatus,
+		removeUserFromList
 	} = useUsersBlockContext()
 
 	const containerRef = useRef<HTMLDivElement>(null)
-
-
-	const queryClient = useQueryClient();
 
 	useEffect(() => {
 		if (usersApiData) {
@@ -51,15 +48,11 @@ export const UsersBlock: FC<Props> = ({
 		}
 	}, [ usersApiData ])
 
-	useEffect(() => {
-		if (page) {
-			setPage(Number(page))
-		}
+	const onFriendStatusChange = (userId: number, newStatus: FriendStatus) => {
+		updateUserStatus(userId, newStatus)
 
-		return () => {
-			queryClient.removeQueries("users-list");
-		};
-	}, [])
+		if (removeOnFriendStatusChange) removeUserFromList(userId)
+	}
 
 	return (
 		<div className="flex flex-col gap-5 h-full">
@@ -76,7 +69,7 @@ export const UsersBlock: FC<Props> = ({
 								isActive: user.friend_status?.status === FriendStatusValue.FRIEND,
 								isOnline: onlineUsers.includes(user.id)
 							}}
-							onFriendStatusChange={ updateUserStatus }
+							onFriendStatusChange={ onFriendStatusChange }
 							key={ user.id }
 						/>
 					) )

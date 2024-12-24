@@ -29,10 +29,10 @@ export const CustomTabs: FC<Props> = ({
 	onChange,
 	activeTab,
 }) => {
-	const [value, setValue] = useState<string | null>(
+	const [ value, setValue ] = useState<string | null>(
 		activeTab ?? tabs[0].value,
 	)
-	const [isRefsInitialized, setIsRefsInitialized] = useState(false)
+	const [ isRefsInitialized, setIsRefsInitialized ] = useState(false)
 	const rootRef = useRef<HTMLDivElement | null>(null)
 	const controlsRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
@@ -53,13 +53,13 @@ export const CustomTabs: FC<Props> = ({
 
 	useEffect(() => {
 		if (activeTab) setValue(activeTab)
-	}, [activeTab])
+	}, [ activeTab ])
 
 	return (
 		<Tabs
 			variant="none"
-			value={value}
-			onChange={onChangeHandler}
+			value={ value }
+			onChange={ onChangeHandler }
 			classNames={{
 				root: classNames?.root,
 				tabSection: classNames?.tabSection,
@@ -69,22 +69,25 @@ export const CustomTabs: FC<Props> = ({
 				panel: classNames?.panel,
 			}}
 		>
-			<Tabs.List ref={rootRef} className={style.list}>
+			<Tabs.List
+				ref={ rootRef }
+				className={ style.list }
+			>
 				{tabs.map((tab) => (
 					<Tabs.Tab
-						key={tab.value}
-						value={tab.value}
-						ref={setControlRef(tab.value)}
-						className={style.tab}
+						key={ tab.value }
+						value={ tab.value }
+						ref={ setControlRef(tab.value) }
+						className={ style.tab }
 					>
 						{tab.label}
 					</Tabs.Tab>
 				))}
 				{isRefsInitialized && (
 					<FloatingIndicator
-						target={value ? controlsRefs.current[value] : null}
-						parent={rootRef.current}
-						className={style.indicator}
+						target={ value ? controlsRefs.current[value] : null }
+						parent={ rootRef.current }
+						className={ style.indicator }
 					/>
 				)}
 			</Tabs.List>

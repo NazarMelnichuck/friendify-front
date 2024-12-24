@@ -7,6 +7,8 @@ const queryClient = new QueryClient({
 	defaultOptions: {
 		queries: {
 			refetchOnWindowFocus: false,
+			cacheTime: 0,
+			staleTime: 0,
 		},
 	},
 })
@@ -17,8 +19,11 @@ const theme = createTheme({
 
 export const Providers = ({ children }: { children: React.ReactNode }) => {
 	return (
-		<QueryClientProvider client={queryClient}>
-			<MantineProvider theme={theme} defaultColorScheme="light">
+		<QueryClientProvider client={ queryClient }>
+			<MantineProvider
+				theme={ theme }
+				defaultColorScheme="light"
+			>
 				{children}
 			</MantineProvider>
 		</QueryClientProvider>

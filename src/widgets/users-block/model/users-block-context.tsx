@@ -16,6 +16,7 @@ interface usersBlockContextType {
 	onlineUsers: number[];
 
 	updateUserStatus: (userId: number, newStatus: FriendStatus) => void;
+	removeUserFromList: (userId: number) => void;
 }
 
 const UsersBlockContext = createContext<usersBlockContextType | null>(null);
@@ -44,6 +45,10 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 		);
 	};
 
+	const removeUserFromList = (userId: number) => {
+		setUsers((prev) => prev.filter((user) => user.id !== userId))
+	}
+
 	const values = {
 		users,
 		setUsers,
@@ -52,7 +57,8 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 		searchValue,
 		setSearchValue,
 		onlineUsers,
-		updateUserStatus
+		updateUserStatus,
+		removeUserFromList,
 	}
 
 	return (
