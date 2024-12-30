@@ -14,6 +14,7 @@ export { EmptyMessage } from "./ui/empty-message"
 
 export { Block } from "./ui/block"
 export { OnlineIndicator } from "./ui/online-indicator"
+export { ImageSlider } from "./ui/image-slider/image-slider"
 
 // Hooks
 export { useUserStore } from "@/shared/store/use-user-state"

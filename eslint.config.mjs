@@ -73,7 +73,6 @@ const reactRules = {
 	// 		prop: "ignore",
 	// 	},
 	// ],
-	"react-hooks/exhaustive-deps": [ 0 ],
 	"react-hooks/rules-of-hooks": [ 0 ],
 	"@stylistic/jsx/jsx-closing-bracket-location": [
 		"error",
@@ -87,8 +86,9 @@ const reactRules = {
 		2,
 		{
 			"when": "always",
+			"children": true,
 			"spacing": {
-				"objectLiterals": "never"
+				"objectLiterals": "never",
 			}
 		}
 	],

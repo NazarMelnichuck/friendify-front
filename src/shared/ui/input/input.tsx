@@ -1,7 +1,7 @@
 import React, { FC, InputHTMLAttributes } from "react"
 
-import styles from "./style.module.scss"
-import { Input, InputFactory, InputProps, InputStylesNames } from "@mantine/core"
+import styles from "@/shared/styles/ui/form.module.scss"
+import { Input, InputProps } from "@mantine/core"
 import { clsx } from "clsx"
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
 export const CustomInput: FC<Props> = ({ classNames,...props }) => {
 	return (
 		<Input
-			{...props}
+			{ ...props }
 			classNames={{
 				wrapper: clsx(styles.wrapper, classNames?.wrapper),
 				input: clsx(styles.input, classNames?.input),

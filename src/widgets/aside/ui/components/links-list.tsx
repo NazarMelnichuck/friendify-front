@@ -11,14 +11,14 @@ export const LinksList: FC<Props> = () => {
 	const currentUrl = usePathname()
 
 	return (
-		<ul className={styles.links}>
+		<ul className={ styles.links }>
 			{routes.map((route) => (
-				<li key={route.href}>
+				<li key={ route.href }>
 					<NavLink
-						href={route.href}
+						href={ route.href }
 						className="w-full !flex items-center gap-2"
 						variant="primary"
-						isCurrentPage={currentUrl.startsWith(route.href)}
+						isCurrentPage={ currentUrl.startsWith(route.href) }
 					>
 						{route.icon}<span>{route.label}</span>
 					</NavLink>

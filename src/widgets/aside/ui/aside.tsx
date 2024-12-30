@@ -15,7 +15,7 @@ export const Aside: FC = () => {
 
 	return (
 		<Block
-			 classNames={{
+			classNames={{
 				root: styles.root,
 				container: styles.container,
 			}}

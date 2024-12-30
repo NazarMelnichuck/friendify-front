@@ -1,6 +1,11 @@
-import { BookUser, MessageCircle, Users } from "lucide-react"
+import { BookUser, House, MessageCircle, Users } from "lucide-react"
 
 export const routes = [
+	{
+		href: "/",
+		label: "Main",
+		icon: <House />
+	},
 	{
 		href: "/friends",
 		label: "Friends",
