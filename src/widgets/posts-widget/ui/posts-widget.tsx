@@ -1,8 +1,7 @@
 import { FC } from "react"
 import { PostItem } from "@/entities/post-item"
-import { PostInput } from "@/feature/create-post"
 import { LikeButton } from "@/feature/like-button"
-import { Divider } from "@mantine/core"
+import { CreatePostModal } from "@/widgets/create-post-modal"
 
 type Props = {};
 
@@ -35,8 +34,7 @@ const data = [
 export const PostsWidget: FC<Props> = ({}) => {
 	return (
 		<div className="flex flex-col gap-5">
-			<PostInput />
-			<Divider />
+			<CreatePostModal />
 			<div className="flex flex-col gap-5">
 				{ data.map((post) => (
 					<PostItem

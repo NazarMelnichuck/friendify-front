@@ -1,0 +1,103 @@
+"use client"
+
+import { FC, SyntheticEvent, useState } from "react"
+import { Image, SimpleGrid, Text } from "@mantine/core"
+import {
+	Dropzone,
+	DropzoneIdle,
+	FileRejection,
+	FileWithPath,
+	IMAGE_MIME_TYPE
+} from "@mantine/dropzone"
+import { Upload, X } from "lucide-react"
+
+type Props = {};
+
+export const PostDropzone: FC<Props> = ({ ...props }) => {
+	const [ files, setFiles ] = useState<FileWithPath[]>([]);
+
+	const handleAddFile = (uploadedFiles: FileWithPath[]) => {
+		uploadedFiles.forEach((file) => {
+			const isFileExistInArray = files.find((el) => el.path == file.path);
+
+			if (!isFileExistInArray) {
+				setFiles((prevFiles) => {
+					return [ ...prevFiles, file ];
+				});
+			}
+		});
+	};
+
+	const removeFile = (e: SyntheticEvent, indexToRemove: number) => {
+		e.stopPropagation();
+
+		const updatedFiles = files.filter((_, index) => index !== indexToRemove);
+
+		setFiles(updatedFiles);
+	}
+
+	const previews = files.map((file, index) => {
+		const imageUrl = URL.createObjectURL(file);
+
+		return (
+			<div
+				className="relative z-10"
+				key={ index }
+			>
+				<button
+					type="button"
+					onClick={ (e) => removeFile(e, index) }
+					className="absolute top-[-10px] right-[-10px] z-10 bg-red-600 text-white rounded-full p-1"
+				>
+					<X className="w-3 h-3" />
+				</button>
+				<Image
+					className="c-dropzone-grid__item__image"
+					src={ imageUrl }
+					onLoad={ () => URL.revokeObjectURL(imageUrl) }
+					key={ index }
+				/>
+			</div>
+		);
+	});
+
+	return (
+		<Dropzone
+			onDrop={ handleAddFile }
+			onReject={ (files: FileRejection[]) => console.log("rejected files", files) }
+			accept={ IMAGE_MIME_TYPE }
+			enablePointerEvents
+			{ ...props }
+		>
+			{ !files.length ? (
+				<div className="flex flex-col items-center gap-3">
+					<DropzoneIdle>
+						<Upload />
+					</DropzoneIdle>
+					<div>
+						<Text
+							size="xl"
+							inline
+						>
+							Drag images here or click to select files
+						</Text>
+						<Text
+							size="sm"
+							c="dimmed"
+							inline
+							mt={ 7 }
+						>
+							Attach as many files as you like, each file should not exceed 5mb
+						</Text>
+					</div>
+				</div>
+			) : (
+				<SimpleGrid
+					cols={{ base: 1, sm: 4 }}
+				>
+					{ previews }
+				</SimpleGrid>
+			) }
+		</Dropzone>
+	)
+}

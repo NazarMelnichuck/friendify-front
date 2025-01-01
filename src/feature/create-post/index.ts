@@ -1,1 +1,1 @@
-export { PostInput } from "./ui/post-input"
+export { CreatePostForm } from "./ui/create-post-form"
