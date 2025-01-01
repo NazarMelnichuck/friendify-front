@@ -45,7 +45,9 @@ export const PostItem: FC<Props> = ({ data, actions }) => {
 				<span className="text-gray-400">{ time }</span>
 			</div>
 			<Divider />
-			<ImageSlider images={ data.images } />
+			{ data.images &&
+				<ImageSlider images={ data.images } />
+			}
 			<p>{ data.content }</p>
 			<div>
 				{ actions }

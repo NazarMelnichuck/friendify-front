@@ -1,50 +1,30 @@
+"use client";
+
 import { FC } from "react"
 import { PostItem } from "@/entities/post-item"
 import { LikeButton } from "@/feature/like-button"
 import { CreatePostModal } from "@/widgets/create-post-modal"
+import { useGetPostsApi } from "@/widgets/posts-widget/api/use-get-posts-api"
+import { EmptyMessage } from "@/shared"
 
-type Props = {};
+export const PostsWidget: FC = () => {
+	const { data } = useGetPostsApi()
 
-const data = [
-	{
-		id: 1,
-		user: {
-			id: 123,
-			username: "John Doe",
-			email: "test@gmail.com",
-			image: "https://picsum.photos/200/700",
-			friend_status: null
-		},
-		images: [
-			"https://picsum.photos/200/700",
-			"https://picsum.photos/500/700",
-			"https://picsum.photos/500/500",
-			"https://picsum.photos/500/400",
-		],
-		content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit,\n" +
-			"\t\t\t\tsed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n" +
-			"\t\t\t\tUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip\n" +
-			"\t\t\t\tex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\n" +
-			"\t\t\t\tvelit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat\n" +
-			"\t\t\t\tnon proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-		created_at: "2021-09-29T14:00:00.000Z"
-	}
-]
-
-export const PostsWidget: FC<Props> = ({}) => {
 	return (
 		<div className="flex flex-col gap-5">
 			<CreatePostModal />
 			<div className="flex flex-col gap-5">
-				{ data.map((post) => (
+				{ data?.data.data.length ? data.data.data.map((post) => (
 					<PostItem
 						data={ post }
 						actions={
-							<LikeButton count={ 13 } />
+							<LikeButton count={ post.likes } />
 						}
 						key={ post.user.id }
 					/>
-				)) }
+				)) : (
+					<EmptyMessage children="Empty posts" />
+				) }
 			</div>
 		</div>
 	)
