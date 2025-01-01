@@ -1,6 +1,6 @@
 "use client"
 
-import { FC, SyntheticEvent, useState } from "react"
+import { FC, SyntheticEvent, useEffect, useState } from "react"
 import { Image, SimpleGrid, Text } from "@mantine/core"
 import {
 	Dropzone,
@@ -9,12 +9,25 @@ import {
 	FileWithPath,
 	IMAGE_MIME_TYPE
 } from "@mantine/dropzone"
-import { Upload, X } from "lucide-react"
+import { Plus, Upload, X } from "lucide-react"
+import { Controller, useFormContext } from "react-hook-form"
 
-type Props = {};
+type Props = {
+	name: string;
+	label?: string
+};
 
-export const PostDropzone: FC<Props> = ({ ...props }) => {
+export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 	const [ files, setFiles ] = useState<FileWithPath[]>([]);
+
+	const {
+		control,
+		setValue,
+	} = useFormContext();
+
+	useEffect(() => {
+		setValue(name, files);
+	}, [ files ])
 
 	const handleAddFile = (uploadedFiles: FileWithPath[]) => {
 		uploadedFiles.forEach((file) => {
@@ -34,6 +47,7 @@ export const PostDropzone: FC<Props> = ({ ...props }) => {
 		const updatedFiles = files.filter((_, index) => index !== indexToRemove);
 
 		setFiles(updatedFiles);
+		setValue(name, updatedFiles);
 	}
 
 	const previews = files.map((file, index) => {
@@ -62,42 +76,60 @@ export const PostDropzone: FC<Props> = ({ ...props }) => {
 	});
 
 	return (
-		<Dropzone
-			onDrop={ handleAddFile }
-			onReject={ (files: FileRejection[]) => console.log("rejected files", files) }
-			accept={ IMAGE_MIME_TYPE }
-			enablePointerEvents
-			{ ...props }
-		>
-			{ !files.length ? (
-				<div className="flex flex-col items-center gap-3">
-					<DropzoneIdle>
-						<Upload />
-					</DropzoneIdle>
-					<div>
-						<Text
-							size="xl"
-							inline
+		<Controller
+			defaultValue={ [] }
+			name={ name }
+			control={ control }
+			render={
+				() => (
+					<>
+						{ label &&
+							<span className="text-gray-700">{ label }</span>
+						}
+						<Dropzone
+							onDrop={ handleAddFile }
+							onReject={ (files: FileRejection[]) => console.log("rejected files", files) }
+							accept={ IMAGE_MIME_TYPE }
+							enablePointerEvents
+							{ ...props }
 						>
-							Drag images here or click to select files
-						</Text>
-						<Text
-							size="sm"
-							c="dimmed"
-							inline
-							mt={ 7 }
-						>
-							Attach as many files as you like, each file should not exceed 5mb
-						</Text>
-					</div>
-				</div>
-			) : (
-				<SimpleGrid
-					cols={{ base: 1, sm: 4 }}
-				>
-					{ previews }
-				</SimpleGrid>
-			) }
-		</Dropzone>
+							{ !files.length ? (
+								<div className="flex flex-col items-center gap-3">
+									<DropzoneIdle>
+										<Upload />
+									</DropzoneIdle>
+									<div>
+										<Text
+											size="xl"
+											inline
+										>
+											Drag images here or click to select files
+										</Text>
+										<Text
+											size="sm"
+											c="dimmed"
+											inline
+											mt={ 7 }
+										>
+											Attach as many files as you like, each file should not exceed 5mb
+										</Text>
+									</div>
+								</div>
+							) : (
+								<SimpleGrid cols={{ base: 1, sm: 3 }}>
+									{ previews }
+									<div
+										className="flex justify-center items-center text-gray-500
+									border border-gray-500 border-dashed"
+									>
+										<Plus />
+									</div>
+								</SimpleGrid>
+							) }
+						</Dropzone>
+					</>
+				)
+			}
+		/>
 	)
 }
