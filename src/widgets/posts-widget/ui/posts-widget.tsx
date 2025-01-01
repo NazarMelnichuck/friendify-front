@@ -18,7 +18,11 @@ export const PostsWidget: FC = () => {
 					<PostItem
 						data={ post }
 						actions={
-							<LikeButton count={ post.likes } />
+							<LikeButton
+								id={ post.id }
+								count={ post.likes }
+								liked={ post.liked }
+							/>
 						}
 						key={ post.user.id }
 					/>

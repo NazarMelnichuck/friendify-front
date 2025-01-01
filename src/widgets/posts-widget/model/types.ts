@@ -6,6 +6,7 @@ export type Post = {
 	images: string[]
 	content: string
 	likes: number
+	liked: boolean
 	created_at: string
 }
 
