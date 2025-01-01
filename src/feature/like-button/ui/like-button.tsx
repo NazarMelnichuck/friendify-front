@@ -31,7 +31,7 @@ export const LikeButton: FC<Props> = ({ id, count, liked }) => {
 	})
 
 	const clickHandle = () => {
-		if (!liked) {
+		if (!localLiked) {
 			likeApi(id)
 		} else {
 			unlikeApi(id)

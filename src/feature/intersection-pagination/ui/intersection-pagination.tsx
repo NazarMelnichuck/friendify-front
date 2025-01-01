@@ -19,13 +19,13 @@ export const IntersectionPagination: FC<Props> = ({ paginationMeta, containerRef
 		if (containerRef.current) {
 			containerRef.current.style.position = "relative"
 		}
-	}, [containerRef])
+	}, [ containerRef ])
 
 	useEffect(() => {
 		if (entry?.isIntersecting && paginationMeta && paginationMeta.current_page < paginationMeta.last_page) {
 			onLoadMore(Number(paginationMeta?.current_page + 1))
 		}
-	}, [entry?.isIntersecting])
+	}, [ entry?.isIntersecting ])
 
-	return <div ref={ref}></div>
+	return <div ref={ ref }></div>
 }

@@ -3,13 +3,14 @@ import { Carousel, CarouselSlide } from "@mantine/carousel"
 
 type Props = {
 	images: string[]
+	height?: number
 };
 
-export const ImageSlider: FC<Props> = ({ images }) => {
+export const ImageSlider: FC<Props> = ({ images, height = 300 }) => {
 	return (
 		<Carousel
 			withIndicators
-			height={ 200 }
+			height={ height }
 		>
 			{ images.map((image, index) => (
 				<CarouselSlide key={ index }>

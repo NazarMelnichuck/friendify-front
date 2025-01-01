@@ -84,7 +84,7 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 				() => (
 					<>
 						{ label &&
-							<span className="text-gray-700">{ label }</span>
+							<span className="text-[12px] text-gray-700">{ label }</span>
 						}
 						<Dropzone
 							onDrop={ handleAddFile }
@@ -102,6 +102,7 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 										<Text
 											size="xl"
 											inline
+											className="text-center"
 										>
 											Drag images here or click to select files
 										</Text>
@@ -110,6 +111,7 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 											c="dimmed"
 											inline
 											mt={ 7 }
+											className="text-center"
 										>
 											Attach as many files as you like, each file should not exceed 5mb
 										</Text>

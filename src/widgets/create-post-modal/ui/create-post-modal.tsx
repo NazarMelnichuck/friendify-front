@@ -7,9 +7,7 @@ import { useDisclosure } from "@mantine/hooks"
 import { Button } from "@/shared"
 import { Plus } from "lucide-react"
 
-type Props = {};
-
-export const CreatePostModal: FC<Props> = ({}) => {
+export const CreatePostModal: FC = () => {
 	const [ opened, { open, close } ] = useDisclosure(false);
 
 	return (
@@ -19,12 +17,12 @@ export const CreatePostModal: FC<Props> = ({}) => {
 				onClose={ close }
 				title="Create post"
 			>
-				<CreatePostForm />
+				<CreatePostForm onSuccess={ close } />
 			</Modal>
 
 			<Button
 				variant="default"
-				className="fixed w-12 h-12 p-2 bottom-4 right-4 rounded-full"
+				className="fixed w-12 h-12 p-2 bottom-4 right-4 rounded-full z-40"
 				onClick={ open }
 			>
 				<Plus />

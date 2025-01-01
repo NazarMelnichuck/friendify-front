@@ -1,19 +1,35 @@
-import { FC } from "react"
+import { FC, useEffect } from "react"
 import { Button, FormTextarea } from "@/shared"
 import { FormProvider, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { PostFormSchema, PostFormType } from "@/feature/create-post/model/types"
 import { PostDropzone } from "@/feature/create-post/ui/components/post-dropzone"
+import { useCreatePostApi } from "@/feature/create-post/api/use-create-post-api"
 
-export const CreatePostForm: FC = () => {
+type Props = {
+	onSuccess?: () => void
+};
+
+export const CreatePostForm: FC<Props> = ({ onSuccess }) => {
 	const methods = useForm<PostFormType>({
 		resolver: zodResolver(PostFormSchema),
 	})
 
-	const { handleSubmit } = methods
+	const { mutate, isError, error, isSuccess } = useCreatePostApi()
+
+	useEffect(() => {
+		if (isSuccess) onSuccess?.()
+	}, [ isSuccess ])
 
 	const createPost = (data: PostFormType) => {
-		console.log(data)
+		const formData = new FormData()
+
+		formData.append("content", data.content)
+		data.images?.forEach(image => {
+			formData.append("images[]", image)
+		})
+
+		mutate(formData)
 	}
 
 	return (
@@ -21,7 +37,7 @@ export const CreatePostForm: FC = () => {
 			<FormProvider { ...methods }>
 				<form
 					className="flex flex-col gap-2"
-					onSubmit={ handleSubmit(createPost) }
+					onSubmit={ methods.handleSubmit(createPost) }
 				>
 					<FormTextarea
 						name="content"
@@ -32,6 +48,9 @@ export const CreatePostForm: FC = () => {
 						name="images"
 						label="Upload images"
 					/>
+					{ isError &&
+						<p className="text-red-500">{ (error as Error).message }</p>
+					}
 					<Button type="submit">Create</Button>
 				</form>
 			</FormProvider>

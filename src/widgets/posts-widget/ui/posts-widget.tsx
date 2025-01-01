@@ -1,19 +1,21 @@
 "use client";
 
-import { FC } from "react"
+import { FC, useState } from "react"
 import { PostItem } from "@/entities/post-item"
 import { LikeButton } from "@/feature/like-button"
 import { CreatePostModal } from "@/widgets/create-post-modal"
 import { useGetPostsApi } from "@/widgets/posts-widget/api/use-get-posts-api"
 import { EmptyMessage } from "@/shared"
+import { CustomPagination } from "@/shared/ui/pagination/ui/pagination"
 
 export const PostsWidget: FC = () => {
-	const { data } = useGetPostsApi()
+	const [ page, setPage ] = useState(1)
+	const { data } = useGetPostsApi(page)
 
 	return (
 		<div className="flex flex-col gap-5">
 			<CreatePostModal />
-			<div className="flex flex-col gap-5">
+			<div className="flex flex-col gap-5 h-full">
 				{ data?.data.data.length ? data.data.data.map((post) => (
 					<PostItem
 						data={ post }
@@ -24,12 +26,19 @@ export const PostsWidget: FC = () => {
 								liked={ post.liked }
 							/>
 						}
-						key={ post.user.id }
+						key={ post.id }
 					/>
 				)) : (
-					<EmptyMessage children="Empty posts" />
+					<EmptyMessage
+						children="Here will be posts"
+						className="flex justify-center items-center h-full"
+					/>
 				) }
 			</div>
+			<CustomPagination
+				meta={ data?.data.meta }
+				onChange={ setPage }
+			/>
 		</div>
 	)
 }
