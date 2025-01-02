@@ -12,18 +12,20 @@ export const LinksList: FC<Props> = () => {
 
 	return (
 		<ul className={ styles.links }>
-			{routes.map((route) => (
+			{ routes.map((route) => (
 				<li key={ route.href }>
 					<NavLink
 						href={ route.href }
 						className="w-full !flex items-center gap-2"
 						variant="primary"
-						isCurrentPage={ currentUrl.startsWith(route.href) }
+						isCurrentPage={
+							currentUrl === route.href || (route.href !== "/" && currentUrl.startsWith(route.href))
+						}
 					>
-						{route.icon}<span>{route.label}</span>
+						{ route.icon }<span>{ route.label }</span>
 					</NavLink>
 				</li>
-			))}
+			)) }
 		</ul>
 	)
 }

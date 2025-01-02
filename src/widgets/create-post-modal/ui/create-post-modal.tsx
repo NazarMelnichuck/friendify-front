@@ -22,7 +22,7 @@ export const CreatePostModal: FC = () => {
 
 			<Button
 				variant="default"
-				className="fixed w-12 h-12 p-2 bottom-4 right-4 rounded-full z-40"
+				className="fixed w-12 h-12 p-2 bottom-24 md:bottom-4 right-4 rounded-full z-40"
 				onClick={ open }
 			>
 				<Plus />
