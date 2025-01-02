@@ -1,31 +1,36 @@
-import { FC } from "react"
+import React, { FC } from "react"
 import { cn } from "@/shared/lib/utils"
-import { OnlineIndicator } from "@/shared"
 import Link from "next/link"
 import { MassageNotificationsProps } from "@/widgets/notifications/ui/notifications"
 
+type Props = {
+	onClick?: (e: React.MouseEvent) => void
+} & MassageNotificationsProps
 
-export const NewMassageToast: FC<MassageNotificationsProps> = ({ massage_id, type, id, friend, content, chat_id }) => {
+export const NewMassageToast: FC<Props> = ({ massage_id, type, id, friend, content, chat_id, onClick }) => {
 	return (
 		<Link
-			href={`/messages/${friend.username}`}
-			className={cn("flex gap-4 bg-white p-3 w-full transition-all duration-200")}
+			href={ `/messages/${friend.username}` }
+			className={ cn("flex gap-4 bg-white transition-all duration-200") }
+			onClick={ onClick }
 		>
 			<div className="relative">
 				<img
-					className="w-14 h-14 object-cover rounded-full" src={friend.image}
-					alt="avatar" />
+					className="w-14 h-14 object-cover rounded-full"
+					src={ friend.image }
+					alt="avatar"
+				/>
 			</div>
 			<div className="flex flex-col items-start gap-2 w-[calc(100%-70px)]">
 				<span
-					className={cn("font-bold transition-all")}
+					className={ cn("font-bold transition-all") }
 				>
-					{friend.username}
+					{ friend.username }
 				</span>
 				<span
-					className={cn("transition-all truncate w-full")}
+					className={ cn("transition-all truncate w-full") }
 				>
-					{content}
+					{ content }
 				</span>
 			</div>
 		</Link>
