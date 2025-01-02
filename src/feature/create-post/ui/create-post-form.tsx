@@ -38,7 +38,7 @@ export const CreatePostForm: FC<Props> = ({ onSuccess }) => {
 		<div className="flex flex-col items-end gap-2">
 			<FormProvider { ...methods }>
 				<form
-					className="flex flex-col gap-2"
+					className="flex flex-col gap-2 w-full"
 					onSubmit={ methods.handleSubmit(createPost) }
 				>
 					<FormTextarea

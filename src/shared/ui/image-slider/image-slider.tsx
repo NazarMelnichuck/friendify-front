@@ -10,7 +10,11 @@ export const ImageSlider: FC<Props> = ({ images, height = 300 }) => {
 	return (
 		<Carousel
 			withIndicators
-			height={ height }
+			styles={{
+				slide: {
+					maxHeight: `${height}px`
+				}
+			}}
 		>
 			{ images.map((image, index) => (
 				<CarouselSlide key={ index }>

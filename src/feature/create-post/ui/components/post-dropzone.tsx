@@ -55,7 +55,7 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 
 		return (
 			<div
-				className="relative z-10"
+				className="relative z-10 w-[100px] h-[100px]"
 				key={ index }
 			>
 				<button
@@ -66,7 +66,7 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 					<X className="w-3 h-3" />
 				</button>
 				<Image
-					className="c-dropzone-grid__item__image"
+					className="object-cover w-full h-full"
 					src={ imageUrl }
 					onLoad={ () => URL.revokeObjectURL(imageUrl) }
 					key={ index }
@@ -118,15 +118,15 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 									</div>
 								</div>
 							) : (
-								<SimpleGrid cols={{ base: 1, sm: 3 }}>
+								<div className="grid grid-cols-[repeat(auto-fill,_100px)] grid-rows-[repeat(auto-fill,_100px)] gap-4">
 									{ previews }
 									<div
 										className="flex justify-center items-center text-gray-500
-									border border-gray-500 border-dashed"
+									border border-gray-500 border-dashed min-w-[100px] min-h-[100px]"
 									>
 										<Plus />
 									</div>
-								</SimpleGrid>
+								</div>
 							) }
 						</Dropzone>
 					</>

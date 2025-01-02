@@ -1,7 +1,6 @@
 import React, { FC } from "react"
 import { Block, ImageSlider } from "@/shared"
 import { User } from "../../../../global"
-import { Divider } from "@mantine/core"
 
 type Props = {
 	actions: React.ReactNode
@@ -42,9 +41,7 @@ export const PostItem: FC<Props> = ({ data, actions }) => {
 					/>
 					<h3>{ data.user.username }</h3>
 				</div>
-				<span className="text-gray-400">{ time }</span>
 			</div>
-			<Divider />
 			{ data.images && (
 				<ImageSlider
 					images={ data.images }
@@ -52,6 +49,7 @@ export const PostItem: FC<Props> = ({ data, actions }) => {
 				/>
 			) }
 			<p>{ data.content }</p>
+			<span className="text-3xs text-gray-400">{ time }</span>
 			<div>
 				{ actions }
 			</div>

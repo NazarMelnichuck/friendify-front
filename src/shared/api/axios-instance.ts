@@ -23,9 +23,9 @@ $axios.interceptors.response.use(
 		return response.data
 	},
 	(error: AxiosErrorType) => {
-		if (error.response?.status === 401 && window.location.pathname !== "/login") {
+		if (error.response?.status === 401 && window.location.pathname !== "/sign-in") {
 			localStorage.removeItem("token")
-			window.location.href = "/login"
+			window.location.href = "/sign-in"
 		}
 
 		return Promise.reject(error.response?.data as ErrorResponse)
