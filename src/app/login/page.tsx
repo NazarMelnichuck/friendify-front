@@ -6,7 +6,7 @@ export default function LoginPage() {
 		<div className="flex justify-center items-center h-dvh">
 			<Block
 				classNames={{
-					root: "h-auto"
+					root: "!h-auto"
 				}}
 			>
 				<h1 className="text-base font-bold text-center mb-4">

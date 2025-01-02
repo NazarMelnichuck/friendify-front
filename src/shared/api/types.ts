@@ -3,12 +3,7 @@ import { AxiosError } from "axios";
 export type ErrorResponse = {
     data?: null
     message?: string
-    error: {
-        details: null
-        message: string
-        name: string
-        status: number
-    }
+    errors?: Record<string, string[]>
 }
 
 export type AxiosErrorType = AxiosError<ErrorResponse>;
