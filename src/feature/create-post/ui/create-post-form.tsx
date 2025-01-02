@@ -15,7 +15,9 @@ export const CreatePostForm: FC<Props> = ({ onSuccess }) => {
 		resolver: zodResolver(PostFormSchema),
 	})
 
-	const { mutate, isError, error, isSuccess } = useCreatePostApi()
+	const { mutate, error, isSuccess } = useCreatePostApi()
+
+	console.log(error)
 
 	useEffect(() => {
 		if (isSuccess) onSuccess?.()
@@ -48,8 +50,8 @@ export const CreatePostForm: FC<Props> = ({ onSuccess }) => {
 						name="images"
 						label="Upload images"
 					/>
-					{ isError &&
-						<p className="text-red-500">{ (error as Error).message }</p>
+					{ error &&
+						<p className="text-red-500">{ error?.message }</p>
 					}
 					<Button type="submit">Create</Button>
 				</form>

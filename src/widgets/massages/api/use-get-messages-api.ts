@@ -18,10 +18,10 @@ type GetMessagesRes = {
 }
 
 export const useGetMessagesApi = (username: string) => {
-	return useQuery({
-		queryKey: ["messages", username],
+	return useQuery<GetMessagesRes>({
+		queryKey: [ "messages", username ],
 		queryFn: async () => {
-			return await $axios.get<GetMessagesRes>(`chats/${username}/messages`)
+			return await $axios.get(`chats/${username}/messages`)
 		},
 	})
 }

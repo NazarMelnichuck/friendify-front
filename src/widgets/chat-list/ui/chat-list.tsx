@@ -25,21 +25,21 @@ export const ChatList: FC<Props> = ({ className }) => {
 
 	if (!username || matches) {
 		return (
-			<div className={clsx(styles.container, className)}>
-				{chats?.data.data &&
-					chats.data.data.map((chat) => (
+			<div className={ clsx(styles.container, className) }>
+				{ chats?.data &&
+					chats.data.map((chat) => (
 						<ChatItem
-							data={chat}
-							isOpen={username === chat.friend.username}
-							isOnline={users.includes(chat.friend.id)}
+							data={ chat }
+							isOpen={ username === chat.friend.username }
+							isOnline={ users.includes(chat.friend.id) }
 							classNames={{
 								root: styles.chatItem,
 								img: styles.img,
 								content: styles.content,
 							}}
-							key={chat.id}
+							key={ chat.id }
 						/>
-					))}
+					)) }
 			</div>
 		)
 	} else {

@@ -41,25 +41,25 @@ export const Item: FC<Props> = ({
 					src={ image || "https://cdn-icons-png.flaticon.com/512/6596/6596121.png" }
 					alt={ username }
 				/>
-				{onlineIndicator?.isActive && <OnlineIndicator isOnline={ onlineIndicator.isOnline } />}
+				{ onlineIndicator?.isActive && <OnlineIndicator isOnline={ onlineIndicator.isOnline } /> }
 			</div>
 			<div className="flex flex-col mr-auto min-w-0">
-				<span className="text-[20px] font-bold truncate w-full">{username}</span>
+				<span className="text-[20px] font-bold truncate w-full">{ username }</span>
 			</div>
-			{friend_status && friend_status.status === FriendStatusValue.FRIEND && (
+			{ friend_status && friend_status.status === FriendStatusValue.FRIEND && (
 				<NavLink
 					href={ `/messages/${username}` }
 					variant="light"
 				>
 					<Send />
 				</NavLink>
-			)}
+			) }
 			<FriendshipButton
 				id={ id }
 				friendStatus={ friend_status }
 				onStatusChange={ onFriendStatusChange }
 			/>
-			{actions && actions}
+			{ actions && actions }
 		</div>
 	)
 }

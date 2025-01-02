@@ -16,7 +16,7 @@ export const PostsWidget: FC = () => {
 		<div className="flex flex-col gap-5">
 			<CreatePostModal />
 			<div className="flex flex-col gap-5 h-full">
-				{ data?.data.data.length ? data.data.data.map((post) => (
+				{ data?.data.length ? data.data.map((post) => (
 					<PostItem
 						data={ post }
 						actions={
@@ -36,7 +36,7 @@ export const PostsWidget: FC = () => {
 				) }
 			</div>
 			<CustomPagination
-				meta={ data?.data.meta }
+				meta={ data?.meta }
 				onChange={ setPage }
 			/>
 		</div>

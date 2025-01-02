@@ -8,10 +8,10 @@ type FriendsListApiReq = {
 }
 
 export const useFriendsListApi = ({ page, q }: FriendsListApiReq) => {
-	return useQuery({
+	return useQuery<FriendsListResponse>({
 		queryKey: [ "friends-list", page, q ],
 		queryFn: async () => { 
-			return await $axios.get<FriendsListResponse>("friends", {
+			return await $axios.get("friends", {
 				params: {
 					page: page || 1,
 					q: q,

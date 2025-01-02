@@ -12,24 +12,24 @@ import { TypingMessage } from "@/feature/typing-message"
 import { MessagesHeader } from "@/widgets/massages/ui/components/messages-header"
 
 export const Messages: FC = () => {
-	const [messages, setMessages] = useState<Message[]>()
+	const [ messages, setMessages ] = useState<Message[]>()
 
 	const { username } = useParams<{ username: string }>()
 
 	const { data, isFetching } = useGetMessagesApi(username)
-	const newMessage = useGetMessageWs({ chatId: data?.data.chat_id })
+	const newMessage = useGetMessageWs({ chatId: data?.chat_id })
 
 	useEffect(() => {
-		if (data && data.data.data) {
-			setMessages(data.data.data)
+		if (data && data.data) {
+			setMessages(data.data)
 		}
-	}, [data])
+	}, [ data ])
 
 	useEffect(() => {
 		if (newMessage) {
-			setMessages((prev) => [...(prev || []), newMessage.message])
+			setMessages((prev) => [ ...(prev || []), newMessage.message ])
 		}
-	}, [newMessage])
+	}, [ newMessage ])
 
 	if (!data || isFetching) {
 		return null
@@ -37,22 +37,25 @@ export const Messages: FC = () => {
 
 	return (
 		<div className="flex flex-col h-full bg-green-200">
-			<MessagesHeader image={data.data.friend.image} username={data.data.friend.username} />
+			<MessagesHeader
+				image={ data.friend.image }
+				username={ data.friend.username }
+			/>
 			<div className="flex flex-col h-full relative">
 				<div className="flex flex-col-reverse p-5 pb-8 flex-grow h-1 overflow-y-auto">
 					<div className="flex flex-col gap-2">
-						{messages && <MassagesInner messages={messages} />}
+						{ messages && <MassagesInner messages={ messages } /> }
 					</div>
 				</div>
 				<TypingMessage
-					chatId={data.data.chat_id}
-					friend={data.data.friend}
+					chatId={ data.chat_id }
+					friend={ data.friend }
 					classname="absolute bottom-[5px] left-[5px]"
 				/>
 			</div>
 			<MessageInput
-				chatId={data.data.chat_id}
-				friendId={data.data.friend.id}
+				chatId={ data.chat_id }
+				friendId={ data.friend.id }
 			/>
 		</div>
 	)

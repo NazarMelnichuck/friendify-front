@@ -76,7 +76,7 @@ export const FollowButton: FC<Props> = ({
 			onClick={ onClick }
 			variant={ buttonVariant }
 		>
-			{getButtonIcon(friendStatus)}
+			{ getButtonIcon(friendStatus) }
 		</Button>
 	)
 }

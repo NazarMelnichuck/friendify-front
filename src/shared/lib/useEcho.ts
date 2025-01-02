@@ -12,7 +12,7 @@ declare global {
 }
 
 export const useEcho = () => {
-	const [echo, setEcho] = useState<Echo | undefined>(undefined)
+	const [ echo, setEcho ] = useState<Echo | undefined>(undefined)
 
 	useEffect(() => {
 		// Initialize Pusher and Echo
@@ -26,7 +26,7 @@ export const useEcho = () => {
 			wsPort: process.env.NEXT_PUBLIC_REVERB_PORT,
 			wssPort: process.env.NEXT_PUBLIC_REVERB_PORT,
 			forceTLS: false,
-			enabledTransports: ["ws"],
+			enabledTransports: [ "ws" ],
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			authorizer: (channel: any, options: any) => {
 				return {
@@ -38,7 +38,7 @@ export const useEcho = () => {
 								channel_name: channel.name,
 							})
 							.then((response) => {
-								callback(false, response.data)
+								callback(false, response)
 							})
 							.catch((error) => {
 								callback(true, error)

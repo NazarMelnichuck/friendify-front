@@ -61,7 +61,7 @@ export const UsersBlock: FC<Props> = ({
 				className="flex flex-col gap-2 h-full m-[-10px] p-[10px] pb-0 mb-0 overflow-y-scroll"
 				ref={ containerRef }
 			>
-				{users.length ? (
+				{ users.length ? (
 					users.map((user) => (
 						<UserItem
 							data={ user }
@@ -74,8 +74,8 @@ export const UsersBlock: FC<Props> = ({
 						/>
 					) )
 				) : (
-					<EmptyMessage className="flex justify-center items-center h-full">{emptyMessage}</EmptyMessage>
-				)}
+					<EmptyMessage className="flex justify-center items-center h-full">{ emptyMessage }</EmptyMessage>
+				) }
 				<IntersectionPagination
 					containerRef={ containerRef }
 					paginationMeta={ paginationMeta }

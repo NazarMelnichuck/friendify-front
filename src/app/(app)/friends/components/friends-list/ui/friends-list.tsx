@@ -18,8 +18,8 @@ export const FriendsList: FC = () => {
 
 	return (
 		<UsersBlock
-			usersApiData={ friendsData?.data.data }
-			paginationMeta={ friendsData?.data.meta }
+			usersApiData={ friendsData?.data }
+			paginationMeta={ friendsData?.meta }
 			emptyMessage="Friends not found"
 			removeOnFriendStatusChange
 		/>

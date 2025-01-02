@@ -7,15 +7,8 @@ type MeResponse = {
 }
 
 export const useGetMeApi = () => {
-	return useQuery({
+	return useQuery<MeResponse>({
 		queryKey: "me",
-		queryFn: async () => {
-			try {
-				const response = await $axios.get<MeResponse>("/me");
-				return response.data
-			} catch (error) {
-				console.error("An error occurred:", error);
-			}
-		}
+		queryFn: async () => await $axios.get("/me")
 	})
 };

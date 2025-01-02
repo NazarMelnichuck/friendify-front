@@ -8,10 +8,10 @@ export type getUsersApiReq = {
 }
 
 export const useGetUsersApi = ({ page, q }: getUsersApiReq) => {
-	return useQuery({
+	return useQuery<UsersListResponse>({
 		queryKey: [ "users-list", page, q ],
 		queryFn: async () => {
-			return await $axios.get<UsersListResponse>("users", {
+			return await $axios.get("users", {
 				params: {
 					page: page,
 					q: q || null,

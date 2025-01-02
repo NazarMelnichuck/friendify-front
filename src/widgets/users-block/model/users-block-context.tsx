@@ -37,6 +37,8 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 
 	const { users: onlineUsers } = useOnlineUsersStore()
 
+	console.log(users)
+
 	const updateUserStatus = (userId: number, newStatus: FriendStatus) => {
 		setUsers((prev) =>
 			prev.map((user) =>
@@ -63,7 +65,7 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 
 	return (
 		<UsersBlockContext.Provider value={ values }>
-			{children}
+			{ children }
 		</UsersBlockContext.Provider>
 	);
 };

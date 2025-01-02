@@ -20,7 +20,7 @@ $axios.interceptors.request.use((config) => {
 
 $axios.interceptors.response.use(
 	(response) => {
-		return response
+		return response.data
 	},
 	(error: AxiosErrorType) => {
 		if (error.response?.status === 401) {

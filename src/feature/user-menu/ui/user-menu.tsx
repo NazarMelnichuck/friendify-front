@@ -1,14 +1,9 @@
 "use client"
 
 import { FC, useEffect } from "react"
-
-import { MenuComponent, useUserStore } from "@/shared"
-import Link from "next/link"
-import { Menu } from "@mantine/core"
-
+import { useUserStore } from "@/shared"
 import { useGetMeApi } from "@/feature/user-menu/api/use-get-me-api"
 import { useGetOnlineUsersWs } from "@/feature/user-menu/api/use-get-online-users-ws"
-import { createDefaultViewport } from "next/dist/lib/metadata/default-metadata"
 
 export const UserMenu: FC = () => {
 	const { data: user } = useGetMeApi()
@@ -19,7 +14,7 @@ export const UserMenu: FC = () => {
 		if (user) {
 			setUser(user.data)
 		}
-	}, [user])
+	}, [ user ])
 
 	if (!user) {
 		return null
@@ -35,7 +30,7 @@ export const UserMenu: FC = () => {
 				alt="avatar"
 				className="w-[46px] h-[46px] rounded-full"
 			/>
-			{/*<span className="ml-2 text-sm font-medium text-gray-900">{user.data.username}</span>*/}
+			{ /*<span className="ml-2 text-sm font-medium text-gray-900">{user.data.username}</span>*/ }
 		</div>
 	)
 }

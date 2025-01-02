@@ -1,7 +1,8 @@
 import { AxiosError } from "axios";
 
 export type ErrorResponse = {
-    data: null
+    data?: null
+    message?: string
     error: {
         details: null
         message: string
