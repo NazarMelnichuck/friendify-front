@@ -23,7 +23,7 @@ $axios.interceptors.response.use(
 		return response.data
 	},
 	(error: AxiosErrorType) => {
-		if (error.response?.status === 401) {
+		if (error.response?.status === 401 && window.location.pathname !== "/login") {
 			localStorage.removeItem("token")
 			window.location.href = "/login"
 		}

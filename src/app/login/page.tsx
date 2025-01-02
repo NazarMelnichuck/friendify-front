@@ -1,12 +1,19 @@
 import { SignInForm } from "@/feature/sign-in";
+import { Block } from "@/shared"
 
 export default function LoginPage() {
 	return (
-		<div className="flex justify-center items-center h-dvh bg-blue-900/90">
-			<div className="bg-blue-950 p-6 rounded-2xl text-white">
-				<h1 className="mb-7 text-center">Login</h1>
-				<SignInForm/>
-			</div>
+		<div className="flex justify-center items-center h-dvh">
+			<Block
+				classNames={{
+					root: "h-auto"
+				}}
+			>
+				<h1 className="text-base font-bold text-center mb-4">
+					Login
+				</h1>
+				<SignInForm />
+			</Block>
 		</div>
 	);
 };

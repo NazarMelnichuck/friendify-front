@@ -1,6 +1,6 @@
 "use client"
 
-import { FC, useEffect } from "react"
+import React, { FC, useEffect } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 
 import { Button, FormInput, useUserStore } from "@/shared"
@@ -9,50 +9,55 @@ import { zodResolver } from "@hookform/resolvers/zod"
 
 import { LoginForm, Schema } from "@/feature/sign-in/model/types"
 import { redirect } from "next/navigation"
-import { ErrorResponse } from "@/shared/api/types"
 
-export const SignInForm: FC = ({}) => {
+export const SignInForm: FC = () => {
 	const methods = useForm<LoginForm>({
 		resolver: zodResolver(Schema),
 	})
 
-	const { mutate, data, isLoading, status, isError, error } = useSignInApi()
+	const { mutate, data, isLoading, status, error } = useSignInApi()
 
-	const { setUser, id } = useUserStore()
+	const { setUser } = useUserStore()
 
 	useEffect(() => {
 		if (status === "success") {
-			setUser(data.data.user)
+			setUser(data.user)
 			redirect("/")
 		}
-	}, [status])
+	}, [ status ])
 
 	const singIn = (data: LoginForm) => {
-		mutate(data)
+		mutate(data);
 	}
 
 	return (
-		<FormProvider {...methods}>
+		<FormProvider { ...methods }>
 			<form
 				className="flex flex-col gap-4 mb-2"
-				onSubmit={methods.handleSubmit(singIn)}
+				onSubmit={ methods.handleSubmit(singIn) }
 			>
-				<FormInput name="email" placeholder="Email" />
+				<FormInput
+					name="email"
+					placeholder="Email"
+				/>
 				<FormInput
 					name="password"
 					placeholder="Password"
 					type="password"
 				/>
-				<Button disabled={isLoading} type="submit">
+				<Button
+					disabled={ isLoading }
+					isLoading={ isLoading }
+					type="submit"
+				>
 					Sign In
 				</Button>
 			</form>
-			{/*{*/}
-			{/*	isError &&*/}
-			{/*	<span className="text-error">*/}
-			{/*		{(error as ErrorResponse).error.message}*/}
-			{/*	</span>*/}
-			{/*}*/}
+			{ error && (
+				<p className="text-error text-sm">
+					{ error.message }
+				</p>
+			) }
 		</FormProvider>
 	)
 }
