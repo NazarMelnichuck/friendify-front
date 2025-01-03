@@ -1,3 +1,5 @@
+"use client"
+
 import { FC, SetStateAction } from "react"
 import { Button } from "@/shared"
 import { useFollowApi } from "@/feature/friendship-button/api/use-follow-api"
