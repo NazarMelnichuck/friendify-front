@@ -15,8 +15,8 @@ type Props = {
 export const NavLink: FC<Props> = ({ href, children, variant = "default", isCurrentPage, className }) => {
 	return (
 		<Link
-			href={href}
-			className={clsx(
+			href={ href }
+			className={ clsx(
 				styles.default,
 				{
 					[styles.link]: variant === "default",
@@ -25,9 +25,9 @@ export const NavLink: FC<Props> = ({ href, children, variant = "default", isCurr
 					[styles.active]: isCurrentPage,
 				},
 				className,
-			)}
+			) }
 		>
-			{children}
+			{ children }
 		</Link>
 	)
 }

@@ -1,7 +1,7 @@
 "use client"
 
 import { FC, useEffect } from "react"
-import { useUserStore } from "@/shared"
+import { NavLink, useUserStore } from "@/shared"
 import { useGetMeApi } from "@/feature/user-menu/api/use-get-me-api"
 import { useGetOnlineUsersWs } from "@/feature/user-menu/api/use-get-online-users-ws"
 
@@ -21,16 +21,20 @@ export const UserMenu: FC = () => {
 	}
 
 	return (
-		<div>
+		<NavLink
+			href="/profile"
+			className="!flex items-center gap-3 -md:!p-0 -md:!rounded-full"
+			variant="primary"
+		>
 			<img
 				src={
 					user.data.image ||
 				"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnSA1zygA3rubv-VK0DrVcQ02Po79kJhXo_A&s"
 				}
 				alt="avatar"
-				className="w-[46px] h-[46px] rounded-full"
+				className="w-full h-full md:w-[46px] md:h-[46px] rounded-full"
 			/>
-			{ /*<span className="ml-2 text-sm font-medium text-gray-900">{user.data.username}</span>*/ }
-		</div>
+			<span className="text-base font-medium text-gray-900 truncate -md:hidden">{ user.data.username }</span>
+		</NavLink>
 	)
 }

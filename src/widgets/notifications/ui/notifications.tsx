@@ -40,9 +40,6 @@ export const Notifications = () => {
 	}, [ Echo, id ])
 
 	return (
-		<Toaster
-			position="bottom-right"
-			containerClassName="p-0"
-		/>
+		<Toaster position="bottom-right" />
 	)
 }

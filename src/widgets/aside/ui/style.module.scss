@@ -16,6 +16,17 @@
 	gap: 10px;
 	height: auto;
 
+	a {
+		width: 46px;
+		height: 46px;
+		padding: 10px;
+
+		@screen md {
+			width: 100%;
+			height: auto;
+		}
+	}
+
 	@screen md {
 		display: flex;
 		flex-direction: column;
@@ -27,10 +38,6 @@
 .links {
 	display: contents;
 	gap: 10px;
-
-	a {
-		padding: 10px;
-	}
 
 	span {
 		display: none;
