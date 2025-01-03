@@ -20,3 +20,4 @@ export { ImageSlider } from "./ui/image-slider/image-slider"
 // Hooks
 export { useUserStore } from "@/shared/store/use-user-state"
 export { useSetFormErrors } from "./hooks/use-set-form-errors"
+export { serverAxios } from "./api/server-axios"

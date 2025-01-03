@@ -6,14 +6,15 @@ export const $axios = axios.create({
 	headers: {
 		"Content-Type": "application/json",
 	},
+	withCredentials: true,
 })
 
 $axios.interceptors.request.use((config) => {
-	const token = localStorage.getItem("token")
-
-	if (token) {
-		config.headers.set("Authorization", `Bearer ${token}`)
-	}
+	// const token = localStorage.getItem("token")
+	//
+	// if (token) {
+	// 	config.headers.set("Authorization", `Bearer ${token}`)
+	// }
 
 	return config
 })

@@ -4,10 +4,12 @@ import { FC, useEffect } from "react"
 import { NavLink, useUserStore } from "@/shared"
 import { useGetMeApi } from "@/feature/user-menu/api/use-get-me-api"
 import { useGetOnlineUsersWs } from "@/feature/user-menu/api/use-get-online-users-ws"
+import { useCsrfToken } from "@/feature/user-menu/api/use-csrf-token"
 
 export const UserMenu: FC = () => {
 	const { data: user } = useGetMeApi()
 	useGetOnlineUsersWs()
+	useCsrfToken()
 	const { setUser } = useUserStore()
 
 	useEffect(() => {

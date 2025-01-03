@@ -6,7 +6,9 @@ export const useGetPostsApi = (page: number) => {
 	return useQuery<GetPostsResponse>({
 		queryKey: [ "posts", page ],
 		queryFn: async () => {
-			return $axios.get("posts?page=" + page)
+			return $axios.get("posts?page=" + page, {
+				withCredentials: true,
+			})
 		}
 	})
 };

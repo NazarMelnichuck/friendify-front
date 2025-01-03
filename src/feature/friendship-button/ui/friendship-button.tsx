@@ -55,4 +55,6 @@ export const FriendshipButton: FC<Props> = ({
 			/>
 		)
 	}
+
+	return null
 }
