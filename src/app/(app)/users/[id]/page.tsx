@@ -2,13 +2,8 @@ import React from "react"
 
 import { Profile, ProfileActions, ProfileHeader } from "@/widgets/profile"
 import { notFound } from "next/navigation"
-import { NavLink, serverAxios } from "@/shared"
-import { FriendshipButton } from "@/feature/friendship-button"
-
-import { Send } from "lucide-react"
-
+import { serverAxios } from "@/shared"
 import { UserFull } from "@/entities/profile-user-info/model/types"
-import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 
 export default async function UserProfilePage({ params }: { params: { id: number } }) {
 	const { id } = await params;
