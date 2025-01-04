@@ -37,8 +37,6 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 
 	const { users: onlineUsers } = useOnlineUsersStore()
 
-	console.log(users)
-
 	const updateUserStatus = (userId: number, newStatus: FriendStatus) => {
 		setUsers((prev) =>
 			prev.map((user) =>

@@ -14,7 +14,7 @@ export const Profile: FC<Props> = async ({ data }) => {
 		<div className="flex flex-col gap-5">
 			<ProfileHeader user={ data } />
 			<Title order={ 2 }>My posts</Title>
-			<PostsWidget />
+			{ /*<PostsWidget />*/ }
 		</div>
 	)
 }

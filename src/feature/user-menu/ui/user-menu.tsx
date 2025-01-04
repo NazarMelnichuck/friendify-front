@@ -8,8 +8,8 @@ import { useCsrfToken } from "@/feature/user-menu/api/use-csrf-token"
 
 export const UserMenu: FC = () => {
 	const { data: user } = useGetMeApi()
-	useGetOnlineUsersWs()
 	useCsrfToken()
+	useGetOnlineUsersWs()
 	const { setUser } = useUserStore()
 
 	useEffect(() => {

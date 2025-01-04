@@ -14,6 +14,8 @@ declare global {
 export const useEcho = () => {
 	const [ echo, setEcho ] = useState<Echo | undefined>(undefined)
 
+	const token = localStorage.getItem("token")
+
 	useEffect(() => {
 		// Initialize Pusher and Echo
 		window.Pusher = window.Pusher || Pusher
@@ -27,6 +29,7 @@ export const useEcho = () => {
 			wssPort: process.env.NEXT_PUBLIC_REVERB_PORT,
 			forceTLS: false,
 			enabledTransports: [ "ws" ],
+			withCredentials: true,
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			authorizer: (channel: any, options: any) => {
 				return {
@@ -36,11 +39,18 @@ export const useEcho = () => {
 							.post("/broadcasting/auth", {
 								socket_id: socketId,
 								channel_name: channel.name,
+							}, {
+								withCredentials: true,
+								headers: {
+									"Authorization": `Bearer ${token}`
+								}
 							})
 							.then((response) => {
+								console.log("Echo auth response", response)
 								callback(false, response)
 							})
 							.catch((error) => {
+								console.error("Echo auth error response", error)
 								callback(true, error)
 							})
 					},

@@ -1,5 +1,6 @@
 import axios from "axios"
 import { AxiosErrorType, ErrorResponse } from "@/shared/api/types"
+import { withStatement } from "@babel/types"
 
 export const $axios = axios.create({
 	baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api/`,
@@ -10,12 +11,12 @@ export const $axios = axios.create({
 })
 
 $axios.interceptors.request.use((config) => {
-	// const token = localStorage.getItem("token")
-	//
-	// if (token) {
-	// 	config.headers.set("Authorization", `Bearer ${token}`)
+	// if (typeof window !== "undefined") {
+	// 	const token = localStorage.getItem("token")
+	// 	if (token) {
+	// 		config.headers.set("Authorization", `Bearer ${token}`)
+	// 	}
 	// }
-
 	return config
 })
 

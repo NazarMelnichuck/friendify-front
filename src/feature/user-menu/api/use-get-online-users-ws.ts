@@ -19,5 +19,5 @@ export const useGetOnlineUsersWs = () => {
 					deleteUser(usersId)
 				})
 		}
-	}, [echo])
+	}, [ echo ])
 }
