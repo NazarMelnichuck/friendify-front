@@ -15,7 +15,7 @@ const Item = ({ iconKey, value }: Record<string, string>) => {
 	return (
 		<div className="flex items-center gap-2">
 			<dt>{ Icon && <Icon className="w-[18px]" /> }</dt>
-			<dd>{ value }</dd>
+			<dd>{ value || "There is no information" }</dd>
 		</div>
 	);
 };

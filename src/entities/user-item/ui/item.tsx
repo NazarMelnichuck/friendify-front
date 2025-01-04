@@ -2,11 +2,12 @@ import { FC, ReactNode } from "react"
 import { cn } from "@/shared/lib/utils"
 import { Send } from "lucide-react"
 import { FriendStatus, User } from "../../../../global"
-import { NavLink } from "@/shared"
+import { Button } from "@/shared"
 import { OnlineIndicator } from "@/shared/ui/online-indicator"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 import { FriendshipButton } from "@/feature/friendship-button"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 type Props = {
 	data: User
@@ -26,6 +27,8 @@ export const Item: FC<Props> = ({
 	onlineIndicator,
 	onFriendStatusChange
 }) => {
+	const { push } = useRouter()
+
 	return (
 		<Link href={ `/users/${id}` }>
 			<div
@@ -50,20 +53,23 @@ export const Item: FC<Props> = ({
 					<span className="text-[20px] font-bold truncate w-full">{ username }</span>
 				</div>
 				{ friend_status && friend_status.status === FriendStatusValue.FRIEND && (
-					<NavLink
-						href={ `/messages/${username}` }
-						variant="light"
+					<Button
+						variant="link"
+						onClick={ (e) => {
+							e.preventDefault()
+							push(`/messages/${username}`)
+						} }
 					>
 						<Send />
-					</NavLink>
+					</Button>
 				) }
-				<button onClick={ e => e.preventDefault() }>
+				<div onClick={ e => e.preventDefault() }>
 					<FriendshipButton
 						id={ id }
 						friendStatus={ friend_status }
 						onStatusChange={ onFriendStatusChange }
 					/>
-				</button>
+				</div>
 				{ actions && actions }
 			</div>
 		</Link>

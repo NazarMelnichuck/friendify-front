@@ -10,12 +10,14 @@ type Props = {
 	id: number
 	friendStatus: FriendStatus | null
 	onStatusChange?: (userId: number, newStatus: FriendStatus) => void
+	onClick?: () => void
 };
 
 export const FriendshipButton: FC<Props> = ({
 	id,
 	friendStatus,
-	onStatusChange
+	onStatusChange,
+	onClick
 }) => {
 	const [ localStatus, setLocalStatus ] = useState<FriendStatus | null>(friendStatus)
 

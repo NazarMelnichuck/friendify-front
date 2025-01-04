@@ -21,7 +21,7 @@ export default function RootLayout({
 			<Aside />
 			{ /*<div className="m-[-10px] h-[calc(100svh-20px)]">*/ }
 			<div className="m-[-10px] overflow-hidden flex-grow">
-				<main className="overflow-y-auto h-full p-[10px]">
+				<main className="felx flex-col overflow-y-auto h-full p-[10px]">
 					{ children }
 				</main>
 			</div>

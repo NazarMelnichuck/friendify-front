@@ -13,7 +13,7 @@ export const PostsWidget: FC = () => {
 	const { data } = useGetPostsApi(page)
 
 	return (
-		<div className="flex flex-col gap-5">
+		<div className="flex flex-col gap-5 h-full">
 			<CreatePostModal />
 			<div className="flex flex-col gap-5 h-full">
 				{ data?.data.length ? data.data.map((post) => (
@@ -31,7 +31,7 @@ export const PostsWidget: FC = () => {
 				)) : (
 					<EmptyMessage
 						children="Here will be posts"
-						className="flex justify-center items-center h-full"
+						className="flex justify-center items-center self-center h-full"
 					/>
 				) }
 			</div>
