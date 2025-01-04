@@ -8,10 +8,10 @@ export const useSignUpApi = () => {
 		mutationFn: async (FormData) => {
 			return await $axios.post("register", FormData )
 		},
-		onSuccess: (response) => {
-			if (response?.token) {
-				localStorage.setItem("token", response.token)
-			}
-		},
+		// onSuccess: (response) => {
+		// 	if (response?.token) {
+		// 		localStorage.setItem("token", response.token)
+		// 	}
+		// },
 	})
 }

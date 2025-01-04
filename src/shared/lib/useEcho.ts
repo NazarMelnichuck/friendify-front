@@ -14,7 +14,7 @@ declare global {
 export const useEcho = () => {
 	const [ echo, setEcho ] = useState<Echo | undefined>(undefined)
 
-	const token = localStorage.getItem("token")
+	// const token = localStorage.getItem("token")
 
 	useEffect(() => {
 		// Initialize Pusher and Echo
@@ -39,18 +39,11 @@ export const useEcho = () => {
 							.post("/broadcasting/auth", {
 								socket_id: socketId,
 								channel_name: channel.name,
-							}, {
-								withCredentials: true,
-								headers: {
-									"Authorization": `Bearer ${token}`
-								}
 							})
 							.then((response) => {
-								console.log("Echo auth response", response)
 								callback(false, response)
 							})
 							.catch((error) => {
-								console.error("Echo auth error response", error)
 								callback(true, error)
 							})
 					},

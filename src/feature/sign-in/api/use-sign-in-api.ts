@@ -11,10 +11,10 @@ export const useSignInApi = () => {
 				password,
 			})
 		},
-		onSuccess: (response) => {
-			if (response?.token) {
-				localStorage.setItem("token", response.token)
-			}
-		},
+		// onSuccess: (response) => {
+		// 	if (response?.token) {
+		// 		localStorage.setItem("token", response.token)
+		// 	}
+		// },
 	})
 }
