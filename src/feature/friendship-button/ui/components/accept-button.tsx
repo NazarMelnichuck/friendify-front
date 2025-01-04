@@ -8,8 +8,8 @@ import { useDismissFriendApi } from "@/feature/friendship-button/api/use-dismiss
 import { FriendStatus } from "../../../../../global"
 
 type Props = {
-	friendStatus: FriendStatus | null
-	onChangeFriendStatus?: (friendStatus: SetStateAction<FriendStatus | null>) => void
+	friendStatus: FriendStatus
+	onChangeFriendStatus?: (friendStatus: SetStateAction<FriendStatus>) => void
 }
 
 export const AcceptButton: FC<Props> = ({ friendStatus, onChangeFriendStatus }) => {

@@ -4,6 +4,7 @@ import { FC } from "react"
 import styles from "@/widgets/aside/ui/style.module.scss"
 import { NavLink, routes } from "@/shared"
 import { usePathname } from "next/navigation"
+import { UserMenu } from "@/feature/user-menu"
 
 type Props = {}
 
@@ -12,6 +13,9 @@ export const LinksList: FC<Props> = () => {
 
 	return (
 		<ul className={ styles.links }>
+			<li>
+				<UserMenu />
+			</li>
 			{ routes.map((route) => (
 				<li key={ route.href }>
 					<NavLink

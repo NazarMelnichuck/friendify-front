@@ -20,15 +20,15 @@ export type Meta = {
 }
 
 export type FriendStatus = {
-	id: number
+	id: number | null
 	status: FriendStatusValue
-	is_sender: boolean
-} | null
+	is_sender: boolean | null
+}
 
 export type User = {
 	id: number
 	username: string
 	email: string
 	image: string
-	friend_status: FriendStatus | null
+	friend_status: FriendStatus
 }

@@ -6,7 +6,11 @@ export const useUnfollowApi = (setState: ApiHookParam) => {
 	return useMutation<FriendResponse, unknown, number>({
 		mutationKey: "unFollow",
 		mutationFn: async (id: number) => {
-			setState(null)
+			setState({
+				id: null,
+				status: FriendStatusValue.NOT_FRIEND,
+				is_sender: null,
+			})
 			return $axios.delete(`/friends/${id}`)
 		},
 		onError: (error, variables) => {

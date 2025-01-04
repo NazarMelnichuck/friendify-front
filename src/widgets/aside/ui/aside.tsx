@@ -3,7 +3,6 @@
 import { FC } from "react"
 
 import { Block } from "@/shared"
-import { UserMenu } from "@/feature/user-menu"
 import { LinksList } from "@/widgets/aside/ui/components/links-list"
 
 import styles from "./style.module.scss"
@@ -17,7 +16,6 @@ export const Aside: FC = () => {
 			}}
 		>
 			<LinksList />
-			<UserMenu />
 		</Block>
 	)
 }

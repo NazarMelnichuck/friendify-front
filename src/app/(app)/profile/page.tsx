@@ -9,7 +9,12 @@ export default async function Page() {
 
 	if (!data) return notFound()
 
+	console.log(data)
+
 	return (
-		<Profile data={ data.data } />
+		<Profile
+			data={ data.data }
+			isMyProfile
+		/>
 	)
 };

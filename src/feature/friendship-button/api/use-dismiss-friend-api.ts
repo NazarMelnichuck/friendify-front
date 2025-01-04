@@ -6,7 +6,11 @@ export const useDismissFriendApi = (setState: ApiHookParam) => {
 	return useMutation({
 		mutationKey: "dismissFriend",
 		mutationFn: async (id?: number) => {
-			setState(null)
+			setState({
+				id: null,
+				status: FriendStatusValue.NOT_FRIEND,
+				is_sender: false,
+			})
 			return $axios.delete(`/friends/dismiss/${id}`)
 		},
 		onError: (error, variables) => {

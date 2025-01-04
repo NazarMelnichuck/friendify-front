@@ -6,13 +6,16 @@ import { ProfileHeader } from "@/widgets/profile/components/profile-header"
 
 type Props = {
 	data: UserFull
+	isMyProfile?: boolean
 };
 
-export const Profile: FC<Props> = async ({ data }) => {
+export const Profile: FC<Props> = ({ data, isMyProfile = false }) => {
+	const postText = isMyProfile ? "My posts" : "Posts"
+
 	return (
 		<div className="flex flex-col gap-5">
 			<ProfileHeader user={ data } />
-			<Title order={ 2 }>My posts</Title>
+			<Title order={ 2 }>{ postText }</Title>
 			<PostsWidget />
 		</div>
 	)

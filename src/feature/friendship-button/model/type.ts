@@ -17,6 +17,7 @@ export type FriendResponse = {
 export enum FriendStatusValue {
 	FRIEND = "accepted",
 	PENDING = "pending",
+	NOT_FRIEND = "not_friend"
 }
 
-export type ApiHookParam = React.Dispatch<React.SetStateAction<FriendStatus | null>>;
+export type ApiHookParam = React.Dispatch<React.SetStateAction<FriendStatus>>;

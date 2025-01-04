@@ -16,5 +16,5 @@ export type UserFull = {
 	status: string;
 	image: string;
 	info: UserInfo;
-	friend_status?: FriendStatus;
+	friend_status: FriendStatus | null;
 }

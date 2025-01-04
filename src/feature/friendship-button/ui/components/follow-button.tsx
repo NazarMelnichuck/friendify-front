@@ -13,8 +13,8 @@ type ButtonVariant = "default" | "destructive" | "outline"
 
 type Props = {
 	userId: number
-	friendStatus: FriendStatus | null
-	onChangeFriendStatus?: (friendStatus: SetStateAction<FriendStatus | null>) => void
+	friendStatus: FriendStatus
+	onChangeFriendStatus?: (friendStatus: SetStateAction<FriendStatus>) => void
 }
 
 export const FollowButton: FC<Props> = ({
@@ -38,14 +38,14 @@ export const FollowButton: FC<Props> = ({
 
 	const onClick = () => {
 		if (friendStatus?.status === FriendStatusValue.FRIEND) {
-			unFollow(friendStatus.id)
+			unFollow(friendStatus.id as number)
 		}
 
 		if (friendStatus?.status === FriendStatusValue.PENDING) {
-			cancel(friendStatus.id)
+			cancel(friendStatus.id as number)
 		}
 
-		if (!friendStatus) {
+		if (friendStatus?.status === FriendStatusValue.NOT_FRIEND) {
 			follow(userId)
 		}
 	}
@@ -59,11 +59,9 @@ export const FollowButton: FC<Props> = ({
 	}
 
 	const getButtonIcon = (friendStatus: FriendStatus | null) => {
-		if (!friendStatus) {
-			return <UserPlus />
-		}
-
 		switch (friendStatus?.status) {
+			case FriendStatusValue.NOT_FRIEND:
+				return <UserPlus />
 			case FriendStatusValue.FRIEND:
 				return <UserX />
 			case FriendStatusValue.PENDING:

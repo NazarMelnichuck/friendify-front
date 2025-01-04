@@ -1,23 +1,16 @@
 import React from "react"
 
 import { Profile } from "@/widgets/profile"
-import { $axiosServer } from "@/shared/api/axios-instance"
 import { notFound } from "next/navigation"
-import { UserFull } from "@/entities/profile-user-info/model/types"
-
-async function getProfile(id: number): Promise<{ data: UserFull } | null>  {
-	try {
-		return await $axiosServer.get(`users/${id}`)
-	} catch {
-		return null
-	}
-}
+import { serverAxios } from "@/shared"
 
 export default async function UserProfilePage({ params }: { params: { id: number } }) {
 	const { id } = await params;
-	const data = await getProfile(id);
+	const data = await serverAxios(`/users/${id}`);
 
 	if (!data) return notFound()
+
+	console.log(data)
 
 	return <Profile data={ data.data } />
 };

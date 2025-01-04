@@ -24,7 +24,11 @@ export const useFollowApi = (setState: ApiHookParam) => {
 			})
 		},
 		onError: () => {
-			setState(null);
+			setState({
+				id: null,
+				is_sender: null,
+				status: FriendStatusValue.NOT_FRIEND,
+			});
 		},
 	})
 }
