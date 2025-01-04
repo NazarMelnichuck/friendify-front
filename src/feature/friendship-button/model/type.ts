@@ -10,7 +10,7 @@ type FriendRequest = {
 }
 
 export type FriendResponse = {
-	friend_request: FriendRequest
+	friend_status: FriendRequest
 	message: string
 }
 

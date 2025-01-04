@@ -1,18 +1,22 @@
 import React from "react"
 
-import { Profile } from "@/widgets/profile"
+import { Profile, ProfileHeader } from "@/widgets/profile"
 import { notFound } from "next/navigation"
 import { serverAxios } from "@/shared"
+import { UserFull } from "@/entities/profile-user-info/model/types"
 
 export default async function Page() {
-	const data = await serverAxios("profile")
+	const data = await serverAxios<{data: UserFull}>("profile")
 
 	if (!data) return notFound()
-	
+
 	return (
 		<Profile
-			data={ data.data }
-			isMyProfile
+			profileHeader={
+				<ProfileHeader
+					data={ data.data }
+				/>
+			}
 		/>
 	)
 };

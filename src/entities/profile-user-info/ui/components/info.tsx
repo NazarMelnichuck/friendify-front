@@ -1,5 +1,6 @@
 import { FC } from "react"
 import { AtSign, BriefcaseBusiness, Cake, MapPin, Phone } from "lucide-react"
+import { clsx } from "clsx"
 
 const Item = ({ iconKey, value }: Record<string, string>) => {
 	const iconMap: Record<string, FC<{ className?: string }>> = {
@@ -15,7 +16,12 @@ const Item = ({ iconKey, value }: Record<string, string>) => {
 	return (
 		<div className="flex items-center gap-2">
 			<dt>{ Icon && <Icon className="w-[18px]" /> }</dt>
-			<dd>{ value || "There is no information" }</dd>
+			<dd
+				className={ clsx({
+					"text-gray-500": !value
+				}) }
+			>{ value || "There is no information" }
+			</dd>
 		</div>
 	);
 };

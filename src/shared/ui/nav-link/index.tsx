@@ -6,7 +6,7 @@ import styles from "./style.module.scss"
 
 type Props = {
 	href: string
-	variant?: "default" | "primary" | "light"
+	variant?: "default" | "primary" | "light" | "filled"
 	children: ReactNode
 	isCurrentPage?: boolean
 	className?: string
@@ -22,6 +22,7 @@ export const NavLink: FC<Props> = ({ href, children, variant = "default", isCurr
 					[styles.link]: variant === "default",
 					[styles.primary]: variant === "primary",
 					[styles.light]: variant === "light",
+					[styles.filled]: variant === "filled",
 					[styles.active]: isCurrentPage,
 				},
 				className,
