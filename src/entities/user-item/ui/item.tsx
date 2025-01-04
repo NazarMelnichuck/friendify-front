@@ -2,7 +2,7 @@ import { FC, ReactNode } from "react"
 import { cn } from "@/shared/lib/utils"
 import { Send } from "lucide-react"
 import { FriendStatus, User } from "../../../../global"
-import { Button } from "@/shared"
+import { Button, UserImage } from "@/shared"
 import { OnlineIndicator } from "@/shared/ui/online-indicator"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 import { FriendshipButton } from "@/feature/friendship-button"
@@ -41,14 +41,12 @@ export const Item: FC<Props> = ({
 					}
 				) }
 			>
-				<div className="relative flex-shrink-0">
-					<img
-						className="size-12 rounded-full"
-						src={ image || "https://cdn-icons-png.flaticon.com/512/6596/6596121.png" }
-						alt={ username }
-					/>
-					{ onlineIndicator?.isActive && <OnlineIndicator isOnline={ onlineIndicator.isOnline } /> }
-				</div>
+				<UserImage
+					image={ image }
+					username={ username }
+					onlineIndicator={ onlineIndicator }
+					className="flex-shrink-0"
+				/>
 				<div className="flex flex-col mr-auto min-w-0">
 					<span className="text-[20px] font-bold truncate w-full">{ username }</span>
 				</div>

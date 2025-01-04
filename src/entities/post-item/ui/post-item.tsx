@@ -1,5 +1,5 @@
 import React, { FC } from "react"
-import { Block, ImageSlider } from "@/shared"
+import { Block, ImageSlider, UserImage } from "@/shared"
 import { User } from "../../../../global"
 
 type Props = {
@@ -34,10 +34,9 @@ export const PostItem: FC<Props> = ({ data, actions }) => {
 		>
 			<div className="flex justify-between items-center">
 				<div className="flex gap-2 items-center">
-					<img
-						src={ data.user.image }
-						className="rounded-full w-10 h-10"
-						alt={ data.user.username }
+					<UserImage
+						image={ data.user.image }
+						username={ data.user.username }
 					/>
 					<h3>{ data.user.username }</h3>
 				</div>

@@ -1,6 +1,7 @@
 import React, { FC } from "react"
 import { Info } from "@/entities/profile-user-info/ui/components/info"
 import { UserFull } from "@/entities/profile-user-info/model/types"
+import { UserImage } from "@/shared"
 
 type Props = {
 	data: UserFull
@@ -9,10 +10,11 @@ type Props = {
 export const ProfileUserInfo: FC<Props> = ({ data }) => {
 	return (
 		<div className="flex gap-8">
-			<img
-				src={ data.image }
-				className="w-[230px] h-[230px] object-cover rounded-full"
-				alt="avatar"
+			<UserImage
+				image={ data.image }
+				username={ data.username }
+				variant="large"
+				className="object-cover"
 			/>
 			<div>
 				<h1 className="text-[26px] font-bold">{ data.username }</h1>

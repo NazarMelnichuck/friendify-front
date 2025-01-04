@@ -12,6 +12,7 @@ export { Button } from "./ui/button"
 export { MenuComponent } from "./ui/menu"
 export { NavLink } from "./ui/nav-link"
 export { EmptyMessage } from "./ui/empty-message"
+export { UserImage } from "./ui/user-image"
 
 export { Block } from "./ui/block"
 export { OnlineIndicator } from "./ui/online-indicator"

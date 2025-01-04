@@ -10,7 +10,5 @@ export default async function UserProfilePage({ params }: { params: { id: number
 
 	if (!data) return notFound()
 
-	console.log(data)
-
 	return <Profile data={ data.data } />
 };
