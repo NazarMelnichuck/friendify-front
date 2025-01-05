@@ -2,7 +2,7 @@ import React from "react"
 
 import { Profile, ProfileHeader } from "@/widgets/profile"
 import { notFound } from "next/navigation"
-import { serverAxios } from "@/shared"
+import { Button, serverAxios } from "@/shared"
 import { UserFull } from "@/entities/profile-user-info/model/types"
 
 export default async function Page() {
@@ -15,6 +15,12 @@ export default async function Page() {
 			profileHeader={
 				<ProfileHeader
 					data={ data.data }
+					profileActions={
+						<>
+							<Button>Edit</Button>
+							<Button>Exit</Button>
+						</>
+					}
 				/>
 			}
 		/>

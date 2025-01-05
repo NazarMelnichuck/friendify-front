@@ -7,13 +7,14 @@ import { clsx } from "clsx"
 type Props = {
 	data: UserFull
 	actions?: ReactNode
+	profileActions?: ReactNode
 	className?: string;
 };
 
-export const ProfileHeader: FC<Props> = ({ data, actions, className }) => {
+export const ProfileHeader: FC<Props> = ({ data, actions, profileActions, className }) => {
 	return (
-		<div className={ clsx("", [ className ]) }>
-			<div className="flex flex-col -md:gap-2 gap-8 mb-5">
+		<div className={ clsx("flex flex-col gap-5", [ className ]) }>
+			<div className="flex flex-col -md:gap-2 gap-8 relative">
 				<UserImage
 					image={ data.image }
 					username={ data.username }
@@ -29,10 +30,17 @@ export const ProfileHeader: FC<Props> = ({ data, actions, className }) => {
 						className="mt-3"
 					/>
 				</div>
+				{ profileActions && (
+					<div className="absolute top-0 right-5">
+						{ profileActions }
+					</div>
+				) }
 			</div>
-			<div className="flex items-center gap-3">
-				{ actions }
-			</div>
+			{ actions && (
+				<div className="flex items-center gap-3">
+					{ actions }
+				</div>
+			) }
 		</div>
 	)
 }
