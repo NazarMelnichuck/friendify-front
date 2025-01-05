@@ -3,11 +3,13 @@ import { Title } from "@mantine/core"
 import { PostsWidget } from "@/widgets/posts-widget"
 
 type Props = {
+	userId: number
 	profileHeader: ReactNode
 	isMyProfile?: boolean
 };
 
 export const Profile: FC<Props> = ({
+	userId,
 	profileHeader,
 	isMyProfile = false
 }) => {
@@ -17,7 +19,10 @@ export const Profile: FC<Props> = ({
 		<div className="flex flex-col gap-5">
 			{ profileHeader }
 			<Title order={ 2 }>{ postText }</Title>
-			<PostsWidget />
+			<PostsWidget
+				userId={ userId }
+				isMyProfile={ isMyProfile }
+			/>
 		</div>
 	)
 }

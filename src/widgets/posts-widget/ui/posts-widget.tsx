@@ -8,9 +8,14 @@ import { useGetPostsApi } from "@/widgets/posts-widget/api/use-get-posts-api"
 import { EmptyMessage } from "@/shared"
 import { CustomPagination } from "@/shared/ui/pagination/ui/pagination"
 
-export const PostsWidget: FC = () => {
+type Props = {
+	userId?: number
+	isMyProfile?: boolean
+};
+
+export const PostsWidget: FC<Props> = ({ userId, isMyProfile = false }) => {
 	const [ page, setPage ] = useState(1)
-	const { data } = useGetPostsApi(page)
+	const { data } = useGetPostsApi(page, userId, isMyProfile)
 
 	return (
 		<div className="flex flex-col gap-5 h-full">

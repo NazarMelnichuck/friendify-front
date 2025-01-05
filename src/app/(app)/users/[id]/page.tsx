@@ -17,6 +17,7 @@ export default async function UserProfilePage({
 
 	return (
 		<Profile
+			userId={ data.data.id }
 			profileHeader={
 				<ProfileHeader
 					data={ data.data }

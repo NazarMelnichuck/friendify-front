@@ -21,7 +21,7 @@ $axios.interceptors.response.use(
 		if (error.response?.status === 401) {
 			window.location.href = "/sign-in"
 		}
-		
+
 		return Promise.reject(error.response?.data as ErrorResponse)
 	},
 )

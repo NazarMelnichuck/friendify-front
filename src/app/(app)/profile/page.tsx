@@ -13,6 +13,8 @@ export default async function Page() {
 
 	return (
 		<Profile
+			userId={ data.data.id }
+			isMyProfile
 			profileHeader={
 				<ProfileHeader
 					data={ data.data }
