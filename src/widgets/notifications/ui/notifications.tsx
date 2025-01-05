@@ -6,7 +6,6 @@ import { useEcho } from "@/shared/lib/useEcho"
 import { useUserStore } from "@/shared"
 import { NewMassageToast } from "@/widgets/notifications/ui/components/new-massage-toast"
 import { User } from "../../../../global"
-import { usePathname } from "next/navigation"
 
 export type  MassageNotificationsProps = {
 	id: number
@@ -19,11 +18,11 @@ export type  MassageNotificationsProps = {
 
 export const Notifications = () => {
 	const Echo = useEcho()
-	const { id } = useUserStore()
+	const { user } = useUserStore()
 
 	useEffect(() => {
-		if (Echo && id) {
-			Echo.private("App.Models.User." + id)
+		if (Echo && user.id) {
+			Echo.private("App.Models.User." + user.id)
 				.notification((notification: MassageNotificationsProps) => {
 					const userChat = window.location.pathname.includes("/messages/" + notification.friend.username)
 
@@ -37,7 +36,7 @@ export const Notifications = () => {
 					}
 				})
 		}
-	}, [ Echo, id ])
+	}, [ Echo, user ])
 
 	return (
 		<Toaster position="bottom-right" />

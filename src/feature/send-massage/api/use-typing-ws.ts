@@ -6,14 +6,14 @@ type Params = {
 }
 
 export const useTypingWs = ({ chatId }: Params) => {
-	const { id } = useUserStore()
+	const { user } = useUserStore()
 	const Echo = useEcho()
 
 	const typingWSHandle = () => {
 		if (Echo) {
 			// @ts-ignore
 			Echo.private(`chat.${chatId}`).whisper("typing", {
-				id: id,
+				id: user.id,
 				typing: true,
 			})
 		}

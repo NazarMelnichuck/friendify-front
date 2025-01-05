@@ -8,8 +8,8 @@ type UserState = {
 
 export const useUserStore = create<UserState>()((set) => ({
 	user: {
-		id: 123,
-		username: "",
+		id: null,
+		username: null,
 		first_name: null,
 		image: null,
 		last_name: null,

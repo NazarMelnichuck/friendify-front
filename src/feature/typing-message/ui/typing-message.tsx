@@ -10,8 +10,9 @@ type Props = {
 }
 
 export const TypingMessage: FC<Props> = ({ chatId, friend, classname }) => {
-	const { id } = useUserStore()
+	const { user } = useUserStore()
 	const { isTyping, userTyping } = useTypingMessageWs({ chatId })
 
-	return userTyping !== id && userTyping === friend.id && isTyping && <div className={classname}>Typing...</div>
+	return userTyping !== user.id && userTyping === friend.id && isTyping &&
+		<div className={ classname }>Typing...</div>
 }

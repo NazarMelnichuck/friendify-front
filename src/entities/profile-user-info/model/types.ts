@@ -9,8 +9,8 @@ type UserInfo = {
 }
 
 export type UserFull = {
-	id: number;
-	username: string;
+	id: number | null;
+	username: string | null;
 	first_name: string | null;
 	last_name: string | null;
 	status: string | null;
