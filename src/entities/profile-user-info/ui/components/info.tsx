@@ -2,7 +2,7 @@ import { FC } from "react"
 import { AtSign, BriefcaseBusiness, Cake, MapPin, Phone } from "lucide-react"
 import { clsx } from "clsx"
 
-const Item = ({ iconKey, value }: Record<string, string>) => {
+const Item = ({ iconKey, value }: { iconKey: string, value: string | null }) => {
 	const iconMap: Record<string, FC<{ className?: string }>> = {
 		email: AtSign,
 		phone: Phone,
@@ -13,6 +13,10 @@ const Item = ({ iconKey, value }: Record<string, string>) => {
 
 	const Icon = iconMap[iconKey];
 
+	if (iconKey === "birthday") {
+		value = new Date(value!).toLocaleDateString("uk-UA");
+	}
+
 	return (
 		<div className="flex items-center gap-2">
 			<dt>{ Icon && <Icon className="w-[18px]" /> }</dt>
@@ -20,14 +24,15 @@ const Item = ({ iconKey, value }: Record<string, string>) => {
 				className={ clsx({
 					"text-gray-500": !value
 				}) }
-			>{ value || "There is no information" }
+			>
+				{ value || "There is no information" }
 			</dd>
 		</div>
 	);
 };
 
 type Props = {
-	data: Record<string, string>
+	data: Record<string, string | null>
 	className?: string
 };
 

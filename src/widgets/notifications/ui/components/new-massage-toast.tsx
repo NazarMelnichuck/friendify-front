@@ -2,6 +2,7 @@ import React, { FC } from "react"
 import { cn } from "@/shared/lib/utils"
 import Link from "next/link"
 import { MassageNotificationsProps } from "@/widgets/notifications/ui/notifications"
+import { UserImage } from "@/shared"
 
 type Props = {
 	onClick?: (e: React.MouseEvent) => void
@@ -15,10 +16,9 @@ export const NewMassageToast: FC<Props> = ({ massage_id, type, id, friend, conte
 			onClick={ onClick }
 		>
 			<div className="relative">
-				<img
-					className="w-14 h-14 object-cover rounded-full"
-					src={ friend.image }
-					alt="avatar"
+				<UserImage
+					image={ friend.image }
+					username={ friend.username }
 				/>
 			</div>
 			<div className="flex flex-col items-start gap-2 w-[calc(100%-70px)]">

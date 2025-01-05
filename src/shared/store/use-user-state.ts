@@ -1,12 +1,20 @@
 import { create } from "zustand"
-import { UserFull } from "@/entities/profile-user-info/model/types"
+import { UserFull, UserInfo } from "@/entities/profile-user-info/model/types"
 
-type UserState = {
-	user: Omit<UserFull, "friend_status">
+type UserState = Omit<UserFull, "id" | "username" | "info"> & {
+	id: number | null;
+	username: string | null;
+	info: Omit<UserInfo, "email"> & {
+		email: string | null;
+	};
+};
+
+type UserStore = {
+	user: Omit<UserState, "friend_status">
 	setUser: (user: Omit<UserFull, "friend_status">) => void
 }
 
-export const useUserStore = create<UserState>()((set) => ({
+export const useUserStore = create<UserStore>()((set) => ({
 	user: {
 		id: null,
 		username: null,
