@@ -6,7 +6,7 @@ import { createTheme, MantineProvider } from "@mantine/core"
 const queryClient = new QueryClient({
 	defaultOptions: {
 		queries: {
-			refetchOnWindowFocus: false,
+			refetchOnWindowFocus: true,
 			cacheTime: 0,
 			staleTime: 0,
 		},
@@ -24,7 +24,7 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
 				theme={ theme }
 				defaultColorScheme="light"
 			>
-				{children}
+				{ children }
 			</MantineProvider>
 		</QueryClientProvider>
 	)
