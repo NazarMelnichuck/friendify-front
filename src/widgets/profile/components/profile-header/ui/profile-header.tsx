@@ -31,7 +31,7 @@ export const ProfileHeader: FC<Props> = ({ data, actions, profileActions, classN
 					/>
 				</div>
 				{ profileActions && (
-					<div className="absolute top-0 right-5">
+					<div className="flex flex-row gap-3 absolute top-0 right-5">
 						{ profileActions }
 					</div>
 				) }

@@ -19,19 +19,19 @@ export const FormInput: FC<Props> = ({ name, placeholder, type }) => {
 	return (
 		<Controller
 			defaultValue=""
-			name={name}
-			control={control}
+			name={ name }
+			control={ control }
 			render={
 				({ field }) => (
 					<div>
 						<Input
-							placeholder={placeholder}
-							type={type ?? "text"}
-							{...field}
+							placeholder={ placeholder }
+							type={ type ?? "text" }
+							{ ...field }
 						/>
-						{errors[name] && (
-							<span className="text-error">{errors[name]?.message as string}</span>
-						)}
+						{ errors[name] && (
+							<span className="text-error">{ errors[name]?.message as string }</span>
+						) }
 					</div>
 				)
 			}

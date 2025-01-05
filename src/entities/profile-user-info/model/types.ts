@@ -1,20 +1,20 @@
 import { FriendStatus } from "../../../../global"
 
 type UserInfo = {
-	location: string;
-	phone: string;
-	email: string;
-	work: string;
-	birthday: string;
+	location: string | null;
+	phone: string | null;
+	email: string | null;
+	work: string | null;
+	birthday: string | null;
 }
 
 export type UserFull = {
 	id: number;
 	username: string;
-	first_name: string;
-	last_name: string;
-	status: string;
-	image: string;
+	first_name: string | null;
+	last_name: string | null;
+	status: string | null;
+	image: string | null;
 	info: UserInfo;
 	friend_status: FriendStatus | null;
 }

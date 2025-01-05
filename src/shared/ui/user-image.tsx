@@ -3,7 +3,7 @@ import { OnlineIndicator } from "@/shared"
 import { clsx } from "clsx"
 
 type Props = {
-	image: string
+	image: string | null
 	username: string
 	onlineIndicator?: {
 		isActive: boolean

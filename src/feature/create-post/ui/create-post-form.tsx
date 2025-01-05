@@ -17,8 +17,6 @@ export const CreatePostForm: FC<Props> = ({ onSuccess }) => {
 
 	const { mutate, error, isSuccess } = useCreatePostApi()
 
-	console.log(error)
-
 	useEffect(() => {
 		if (isSuccess) onSuccess?.()
 	}, [ isSuccess ])

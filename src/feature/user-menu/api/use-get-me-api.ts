@@ -1,9 +1,9 @@
 import { useQuery } from "react-query";
 import { $axios } from "@/shared/api/axios-instance";
-import { User } from "../../../../global";
+import { UserFull } from "@/entities/profile-user-info/model/types"
 
 type MeResponse = {
-	data: User
+	data: UserFull
 }
 
 export const useGetMeApi = () => {

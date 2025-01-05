@@ -6,6 +6,8 @@ export { CustomInput as Input } from "./ui/input/input"
 export { Textarea } from "./ui/textarea"
 export { FormInput } from "./ui/forms/form-input"
 export { FormTextarea } from "./ui/forms/form-textarea"
+export { FormFile } from "./ui/forms/form-file"
+export { FormPhone } from "./ui/forms/form-phone"
 
 // UI
 export { Button } from "./ui/button"
