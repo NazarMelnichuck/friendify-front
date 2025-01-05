@@ -5,8 +5,12 @@ import { notFound } from "next/navigation"
 import { serverAxios } from "@/shared"
 import { UserFull } from "@/entities/profile-user-info/model/types"
 
-export default async function UserProfilePage({ params }: { params: { id: number } }) {
-	const { id } = await params;
+export default async function UserProfilePage({
+	params
+}: {
+	params: Promise<{ id: string }>
+}) {
+	const { id } = await params
 	const data = await serverAxios<{data: UserFull}>(`/users/${id}`);
 
 	if (!data) return notFound()

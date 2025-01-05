@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, useState } from "react"
+import { FC, Suspense, useState } from "react"
 import { PostItem } from "@/entities/post-item"
 import { LikeButton } from "@/feature/like-button"
 import { CreatePostModal } from "@/widgets/create-post-modal"
@@ -35,10 +35,12 @@ export const PostsWidget: FC = () => {
 					/>
 				) }
 			</div>
-			<CustomPagination
-				meta={ data?.meta }
-				onChange={ setPage }
-			/>
+			<Suspense>
+				<CustomPagination
+					meta={ data?.meta }
+					onChange={ setPage }
+				/>
+			</Suspense>
 		</div>
 	)
 }

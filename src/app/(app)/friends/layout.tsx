@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { Suspense } from "react"
 import { CustomTabs } from "@/shared/ui/tabs"
 import { usePathname, useRouter } from "next/navigation"
 import { Tabs } from "@mantine/core"
@@ -50,7 +50,9 @@ export default function FriendsLayout({ children }: Props) {
 			activeTab={ tabs.find((tab) => tab.href.startsWith(pathname))?.value }
 		>
 			<div className={ "flex flex-col h-[calc(100%-54px)]" }>
-				{children}
+				<Suspense>
+					{ children }
+				</Suspense>
 			</div>
 		</CustomTabs>
 	)

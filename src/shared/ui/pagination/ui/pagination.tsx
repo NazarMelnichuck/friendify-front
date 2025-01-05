@@ -19,14 +19,14 @@ export const CustomPagination: FC<Props> = ({ meta, onChange, ...props }) => {
 	const pathname = usePathname();
 	const { push } = useRouter();
 
-	const [currentPage, setCurrentPage] = useState(Number(page) || meta?.current_page || 1);
+	const [ currentPage, setCurrentPage ] = useState(Number(page) || meta?.current_page || 1);
 
 	useEffect(() => {
 		if (meta) {
 			const validPage = currentPage > meta?.last_page ? meta?.last_page : currentPage;
 			setCurrentPage(validPage);
 		}
-	}, [page, meta?.current_page]);
+	}, [ page, meta?.current_page ]);
 
 	useEffect(() => {
 		if (currentPage > 1) {
@@ -37,21 +37,21 @@ export const CustomPagination: FC<Props> = ({ meta, onChange, ...props }) => {
 			push(`${pathname}/?${params.toString()}`, { scroll: true });
 		}
 		onChange(currentPage);
-	}, [currentPage])
+	}, [ currentPage ])
 
 	useEffect(() => {
 		if (qParam) {
 			setCurrentPage(1)
 		}
-	}, [qParam])
+	}, [ qParam ])
 
 	return (
 		meta && meta.total > 0 && (
 			<Pagination
-				{...props}
-				onChange={(value) => setCurrentPage(value)}
-				total={meta.last_page}
-				value={currentPage}
+				{ ...props }
+				onChange={ (value) => setCurrentPage(value) }
+				total={ meta.last_page }
+				value={ currentPage }
 			/>
 		)
 	);
