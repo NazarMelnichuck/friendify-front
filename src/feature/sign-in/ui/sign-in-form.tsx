@@ -1,30 +1,20 @@
 "use client"
 
-import React, { FC, useEffect } from "react"
+import React, { FC } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 
-import { Button, FormInput, useUserStore } from "@/shared"
+import { Button, FormInput } from "@/shared"
 import { useSignInApi } from "@/feature/sign-in/api/use-sign-in-api"
 import { zodResolver } from "@hookform/resolvers/zod"
 
 import { LoginForm, Schema } from "@/feature/sign-in/model/types"
-import { redirect } from "next/navigation"
 
 export const SignInForm: FC = () => {
 	const methods = useForm<LoginForm>({
 		resolver: zodResolver(Schema),
 	})
 
-	const { mutate, data, isLoading, status, error } = useSignInApi()
-
-	const { setUser } = useUserStore()
-
-	useEffect(() => {
-		if (status === "success") {
-			setUser(data.user)
-			redirect("/")
-		}
-	}, [ status ])
+	const { mutate, isLoading, error } = useSignInApi()
 
 	const singIn = (data: LoginForm) => {
 		mutate(data);

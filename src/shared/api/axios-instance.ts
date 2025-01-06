@@ -18,11 +18,10 @@ $axios.interceptors.response.use(
 		return response.data
 	},
 	(error: AxiosErrorType) => {
-		if (error.response?.status === 401) {
-			window.location.href = "/sign-in"
-		}
-
-		return Promise.reject(error.response?.data as ErrorResponse)
+		return Promise.reject({
+			...error.response?.data,
+			status: error.response?.status,
+		})
 	},
 )
 

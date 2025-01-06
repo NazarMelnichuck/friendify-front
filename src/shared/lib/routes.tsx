@@ -2,7 +2,7 @@ import { BookUser, MessageCircle, Rss, Users } from "lucide-react"
 
 export const routes = [
 	{
-		href: "/",
+		href: "/posts",
 		label: "Posts",
 		icon: <Rss />
 	},

@@ -4,7 +4,7 @@ import { clsx } from "clsx"
 
 type Props = {
 	image: string | null
-	username: string
+	username: string | null
 	onlineIndicator?: {
 		isActive: boolean
 		isOnline: boolean
@@ -25,7 +25,7 @@ export const UserImage: FC<Props> = ({ username, image, onlineIndicator, variant
 					"w-[230px] h-[230px]": variant === "large"
 				}, [ className ]) }
 				src={ image || DEFAULT_IMAGE }
-				alt={ username }
+				alt={ username || "User image" }
 			/>
 			{ onlineIndicator?.isActive && <OnlineIndicator isOnline={ onlineIndicator.isOnline } /> }
 		</div>

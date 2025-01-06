@@ -7,16 +7,16 @@ import { useGetOnlineUsersWs } from "@/feature/user-menu/api/use-get-online-user
 import { useCsrfToken } from "@/feature/user-menu/api/use-csrf-token"
 
 export const UserMenu: FC = () => {
-	const { data: user } = useGetMeApi()
-	useCsrfToken()
-	useGetOnlineUsersWs()
-	const { setUser } = useUserStore()
+	// const { data: user } = useGetMeApi()
+	// useCsrfToken()
+	// useGetOnlineUsersWs()
+	const { user } = useUserStore()
 
-	useEffect(() => {
-		if (user) {
-			setUser(user.data)
-		}
-	}, [ user ])
+	// useEffect(() => {
+	// 	if (user) {
+	// 		setUser(user.data)
+	// 	}
+	// }, [ user ])
 
 	if (!user) {
 		return null
@@ -30,12 +30,12 @@ export const UserMenu: FC = () => {
 		>
 			<div>
 				<UserImage
-					image={ user.data.image }
-					username={ user.data.username }
+					image={ user.image }
+					username={ user.username }
 					className="w-full h-full md:w-[46px] md:h-[46px]"
 				/>
 			</div>
-			<span className="text-base font-medium text-gray-900 truncate -md:hidden">{ user.data.username }</span>
+			<span className="text-base font-medium text-gray-900 truncate -md:hidden">{ user.username }</span>
 		</NavLink>
 	)
 }

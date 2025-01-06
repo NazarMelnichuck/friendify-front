@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 
 import { redirect } from "next/navigation"
 import { Schema, SignUpFormType } from "@/feature/sign-up/model/types"
-import { useSignUpApi } from "@/feature/sign-up/api/use-sign-in-api"
+import { useSignUpApi } from "@/feature/sign-up/api/use-sign-up-api"
 
 export const SignUpForm: FC = () => {
 	const methods = useForm<SignUpFormType>({

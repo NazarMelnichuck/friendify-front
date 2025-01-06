@@ -4,22 +4,22 @@ function getLocalExternalIP() {
 	const interfaces = os.networkInterfaces();
 	for (const interfaceName of Object.keys(interfaces)) {
 		for (const iface of interfaces[interfaceName] || []) {
-			if (iface.family === 'IPv4' && !iface.internal) {
+			if (iface.family === "IPv4" && !iface.internal) {
 				return iface.address;
 			}
 		}
 	}
-	return 'localhost';
+	return "localhost";
 }
 
 const nextConfig = {
 	webpack: (config, { isServer }) => {
 		config.module.rules.push({
 			test: /\.svg$/,
-			use: ["@svgr/webpack"],
+			use: [ "@svgr/webpack" ],
 		})
 
-		if (process.env.NODE_ENV !== 'production') {
+		if (process.env.NODE_ENV !== "production") {
 			const ip = getLocalExternalIP();
 			const port = process.env.PORT || 3000;
 			console.log(`> Ready on http://${ip}:${port}`);
@@ -27,6 +27,7 @@ const nextConfig = {
 
 		return config
 	},
+
 }
 
 export default nextConfig
