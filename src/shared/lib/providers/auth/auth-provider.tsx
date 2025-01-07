@@ -8,6 +8,8 @@ import { useCsrfToken } from "@/shared/lib/providers/auth/api/use-csrf-token"
 import { useGetOnlineUsersWs } from "@/shared/lib/providers/auth/api/use-get-online-users-ws"
 import { disabledUrlsRedirect } from "@/shared/lib/providers/auth/config/disabled-urls-redirect"
 import { UserState } from "@/shared/store/use-user-state"
+import { useQueryClient } from "react-query"
+import { ErrorResponse } from "@/shared/api/types"
 
 type Props = {
 	children: ReactNode
@@ -31,6 +33,8 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 	const pathname = usePathname()
 	const { replace } = useRouter();
 
+	const queryClient = useQueryClient();
+
 	useCsrfToken();
 	useGetOnlineUsersWs();
 
@@ -45,6 +49,19 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 		}
 		setInitialized(true);
 	}, []);
+
+	// Обробка помилок API
+	useEffect(() => {
+		queryClient.getQueryCache().subscribe((event) => {
+			if (event?.query.state.status === "error") {
+				const error = event.query.state.error as ErrorResponse;
+
+				if (error.status === 401) {
+					logout();
+				}
+			}
+		});
+	}, [ queryClient ]);
 
 	// Якщо користувач авторизований, редирект на головну зі сторінок авторизації
 	useEffect(() => {
