@@ -18,7 +18,7 @@ export const PostsWidget: FC<Props> = ({ userId, isMyProfile = false }) => {
 	const { data } = useGetPostsApi(page, userId, isMyProfile)
 
 	return (
-		<div className="flex flex-col gap-5 h-full">
+		<div className="flex flex-col gap-5">
 			<CreatePostModal />
 			<div className="flex flex-col gap-5 h-full">
 				{ data?.data.length ? data.data.map((post) => (

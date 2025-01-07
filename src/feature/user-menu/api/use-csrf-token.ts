@@ -3,8 +3,8 @@ import axios from "axios"
 
 export const useCsrfToken = () => {
 	useEffect(() => {
-		axios.get("http://localhost:8000/sanctum/csrf-cookie", {
+		axios.get(`${process.env.NEXT_PUBLIC_API_URL}/sanctum/csrf-cookie`, {
 			withCredentials: true,
-		}).then(response => {});
+		}).then();
 	}, []);
 };
