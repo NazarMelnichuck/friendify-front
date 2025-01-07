@@ -1,41 +1,82 @@
-"use client";
+"use client"
 
-import React, { FC, useState } from "react";
-import { Textarea } from "@/shared";
-import { useSendApi } from "@/feature/send-massage/api/use-send-api";
-import { Send } from "lucide-react";
+import React, { FC, useRef, useState } from "react"
+import { Button, Textarea } from "@/shared"
+import { useSendApi } from "@/feature/send-massage/api/use-send-api"
+import { Send } from "lucide-react"
+import { EmojiPicker } from "@/widgets/emoji-picker"
+import { useTypingWs } from "@/feature/send-massage/api/use-typing-ws"
 
 type Props = {
-	chat_id: string
-};
+	chatId: number | null
+	friendId: number
+}
 
-export const MassageInput: FC<Props> = ({ chat_id }) => {
-	const [message, setMessage] = useState("")
+type formEventType = React.KeyboardEvent<HTMLTextAreaElement> & React.MouseEvent<HTMLButtonElement>
 
-	const { mutate: sendMassage } = useSendApi({ chat_id });
+export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
+	const [ message, setMessage ] = useState("")
+	const textareaRef = useRef<HTMLTextAreaElement>(null)
 
-	const sendMassageHandler = (e: React.MouseEvent<HTMLButtonElement> | React.KeyboardEvent<HTMLTextAreaElement>) => {
-		e.preventDefault();
-		sendMassage({ message });
-		setMessage("");
+	const { mutate: sendMessage } = useSendApi({ chat_id: chatId, friend_id: friendId })
+	const { typingWSHandle } = useTypingWs({ chatId })
+
+	const handleInput = () => {
+		if (textareaRef.current) {
+			textareaRef.current.style.height = "auto"
+
+			if (textareaRef.current.scrollHeight < 150) {
+				textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`
+			} else {
+				textareaRef.current.style.height = "150px"
+				textareaRef.current.style.overflowY = "auto"
+			}
+
+			if (textareaRef.current.value === "") {
+				textareaRef.current.style.height = "auto"
+				textareaRef.current.style.overflowY = "hidden"
+			}
+		}
+	}
+
+	const emojiHandler = (emoji: string) => {
+		setMessage((prev) => prev + emoji)
+	}
+
+	const handleTyping = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+		typingWSHandle()
+		setMessage(e.target.value)
+		handleInput()
+	}
+
+	const sentMessage = (e: formEventType) => {
+		if (e.key === "Enter" || e.type === "click") {
+			e.preventDefault()
+			sendMessage({ content: message, friend_id: friendId })
+			setMessage("")
+		}
 	}
 
 	return (
-		<form className="flex bg-blue-950/80">
+		<form className="flex items-center bg-white pr-2">
 			<Textarea
 				placeholder="Type message"
-				className="text-white rounded-none placeholder:text-gray-300 resize-none"
+				className="rounded-none placeholder:text-gray-400 resize-none"
 				value={message}
-				onChange={(e) => setMessage(e.target.value)}
-				onKeyDown={(e) => e.key === "Enter" && sendMassageHandler(e as React.KeyboardEvent<HTMLTextAreaElement>)}
+				onChange={(e) => handleTyping(e)}
+				onKeyDown={sentMessage}
+				ref={textareaRef}
 			/>
-			<button
-				className="p-3"
-				type="submit"
-				onClick={(e) => sendMassageHandler(e)}
-			>
-				<Send stroke="white"/>
-			</button>
+			<div className="flex gap-1 items-center">
+				<EmojiPicker setEmoji={(emoji) => emojiHandler(emoji)} />
+				<Button
+					className="p-2"
+					variant="ghost"
+					onClick={sentMessage}
+				>
+					<Send />
+				</Button>
+			</div>
 		</form>
-	);
-};
+	)
+}

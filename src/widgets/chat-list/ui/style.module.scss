@@ -1,0 +1,20 @@
+.container {
+	border-right: 1px solid theme("colors.gray.border");
+
+	@screen xl {
+		min-width: 300px;
+		width: 25vw;
+	}
+}
+
+.content {
+	display: none;
+
+	@screen -md {
+		display: flex;
+	}
+
+	@screen xl {
+		display: flex;
+	}
+}

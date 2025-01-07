@@ -1,0 +1,15 @@
+.header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: theme("colors.blue-200");
+  padding: 10px 0;
+  box-shadow: theme("boxShadow.shadow-4-10-5");
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+}

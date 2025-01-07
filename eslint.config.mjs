@@ -1,114 +1,203 @@
-import globals from "globals";
-import js from "@eslint/js";
-import tseslint from "typescript-eslint";
-import pluginReact from "eslint-plugin-react";
-import airbnb from "eslint-config-airbnb";
-import airbnbHooks from "eslint-config-airbnb/hooks";
-import airbnbTypescript from "eslint-config-airbnb-typescript";
-import prettier from "eslint-plugin-prettier";
+import globals from "globals"
+import js from "@eslint/js"
+import tseslint from "typescript-eslint"
+import pluginReact from "eslint-plugin-react"
+import airbnb from "eslint-config-airbnb"
+import airbnbHooks from "eslint-config-airbnb/hooks"
+import airbnbTypescript from "eslint-config-airbnb-typescript"
+import prettier from "eslint-plugin-prettier"
+import eslintConfigPrettier from "eslint-config-prettier"
 
-const overwrittenAirbnbRules = {
-	"import/order": [0],
-	"react/react-in-jsx-scope": [0],
-	"@/quotes": [2, "double"],
-	"@/indent": [2, "tab"],
-	"no-tabs": [0],
-	"react/jsx-indent-props": [2, "tab"],
-	"react/jsx-indent": [2, "tab"],
-	"import/extensions": [0],
-	"react/prop-types": [0],
-	"react/require-default-props": [0],
-	"react/jsx-props-no-spreading": [0],
-	"arrow-body-style": [0],
-	"import/prefer-default-export": [0],
-	"jsx-a11y/click-events-have-key-events": [0],
-	"no-underscore-dangle": [0],
-	"no-param-reassign": [0],
+import stylisticJs from "@stylistic/eslint-plugin-js"
+import stylisticTs from "@stylistic/eslint-plugin-ts"
+import stylisticJsx from "@stylistic/eslint-plugin-jsx"
+
+const importRules = {
+	"import/extensions": [ 0 ],
+	"import/order": [ 0 ],
+	"import/prefer-default-export": [ 0 ],
+	"import/no-cycle": [ 0 ],
+	"import/no-extraneous-dependencies": [ 0 ],
+	"import/no-named-as-default": [ 0 ],
 	"eslint/no-restricted-imports": [
 		0,
 		{
 			allowTypeImports: true,
 		},
 	],
-	"react-hooks/exhaustive-deps": [0],
-	"no-new": [0],
-	"react/jsx-one-expression-per-line": [0],
-	"func-names": [0],
-	"no-restricted-globals": [0],
-	"no-console": [0],
-	"eqeqeq": [0],
-	"consistent-return": [0],
-	"operator-linebreak": [0],
-	"radix": [0],
-	"@typescript-eslint/comma-dangle": [0],
-	"react/no-array-index-key": [0],
-	"no-unsafe-optional-chaining": [0],
-	"no-fallthrough": [0],
-	"react/no-danger": [0],
-	"no-plusplus": [0],
-	"@typescript-eslint/no-redeclare": [0],
-	"jsx-a11y/label-has-associated-control": [0],
-	"react/no-children-prop": [0],
-	"react-hooks/rules-of-hooks": [0],
-	"jsx-a11y/img-redundant-alt": [0],
-	"no-mixed-operators": [0],
-	"react/jsx-no-useless-fragment": [0],
-	"eslint-disable-next-line no-return-assign": [0],
-	"@typescript-eslint/no-throw-literal": [0],
-	"linebreak-style": [0],
-	"no-useless-catch": [0],
-	"no-return-assign": [0],
-	"jsx-a11y/no-redundant-roles": [0],
-	"react/ jsx-boolean-value": [0],
-	"quote-props": [0],
-	"@typescript-eslint/no-use-before-define": [0],
-	"no-empty-pattern": [0],
-	"object-curly-spacing": ["warn", "always"],
 };
 
-const temporarilyDisabled = {
-	"@typescript-eslint/no-unused-vars": [0],
-	"max-len": [0],
-	"react/button-has-type": [0],
-	"@typescript-eslint/naming-convention": [0],
-	"import/no-cycle": [0],
-	"import/no-extraneous-dependencies": [0],
-	"@typescript-eslint/no-shadow": [0],
-	"import/no-named-as-default": [0],
-	"jsx-a11y/alt-text": [0],
-	"jsx-a11y/no-static-element-interactions": [0],
-	"jsx-a11y/control-has-associated-label": [0],
-	"react/destructuring-assignment": [0],
-	eqeqeq: [0],
-	"no-mixed-spaces-and-tabs": [0],
-	"@typescript-eslint/indent:": [0],
-	"react/jsx-indent": [0]
+const reactRules = {
+	"@stylistic/jsx/jsx-indent": [
+		"error",
+		"tab",
+		{
+			checkAttributes: true,
+			indentLogicalExpressions: true
+		}
+	],
+
+	"@stylistic/jsx/jsx-indent-props": [
+		"error",
+		{
+			indentMode: "tab",
+			ignoreTernaryOperator: true
+		}
+	],
+
+	"@stylistic/jsx/jsx-max-props-per-line": [
+		"error",
+		{
+			"when": "always",
+			maximum: 1
+		}
+	],
+
+	"react/jsx-no-useless-fragment": [ 0 ],
+	"react/jsx-props-no-spreading": [ 0 ],
+	"react/no-array-index-key": [ 0 ],
+	"react/no-children-prop": [ 0 ],
+	"react/no-danger": [ 0 ],
+	"react/prop-types": [ 0 ],
+	"react/react-in-jsx-scope": [ 0 ],
+	"react/require-default-props": [ 0 ],
+	// "react/jsx-wrap-multilines": [
+	// 	1,
+	// 	{
+	// 		declaration: "parens",
+	// 		assignment: "parens",
+	// 		return: "parens",
+	// 		arrow: "parens",
+	// 		condition: "ignore",
+	// 		logical: "ignore",
+	// 		prop: "ignore",
+	// 	},
+	// ],
+	"react-hooks/rules-of-hooks": [ 0 ],
+	"@stylistic/jsx/jsx-closing-bracket-location": [
+		"error",
+		{
+			nonEmpty: "line-aligned",
+			selfClosing: "line-aligned"
+		}
+	],
+	"@stylistic/jsx/jsx-closing-tag-location": [ "error", "tag-aligned" ],
+	"@stylistic/jsx/jsx-curly-spacing": [
+		2,
+		{
+			"when": "always",
+			"children": true,
+			"spacing": {
+				"objectLiterals": "never",
+			}
+		}
+	],
+	"@stylistic/jsx/jsx-equals-spacing": [ "error", "never" ],
+
+	"@stylistic/jsx/jsx-tag-spacing": [
+		"error",
+		{
+			"closingSlash": "never",
+			"beforeSelfClosing": "always",
+			"afterOpening": "never",
+			"beforeClosing": "never"
+		}
+	],
+
+	"@stylistic/jsx/jsx-wrap-multilines": [
+		"error",
+		{
+			declaration: "parens-new-line",
+			assignment: "parens-new-line",
+			return: "parens-new-line",
+			arrow: "parens-new-line",
+			condition: "parens-new-line",
+			logical: "parens-new-line"
+		}
+	],
 };
+
+const typescriptRules = {
+	"@/quotes": [ 2, "double" ],
+	"@typescript-eslint/comma-dangle": [ 0 ],
+	"@typescript-eslint/no-redeclare": [ 0 ],
+	"@typescript-eslint/no-shadow": [ 0 ],
+	"@typescript-eslint/no-throw-literal": [ 0 ],
+	"@typescript-eslint/no-use-before-define": [ 0 ],
+	"@typescript-eslint/ban-ts-comment": [ 0 ],
+};
+
+const otherRules = {
+	"arrow-body-style": [ 0 ],
+	"no-console": [ 0 ],
+	"no-mixed-operators": [ 0 ],
+	"no-param-reassign": [ 0 ],
+	"no-plusplus": [ 0 ],
+	"no-restricted-globals": [ 0 ],
+	"no-return-assign": [ 0 ],
+	"no-underscore-dangle": [ 0 ],
+	"func-names": [ 0 ],
+	"eqeqeq": [ 0 ],
+	"consistent-return": [ 0 ],
+	"operator-linebreak": [ 0 ],
+	"radix": [ 0 ],
+	"linebreak-style": [ 0 ],
+	"react/jsx-one-expression-per-line": [ 0 ],
+	"react/jsx-boolean-value": [ 0 ],
+	"react/no-unescaped-entities": [ 0 ],
+};
+
+const formattingRules = {
+	"indent": "off",
+	"@stylistic/js/indent": [ "error", "tab", {
+		"SwitchCase": 1
+	} ],
+	"@stylistic/jsx/jsx-first-prop-new-line": [ "error", "multiline" ],
+	"object-curly-spacing": [ "warn", "always" ],
+	"no-mixed-spaces-and-tabs": [ "error", "smart-tabs" ],
+	"no-multi-spaces": [ 0 ],
+	"array-bracket-spacing": [
+		"error",
+		"always"
+	],
+	"arrow-spacing": [
+		"error"
+	],
+};
+
 
 export default [
 	js.configs.recommended,
 	...tseslint.configs.recommended,
 	pluginReact.configs.flat.recommended,
 	{
-		files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"]
+		files: [ "**/*.{js,mjs,cjs,ts,jsx,tsx}" ],
 	},
 	{
 		languageOptions: {
 			globals: globals.browser,
-		}
+		},
 	},
 	{
 		plugins: {
-			prettier: prettier
-		}
+			"@stylistic/js": stylisticJs,
+			"@stylistic/ts": stylisticTs,
+			"@stylistic/jsx": stylisticJsx,
+			// prettier: prettier,
+		},
 	},
 	{
 		rules: {
 			...airbnbHooks.rules.browser,
 			...airbnbTypescript.rules.browser,
 			...airbnb.rules.browser,
-			...overwrittenAirbnbRules,
-			...temporarilyDisabled,
-		}
+			...importRules,
+			...reactRules,
+			...typescriptRules,
+			...otherRules,
+			...formattingRules,
+			// "prettier/prettier": "warn",
+		},
 	},
-];
+	// eslintConfigPrettier,
+]

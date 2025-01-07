@@ -1,0 +1,1 @@
+export { ButtonPreviousPage } from "./ui/button-previous-page"

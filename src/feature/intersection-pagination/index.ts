@@ -1,0 +1,1 @@
+export { IntersectionPagination } from "./ui/intersection-pagination"

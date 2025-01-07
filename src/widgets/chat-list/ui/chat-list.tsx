@@ -1,32 +1,48 @@
-"use client";
+"use client"
 
-import { FC } from "react";
-import { ChatItem }  from "@/entities/chat-item";
-import styles from "@/widgets/chat-list/ui/chat.module.scss";
-import { useQuery } from "react-query";
-import { chatListApi } from "@/widgets/chat-list/api/chat-list-api";
-import { useParams } from "next/navigation";
+import { FC } from "react"
+import { clsx } from "clsx"
+import { useParams } from "next/navigation"
 
-type Props = {};
+import { ChatItem } from "@/entities/chat-item"
 
-export const ChatList: FC<Props> = ({}) => {
-	const { data: chats } = useQuery({
-		queryKey: ["chat-list"],
-		queryFn: async () => await chatListApi.getChatList(),
-	})
+import { useChatApi } from "@/widgets/chat-list/api/chat-list-api"
+import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
+import styles from "@/widgets/chat-list/ui/style.module.scss"
+import { useMediaQuery } from "@mantine/hooks"
 
-	const { chat_id } = useParams();
+type Props = {
+	className?: string
+}
 
-	return (
-		<section className={styles.block}>
-			<h1 className={styles.title}>Messages</h1>
-			{chats?.data.length && chats.data.map((chat) => (
-				<ChatItem
-					data={chat}
-					isOpen={Number(chat_id) == chat.id}
-					key={chat.id}
-				/>
-			))}
-		</section>
-	);
-};
+export const ChatList: FC<Props> = ({ className }) => {
+	const { data: chats } = useChatApi()
+	const { users } = useOnlineUsersStore()
+
+	const matches = useMediaQuery("(min-width: 768px)")
+
+	const { username } = useParams()
+
+	if (!username || matches) {
+		return (
+			<div className={ clsx(styles.container, className) }>
+				{ chats?.data &&
+					chats.data.map((chat) => (
+						<ChatItem
+							data={ chat }
+							isOpen={ username === chat.friend.username }
+							isOnline={ users.includes(chat.friend.id) }
+							classNames={{
+								root: styles.chatItem,
+								img: styles.img,
+								content: styles.content,
+							}}
+							key={ chat.id }
+						/>
+					)) }
+			</div>
+		)
+	} else {
+		return null
+	}
+}

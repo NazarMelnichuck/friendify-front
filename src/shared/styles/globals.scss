@@ -1,0 +1,35 @@
+@import "@mantine/core/styles.css";
+@import "@mantine/carousel/styles.css";
+@import "@mantine/dropzone/styles.css";
+@import "@mantine/dates/styles.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--radius: 0.5rem;
+	}
+}
+
+body {
+	background-color: theme("colors.blue-50");
+	min-width: 320px;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+	background: theme("colors.blue-500");
+	border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: theme("colors.blue-600");
+}

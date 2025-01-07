@@ -1,1 +1,1 @@
-export { Item as MassageItem } from "./ui/item";
+export { Item as MessageItem } from "./ui/item"

@@ -1,0 +1,23 @@
+.wrapper {
+	display: flex;
+	flex-direction: row;
+	position: relative;
+}
+
+.input {
+	width: 100%;
+	outline: none;
+	border-radius: 15px;
+	box-shadow: theme("boxShadow.shadow-back");
+	border: 1px solid theme("colors.gray.200");
+	padding: 20px;
+	font-size: theme("fontSize.base");
+
+	&:focus {
+		border-color: theme("colors.blue-400");
+	}
+}
+
+.section {
+	width: 40px;
+}

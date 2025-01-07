@@ -1,0 +1,1 @@
+export { UpdateProfileModal } from "./ui/update-profile-modal"

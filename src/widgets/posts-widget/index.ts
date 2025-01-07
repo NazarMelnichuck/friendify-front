@@ -1,0 +1,1 @@
+export { PostsWidget } from "./ui/posts-widget"

@@ -1,3 +1,4 @@
-export type SandMassageRequest = {
-    message: string;
+export type SandMessageRequest = {
+	content: string
+	friend_id: number
 }
