@@ -1,22 +1,8 @@
-"use client"
-
-import { FC, useEffect } from "react"
+import { FC } from "react"
 import { NavLink, UserImage, useUserStore } from "@/shared"
-import { useGetMeApi } from "@/feature/user-menu/api/use-get-me-api"
-import { useGetOnlineUsersWs } from "@/feature/user-menu/api/use-get-online-users-ws"
-import { useCsrfToken } from "@/feature/user-menu/api/use-csrf-token"
 
 export const UserMenu: FC = () => {
-	// const { data: user } = useGetMeApi()
-	// useCsrfToken()
-	// useGetOnlineUsersWs()
 	const { user } = useUserStore()
-
-	// useEffect(() => {
-	// 	if (user) {
-	// 		setUser(user.data)
-	// 	}
-	// }, [ user ])
 
 	if (!user) {
 		return null
