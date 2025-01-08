@@ -14,11 +14,9 @@ export const useGetOnlineUsersWs = ({ isAuth }: Params ) => {
 		if (echo && isAuth) {
 			echo.join("online")
 				.here((usersIds: number[]) => {
-					console.log("here",usersIds)
 					setUser(usersIds)
 				})
 				.joining((usersId: number) => {
-					console.log("joining",usersId)
 					setUser(usersId)
 				})
 				.leaving((usersId: number) => {
