@@ -1,12 +1,13 @@
 "use client";
 
 import { FC, Suspense, useState } from "react"
-import { PostItem } from "@/entities/post-item"
+import { PostItem, PostItemSkeleton } from "@/entities/post-item"
 import { LikeButton } from "@/feature/like-button"
 import { CreatePostModal } from "@/widgets/create-post-modal"
 import { useGetPostsApi } from "@/widgets/posts-widget/api/use-get-posts-api"
 import { EmptyMessage } from "@/shared"
 import { CustomPagination } from "@/shared/ui/pagination/ui/pagination"
+import { useSkeleton } from "@/shared/ui/skeleton"
 
 type Props = {
 	userId?: number
@@ -15,12 +16,19 @@ type Props = {
 
 export const PostsWidget: FC<Props> = ({ userId, isMyProfile = false }) => {
 	const [ page, setPage ] = useState(1)
-	const { data } = useGetPostsApi(page, userId, isMyProfile)
+	const { data, isLoading } = useGetPostsApi(page, userId, isMyProfile)
+
+	const skeleton = useSkeleton({
+		component: <PostItemSkeleton />,
+		isLoading: isLoading,
+		quantity: 4
+	})
 
 	return (
 		<div className="flex flex-col gap-5">
 			<CreatePostModal />
 			<div className="flex flex-col gap-5 h-full">
+				{ skeleton }
 				{ data?.data.length ? data.data.map((post) => (
 					<PostItem
 						data={ post }

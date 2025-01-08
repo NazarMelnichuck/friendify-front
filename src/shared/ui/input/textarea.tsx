@@ -1,6 +1,6 @@
 import * as React from "react"
 import styles from "@/shared/styles/ui/form.module.scss"
-import { cn } from "../lib/utils"
+import { cn } from "../../lib/utils"
 
 export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>
 
