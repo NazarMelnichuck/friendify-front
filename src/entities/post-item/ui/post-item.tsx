@@ -1,6 +1,7 @@
 import React, { FC } from "react"
-import { Block, ImageSlider, UserImage } from "@/shared"
+import { Block, ImageSlider, useIsMyProfileLink, UserImage } from "@/shared"
 import { User } from "../../../../global"
+import Link from "next/link"
 
 type Props = {
 	actions: React.ReactNode
@@ -14,6 +15,10 @@ type Props = {
 };
 
 export const PostItem: FC<Props> = ({ data, actions }) => {
+	const isMe = useIsMyProfileLink(data.user.id)
+
+	const href = isMe ? "/profile" : `/users/${data.user.id}`
+
 	const time = new Date(data.created_at).toLocaleTimeString(
 		"uk-UA",
 		{
@@ -33,13 +38,16 @@ export const PostItem: FC<Props> = ({ data, actions }) => {
 			}}
 		>
 			<div className="flex justify-between items-center">
-				<div className="flex gap-2 items-center">
+				<Link
+					href={ href }
+					className="flex gap-2 items-center"
+				>
 					<UserImage
 						image={ data.user.image }
 						username={ data.user.username }
 					/>
 					<h3>{ data.user.username }</h3>
-				</div>
+				</Link>
 			</div>
 			{ data.images && (
 				<ImageSlider
