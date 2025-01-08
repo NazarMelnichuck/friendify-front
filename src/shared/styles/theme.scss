@@ -1,0 +1,91 @@
+:root {
+    --text-color: #000;
+
+    --dark: 0, 0, 0;
+    --white: #ffffff;
+
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --blue-300: #93c5fd;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
+    --blue-950: #172554;
+
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --gray-950: #0f1117;
+    --gray-primary: #6E757E;
+    --gray-border: #d8d8d8;
+    --gray-muted: #B5BBC1;
+
+    --status-gray: #9F9F9F;
+    --status-base: #061017;
+    --status-blue: #3C54D0;
+    --status-danger: #E21D02;
+    --status-success: #3DAD2A;
+    --status-active: #60a5fa;
+
+    --shadow-4-10-5: 0 4px 10px 0 rgba(0, 0, 0, 0.05);
+    --shadow-4-7-2: 0 4px 7px 0 rgba(0, 0, 0, 0.02);
+    --shadow-back: 0 0px 5px 2px rgba(0, 0, 0, 0.05);
+    --shadow-block: 0 0px 10px 0px rgba(0, 0, 0, 0.2);
+}
+
+.dark {
+    --text-color: #fff;
+
+    --dark: 255, 255, 255;
+    --white: #00103f;
+
+    --blue-50: #172554;
+    --blue-100: #1e3a8a;
+    --blue-200: #1e40af;
+    --blue-300: #1d4ed8;
+    --blue-400: #2563eb;
+    --blue-500: #3b82f6;
+    --blue-600: #60a5fa;
+    --blue-700: #93c5fd;
+    --blue-800: #bfdbfe;
+    --blue-900: #dbeafe;
+    --blue-950: #eff6ff;
+
+    --gray-50: #1f2937;
+    --gray-100: #374151;
+    --gray-200: #4b5563;
+    --gray-300: #6b7280;
+    --gray-400: #9ca3af;
+    --gray-500: #d1d5db;
+    --gray-600: #e5e7eb;
+    --gray-700: #f3f4f6;
+    --gray-800: #f9fafb;
+    --gray-900: #ffffff;
+    --gray-950: #f1f5f9;
+    --gray-primary: #a8b0b7;
+    --gray-border: #555;
+    --gray-muted: #7f868e;
+
+    --status-gray: #b0b0b0;
+    --status-base: #2f3339;
+    --status-blue: #4c76c5;
+    --status-danger: #f04e23;
+    --status-success: #3cbb67;
+    --status-active: #4c9dff;
+
+    --shadow-4-10-5: 0 4px 10px 0 rgba(255, 255, 255, 0.05);
+    --shadow-4-7-2: 0 4px 7px 0 rgba(255, 255, 255, 0.02);
+    --shadow-back: 0 0px 5px 2px rgba(255, 255, 255, 0.05);
+    --shadow-block: 0 0px 10px 0px rgba(255, 255, 255, 0.05);
+}

@@ -11,5 +11,6 @@ export const useGetMeApi = () => {
 	return useQuery<MeResponse>({
 		queryKey: "me",
 		queryFn: async () => await $axios.get("/me"),
+		refetchOnWindowFocus: false,
 	})
 };

@@ -6,6 +6,7 @@ import { Block } from "@/shared"
 import { LinksList } from "@/widgets/aside/ui/components/links-list"
 
 import styles from "./style.module.scss"
+import { ThemeSwitch } from "@/feature/theme-switch"
 
 export const Aside: FC = () => {
 	return (
@@ -16,6 +17,7 @@ export const Aside: FC = () => {
 			}}
 		>
 			<LinksList />
+			<ThemeSwitch />
 		</Block>
 	)
 }

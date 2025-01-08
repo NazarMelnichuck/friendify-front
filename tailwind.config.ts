@@ -1,8 +1,8 @@
 import type { Config } from "tailwindcss"
 
 const config: Config = {
-	darkMode: ["class"],
-	content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+	darkMode: [ "class" ],
+	content: [ "./src/**/*.{js,ts,jsx,tsx,mdx}" ],
 	theme: {
 		screens: {
 			xs: "375px",
@@ -39,8 +39,8 @@ const config: Config = {
 			colors: {
 				error: "red",
 
-				dark: "#000",
-				white: "#FFF",
+				dark: "var(--dark)",
+				white: "var(--white)",
 				primary: "#2D609D",
 				primaryLight: "#DFE7EF",
 				primaryHover: "#2d609dc7",
@@ -48,38 +48,53 @@ const config: Config = {
 				warning: "#991B1B",
 				darken: "#414650",
 
-				"blue-50": "#eff6ff",
-				"blue-100": "#dbeafe",
-				"blue-200": "#bfdbfe",
-				"blue-300": "#93c5fd",
-				"blue-400": "#60a5fa",
-				"blue-500": "#3b82f6",
-				"blue-600": "#2563eb",
-				"blue-700": "#1d4ed8",
-				"blue-800": "#1e40af",
-				"blue-900": "#1e3a8a",
-				"blue-950": "#172554",
+				"blue-50": "var(--blue-50)",
+				"blue-100": "var(--blue-100)",
+				"blue-200": "var(--blue-200)",
+				"blue-300": "var(--blue-300)",
+				"blue-400": "var(--blue-400)",
+				"blue-500": "var(--blue-500)",
+				"blue-600": "var(--blue-600)",
+				"blue-700": "var(--blue-700)",
+				"blue-800": "var(--blue-800)",
+				"blue-900": "var(--blue-900)",
+				"blue-950": "var(--blue-950)",
 
 				gray: {
-					primary: "#6E757E",
-					border: "#d8d8d8",
-					muted: "#B5BBC1",
+					50: "var(--gray-50)",
+					100: "var(--gray-100)",
+					200: "var(--gray-200)",
+					300: "var(--gray-300)",
+					400: "var(--gray-400)",
+					500: "var(--gray-500)",
+					600: "var(--gray-600)",
+					700: "var(--gray-700)",
+					800: "var(--gray-800)",
+					900: "var(--gray-900)",
+					950: "var(--gray-950)",
+
+					primary: "var(--gray-primary)",
+					border: "var(--gray-border)",
+					muted: "var(--gray-muted)",
 				},
 
 				status: {
-					gray: "#9F9F9F",
-					base: "#061017",
-					blue: "#3C54D0",
-					danger: "#E21D02",
-					success: "#3DAD2A",
-					active: "#60a5fa",
+					gray: "var(--status-gray)",
+					base: "var(--status-base)",
+					blue: "var(--status-blue)",
+					danger: "var(--status-danger)",
+					success: "var(--status-success)",
+					active: "var(--status-active)",
 				},
 			},
+			textColor: {
+				white: "var(--text-color)",
+			},
 			boxShadow: {
-				"shadow-4-10-5": "0 4px 10px 0 rgb(0 0 0 / 0.05)",
-				"shadow-4-7-2": "0 4px 7px 0 rgb(0 0 0 / 0.02)",
-				"shadow-back": "0 0px 5px 2px rgb(0 0 0 / 0.05)",
-				"shadow-block": "0 0px 10px 0px rgb(0 0 0 / 20%)",
+				"shadow-4-10-5": "var(--shadow-4-10-5)",
+				"shadow-4-7-2": "var(--shadow-4-7-2)",
+				"shadow-back": "var(--shadow-back)",
+				"shadow-block": "var(--shadow-block)",
 			},
 			borderRadius: {
 				container: "20px",
@@ -87,6 +102,6 @@ const config: Config = {
 		},
 	},
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	plugins: [require("tailwindcss-animate")],
+	plugins: [ require("tailwindcss-animate") ],
 }
 export default config

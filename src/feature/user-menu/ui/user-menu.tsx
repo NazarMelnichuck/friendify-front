@@ -22,7 +22,7 @@ export const UserMenu: FC = () => {
 					image: "w-full h-full",
 				}}
 			/>
-			<span className="text-base font-medium text-gray-900 truncate -md:hidden">{ user.username }</span>
+			<span className="text-base font-medium truncate -md:hidden">{ user.username }</span>
 		</NavLink>
 	)
 }
