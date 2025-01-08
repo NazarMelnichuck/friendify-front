@@ -10,15 +10,17 @@ export const FriendsInvitesList: FC = () => {
 		searchValue,
 	} = useUsersBlockContext()
 
-	const { data: usersData } = useFriendsInvitesListApi({
+	const { data, isLoading } = useFriendsInvitesListApi({
 		page: page,
 		q: searchValue,
 	})
 
 	return (
 		<UsersBlock
-			usersApiData={ usersData?.data }
-			paginationMeta={ usersData?.meta }
+			usersApiData={ data?.data }
+			paginationMeta={ data?.meta }
+			isLoading={ isLoading }
+			skeletonsCount={ 5 }
 			emptyMessage="You have no friend invites"
 			removeOnFriendStatusChange
 		/>
