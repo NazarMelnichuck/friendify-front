@@ -14,7 +14,7 @@ export const CustomSkeleton: FC<Props> = ({ borderRadius, ...props }) => {
 		<Skeleton
 			{ ...props }
 			classNames={{
-				root: clsx(borderRadius)
+				root: clsx("dark:after:bg-blue-100/20 dark:before:bg-blue-100/20", [ borderRadius ])
 			}}
 			animate={ false }
 		/>
