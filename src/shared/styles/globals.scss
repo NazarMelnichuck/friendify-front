@@ -11,6 +11,8 @@
 @import "typography";
 
 @import "ui/modal";
+@import "ui/popover";
+@import "ui/calendar";
 
 body {
 	background-color: theme("colors.blue-50");
