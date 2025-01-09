@@ -10,6 +10,8 @@
 @import "theme";
 @import "typography";
 
+@import "ui/modal";
+
 body {
 	background-color: theme("colors.blue-50");
 	min-width: 320px;
