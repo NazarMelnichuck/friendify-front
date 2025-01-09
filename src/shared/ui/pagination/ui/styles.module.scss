@@ -1,0 +1,11 @@
+:global(.dark) .control {
+    background-color: theme('colors.blue-200');
+    color: theme('textColor.white');
+    border-color: theme("colors.blue-100");
+
+    @media (hover: hover) {
+        &:not(:disabled):hover {
+            background-color: theme("colors.blue-100");
+        }
+    }
+}

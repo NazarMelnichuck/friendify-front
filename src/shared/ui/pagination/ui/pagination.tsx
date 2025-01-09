@@ -4,6 +4,8 @@ import { Pagination, PaginationRootProps } from "@mantine/core"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useQueryString } from "@/shared/hooks/use-query-string"
 
+import styles from "./styles.module.scss"
+
 type Props = {
 	meta: Meta | null | undefined
 	onChange: (value: number) => void
@@ -52,6 +54,9 @@ export const CustomPagination: FC<Props> = ({ meta, onChange, ...props }) => {
 				onChange={ (value) => setCurrentPage(value) }
 				total={ meta.last_page }
 				value={ currentPage }
+				classNames={{
+					control: styles.control,
+				}}
 			/>
 		)
 	);
