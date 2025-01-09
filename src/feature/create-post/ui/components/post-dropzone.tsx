@@ -1,7 +1,7 @@
 "use client"
 
 import { FC, SyntheticEvent, useEffect, useState } from "react"
-import { Image, SimpleGrid, Text } from "@mantine/core"
+import { Image, Text } from "@mantine/core"
 import {
 	Dropzone,
 	DropzoneIdle,
@@ -11,6 +11,9 @@ import {
 } from "@mantine/dropzone"
 import { Plus, Upload, X } from "lucide-react"
 import { Controller, useFormContext } from "react-hook-form"
+
+import styles from "@/shared/styles/ui/form.module.scss"
+import { clsx } from "clsx"
 
 type Props = {
 	name: string;
@@ -90,6 +93,9 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 							onDrop={ handleAddFile }
 							onReject={ (files: FileRejection[]) => console.log("rejected files", files) }
 							accept={ IMAGE_MIME_TYPE }
+							classNames={{
+								root: clsx(styles.input)
+							}}
 							enablePointerEvents
 							{ ...props }
 						>
