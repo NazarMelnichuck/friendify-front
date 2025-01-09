@@ -1,17 +1,19 @@
 "use client"
 
-import { FC, useEffect, useState } from "react"
+import { FC } from "react"
 import { useDarkMode } from "@/feature/theme-switch/model/use-dark-mode"
 import { Button } from "@/shared"
+import { Moon, Sun } from "lucide-react"
 
-type Props = {};
-
-export const ThemeSwitch: FC<Props> = ({}) => {
+export const ThemeSwitch: FC = () => {
 	const { isDarkMode, toggleDarkMode } = useDarkMode();
 
 	return (
-		<Button onClick={ toggleDarkMode }>
-			{ isDarkMode ? "Світла тема" : "Темна тема" }
+		<Button
+			className="p-2 rounded-full"
+			onClick={ toggleDarkMode }
+		>
+			{ isDarkMode ? <Sun /> : <Moon /> }
 		</Button>
 	);
 }
