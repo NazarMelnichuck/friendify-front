@@ -95,6 +95,7 @@ const config: Config = {
 			},
 			borderRadius: {
 				container: "20px",
+				"form-input": "15px",
 			},
 		},
 	},

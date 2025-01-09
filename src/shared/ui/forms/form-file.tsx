@@ -6,6 +6,9 @@ import { FileInput, FileInputProps } from "@mantine/core"
 import { Trash2 } from "lucide-react"
 import { Button } from "@/shared"
 
+import styles from "@/shared/styles/ui/form.module.scss"
+import { clsx } from "clsx"
+
 type Props = {
     name: string;
 	placeholder: string;
@@ -35,7 +38,7 @@ const ValueComponent: FileInputProps["valueComponent"] = ({ value }) => {
 		<img
 			src={ imageUrl }
 			alt="Uploaded image"
-			className="w-full h-full object-cover"
+			className="w-full h-full object-cover rounded-form-input"
 		/>
 	)
 };
@@ -61,7 +64,10 @@ export const FormFile: FC<Props> = ({ name, placeholder }) => {
 								placeholder={ placeholder }
 								classNames={{
 									root: "w-[150px]",
-									input: "rounded-[15px] w-[150px] h-[150px] p-2 shadow-shadow-back",
+									input: clsx(
+										"w-[150px] h-[150px] !p-2",
+										[ styles.input ]
+									),
 									placeholder: "inline-block text-center w-full",
 								}}
 								value={ getValues(name) }

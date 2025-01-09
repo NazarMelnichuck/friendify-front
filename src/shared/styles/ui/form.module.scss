@@ -7,7 +7,7 @@
 .input {
 	width: 100%;
 	outline: none;
-	border-radius: 15px;
+	border-radius: theme("borderRadius.form-input");
 	box-shadow: theme("boxShadow.shadow-back");
 	border: 1px solid theme("colors.gray.200");
 	background: theme("colors.gray.50");
