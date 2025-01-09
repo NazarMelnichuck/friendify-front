@@ -1,88 +1,89 @@
 :root {
-    --text-color: #000;
+    --text-color: 0, 0, 0;
 
     --dark: 0, 0, 0;
-    --white: #ffffff;
+    --white: 255, 255, 255;
 
-    --blue-50: #eff6ff;
-    --blue-100: #dbeafe;
-    --blue-200: #bfdbfe;
-    --blue-300: #93c5fd;
-    --blue-400: #60a5fa;
-    --blue-500: #3b82f6;
-    --blue-600: #2563eb;
-    --blue-700: #1d4ed8;
-    --blue-800: #1e40af;
-    --blue-900: #1e3a8a;
-    --blue-950: #172554;
+    --blue-50: 239, 246, 255;
+    --blue-100: 219, 234, 254;
+    --blue-200: 191, 219, 254;
+    --blue-300: 147, 197, 253;
+    --blue-400: 96, 165, 250;
+    --blue-500: 59, 130, 246;
+    --blue-600: 37, 99, 235;
+    --blue-700: 29, 78, 216;
+    --blue-800: 30, 64, 175;
+    --blue-900: 30, 58, 138;
+    --blue-950: 23, 37, 84;
 
-    --gray-50: #f9fafb;
-    --gray-100: #f3f4f6;
-    --gray-200: #e5e7eb;
-    --gray-300: #d1d5db;
-    --gray-400: #9ca3af;
-    --gray-500: #6b7280;
-    --gray-600: #4b5563;
-    --gray-700: #374151;
-    --gray-800: #1f2937;
-    --gray-900: #111827;
-    --gray-950: #0f1117;
-    --gray-primary: #6E757E;
-    --gray-border: #d8d8d8;
-    --gray-muted: #B5BBC1;
+    --gray-50: 249, 250, 251;
+    --gray-100: 243, 244, 246;
+    --gray-200: 229, 231, 235;
+    --gray-300: 209, 213, 219;
+    --gray-400: 156, 163, 175;
+    --gray-500: 107, 114, 128;
+    --gray-600: 75, 85, 99;
+    --gray-700: 55, 65, 81;
+    --gray-800: 31, 41, 55;
+    --gray-900: 17, 24, 39;
+    --gray-950: 15, 17, 23;
+    --gray-primary: 110, 117, 126;
+    --gray-border: 216, 216, 216;
+    --gray-muted: 181, 187, 193;
 
-    --status-gray: #9F9F9F;
-    --status-base: #061017;
-    --status-blue: #3C54D0;
-    --status-danger: #E21D02;
-    --status-success: #3DAD2A;
-    --status-active: #60a5fa;
+    --status-gray: 159, 159, 159;
+    --status-base: 6, 16, 23;
+    --status-blue: 60, 84, 208;
+    --status-danger: 226, 29, 2;
+    --status-success: 61, 173, 42;
+    --status-active: 96, 165, 250;
 
-    --shadow-4-10-5: 0 4px 10px 0 rgba(0, 0, 0, 0.05);
-    --shadow-4-7-2: 0 4px 7px 0 rgba(0, 0, 0, 0.02);
-    --shadow-back: 0 0px 5px 2px rgba(0, 0, 0, 0.05);
-    --shadow-block: 0 0px 10px 0px rgba(0, 0, 0, 0.2);
+    --shadow-4-10-5: 0 4px 10px 0 a0, 0, 0, 0.05;
+    --shadow-4-7-2: 0 4px 7px 0 a0, 0, 0, 0.02;
+    --shadow-back: 0 0px 5px 2px a0, 0, 0, 0.05;
+    --shadow-block: 0 0px 10px 0px a0, 0, 0, 0.2;
 }
 
+
 .dark {
-    --text-color: #fff;
+    --text-color: 255, 255, 255;
 
     --dark: 255, 255, 255;
-    --white: #00103f;
+    --white: 0, 16, 63;
 
-    --blue-50: #172554;
-    --blue-100: #1e3a8a;
-    --blue-200: #1e40af;
-    --blue-300: #1d4ed8;
-    --blue-400: #2563eb;
-    --blue-500: #3b82f6;
-    --blue-600: #60a5fa;
-    --blue-700: #93c5fd;
-    --blue-800: #bfdbfe;
-    --blue-900: #dbeafe;
-    --blue-950: #eff6ff;
+    --blue-50: 23, 37, 84;
+    --blue-100: 30, 58, 138;
+    --blue-200: 30, 64, 175;
+    --blue-300: 29, 78, 216;
+    --blue-400: 37, 99, 235;
+    --blue-500: 59, 130, 246;
+    --blue-600: 96, 165, 250;
+    --blue-700: 147, 197, 253;
+    --blue-800: 191, 219, 254;
+    --blue-900: 219, 234, 254;
+    --blue-950: 239, 246, 255;
 
-    --gray-50: #1f2937;
-    --gray-100: #374151;
-    --gray-200: #4b5563;
-    --gray-300: #6b7280;
-    --gray-400: #9ca3af;
-    --gray-500: #d1d5db;
-    --gray-600: #e5e7eb;
-    --gray-700: #f3f4f6;
-    --gray-800: #f9fafb;
-    --gray-900: #ffffff;
-    --gray-950: #f1f5f9;
-    --gray-primary: #a8b0b7;
-    --gray-border: #555;
-    --gray-muted: #7f868e;
+    --gray-50: 31, 41, 55;
+    --gray-100: 55, 65, 81;
+    --gray-200: 75, 85, 99;
+    --gray-300: 107, 114, 128;
+    --gray-400: 156, 163, 175;
+    --gray-500: 209, 213, 219;
+    --gray-600: 229, 231, 235;
+    --gray-700: 243, 244, 246;
+    --gray-800: 249, 250, 251;
+    --gray-900: 255, 255, 255;
+    --gray-950: 241, 245, 249;
+    --gray-primary: 168, 176, 183;
+    --gray-border: 85, 85, 85;
+    --gray-muted: 127, 134, 142;
 
-    --status-gray: #b0b0b0;
-    --status-base: #2f3339;
-    --status-blue: #4c76c5;
-    --status-danger: #f04e23;
-    --status-success: #3cbb67;
-    --status-active: #4c9dff;
+    --status-gray: 176, 176, 176;
+    --status-base: 47, 51, 57;
+    --status-blue: 76, 118, 197;
+    --status-danger: 240, 78, 35;
+    --status-success: 60, 187, 103;
+    --status-active: 76, 157, 255;
 
     --shadow-4-10-5: 0 4px 10px 0 rgba(255, 255, 255, 0.05);
     --shadow-4-7-2: 0 4px 7px 0 rgba(255, 255, 255, 0.02);

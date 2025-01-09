@@ -3,17 +3,12 @@
 @import "@mantine/dropzone/styles.css";
 @import "@mantine/dates/styles.css";
 
-@import "theme";
-@import "typography";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-	:root {
-		--radius: 0.5rem;
-	}
-}
+@import "theme";
+@import "typography";
 
 body {
 	background-color: theme("colors.blue-50");

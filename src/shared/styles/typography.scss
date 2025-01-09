@@ -5,10 +5,9 @@ h4,
 h5,
 h6,
 p,
-span {
-  color: theme("textColor.white")
-}
-
-* {
+span,
+dl,
+li,
+a {
   color: theme("textColor.white")
 }
