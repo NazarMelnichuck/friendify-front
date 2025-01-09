@@ -9,11 +9,7 @@
 
 @import "theme";
 @import "typography";
-
-@import "ui/modal";
-@import "ui/popover";
-@import "ui/calendar";
-@import "ui/carousel";
+@import "mantine";
 
 body {
 	background-color: theme("colors.blue-50");
