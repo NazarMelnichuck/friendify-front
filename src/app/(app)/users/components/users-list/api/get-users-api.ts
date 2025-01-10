@@ -13,7 +13,7 @@ export const useGetUsersApi = ({ page, q }: getUsersApiReq) => {
 		queryFn: async () => {
 			return await $axios.get("users", {
 				params: {
-					page: page,
+					page: q ? 1 : page,
 					q: q || null,
 				},
 			})

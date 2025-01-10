@@ -29,13 +29,12 @@ export const UsersBlock: FC<Props> = ({
 }) => {
 	const {
 		users,
-		setUsers,
 		setPage,
 		setSearchValue,
 		onlineUsers,
 		updateUserStatus,
 		removeUserFromList
-	} = useUsersBlockContext()
+	} = useUsersBlockContext(usersApiData)
 
 	const skeletons = useSkeleton({
 		component: <UserItemSkeleton />,
@@ -44,20 +43,6 @@ export const UsersBlock: FC<Props> = ({
 	})
 
 	const containerRef = useRef<HTMLDivElement>(null)
-
-	useEffect(() => {
-		if (usersApiData) {
-			setUsers((prev) => {
-				const usersMap = new Map(prev.map((user) => [ user.id, user ]));
-
-				usersApiData.forEach((newUser) => {
-					usersMap.set(newUser.id, newUser);
-				});
-
-				return Array.from(usersMap.values());
-			})
-		}
-	}, [ usersApiData ])
 
 	const onFriendStatusChange = (userId: number, newStatus: FriendStatus) => {
 		updateUserStatus(userId, newStatus)
@@ -96,7 +81,7 @@ export const UsersBlock: FC<Props> = ({
 					) }
 				</div>
 			</div>
-			{ !usersApiData?.length && !isLoading && (
+			{ !usersApiData?.length && !users.length && !isLoading && (
 				<EmptyMessage className="flex justify-center items-center h-full">{ emptyMessage }</EmptyMessage>
 			) }
 		</div>
