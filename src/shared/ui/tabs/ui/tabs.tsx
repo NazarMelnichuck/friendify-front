@@ -1,6 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from "react"
 import { FloatingIndicator, Tabs } from "@mantine/core"
 import style from "./styles.module.scss"
+import { clsx } from "clsx"
 
 type Tab = {
 	value: string
@@ -65,7 +66,7 @@ export const CustomTabs: FC<Props> = ({
 				tabSection: classNames?.tabSection,
 				tab: classNames?.tab,
 				list: classNames?.list,
-				tabLabel: classNames?.tabLabel,
+				tabLabel: clsx([ classNames?.tabLabel ]),
 				panel: classNames?.panel,
 			}}
 		>
@@ -73,26 +74,26 @@ export const CustomTabs: FC<Props> = ({
 				ref={ rootRef }
 				className={ style.list }
 			>
-				{tabs.map((tab) => (
+				{ tabs.map((tab) => (
 					<Tabs.Tab
 						key={ tab.value }
 						value={ tab.value }
 						ref={ setControlRef(tab.value) }
 						className={ style.tab }
 					>
-						{tab.label}
+						{ tab.label }
 					</Tabs.Tab>
-				))}
-				{isRefsInitialized && (
+				)) }
+				{ isRefsInitialized && (
 					<FloatingIndicator
 						target={ value ? controlsRefs.current[value] : null }
 						parent={ rootRef.current }
 						className={ style.indicator }
 					/>
-				)}
+				) }
 			</Tabs.List>
 
-			{children}
+			{ children }
 		</Tabs>
 	)
 }

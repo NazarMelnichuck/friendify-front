@@ -1,18 +1,15 @@
+@use '@/shared/styles/mixins' as *;
+
+
 .list {
 	position: relative;
 	margin-bottom: var(--mantine-spacing-md);
 }
 
 .indicator {
-	background-color: var(--mantine-color-white);
+	background-color: theme('colors.blue-100');
 	border-radius: var(--mantine-radius-md);
-	border: 1px solid var(--mantine-color-gray-2);
-	box-shadow: var(--mantine-shadow-sm);
-
-	@mixin dark {
-		background-color: var(--mantine-color-dark-6);
-		border-color: var(--mantine-color-dark-4);
-	}
+	box-shadow: theme("boxShadow.shadow-block");
 }
 
 .tab {
