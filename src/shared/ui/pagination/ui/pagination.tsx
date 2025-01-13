@@ -8,7 +8,7 @@ import styles from "./styles.module.scss"
 
 type Props = {
 	meta: Meta | null | undefined
-	onChange: (value: number) => void
+	onChange?: (value: number) => void
 } & Omit<PaginationRootProps, "total" | "onChange">
 
 export const CustomPagination: FC<Props> = ({ meta, onChange, ...props }) => {
@@ -28,18 +28,16 @@ export const CustomPagination: FC<Props> = ({ meta, onChange, ...props }) => {
 			const validPage = currentPage > meta?.last_page ? meta?.last_page : currentPage;
 			setCurrentPage(validPage);
 		}
-	}, [ page, meta?.current_page ]);
+	}, [ meta?.current_page ]);
 
-	useEffect(() => {
-		if (currentPage > 1) {
-			push(`${pathname}?${createQueryString("page", currentPage)}`, { scroll: true });
-		} else {
-			const params = new URLSearchParams(searchParams.toString());
-			params.delete("page");
-			push(`${pathname}/?${params.toString()}`, { scroll: true });
+
+	const setPageHandle = (page: number) => {
+		if (page !== currentPage) {
+			push(`${pathname}?${createQueryString("page", page)}`, { scroll: true });
+			setCurrentPage(page);
+			onChange?.(page);
 		}
-		onChange(currentPage);
-	}, [ currentPage ])
+	}
 
 	useEffect(() => {
 		if (qParam) {
@@ -51,7 +49,7 @@ export const CustomPagination: FC<Props> = ({ meta, onChange, ...props }) => {
 		meta && meta.total > 0 && (
 			<Pagination
 				{ ...props }
-				onChange={ (value) => setCurrentPage(value) }
+				onChange={ (value) => setPageHandle(value) }
 				total={ meta.last_page }
 				value={ currentPage }
 				classNames={{

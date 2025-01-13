@@ -1,4 +1,4 @@
-import { createContext, Dispatch, FC, ReactNode, SetStateAction, useContext, useState } from "react"
+import { createContext, Dispatch, FC, ReactNode, SetStateAction, useContext, useEffect, useState } from "react"
 import { FriendStatus, User } from "../../../../global"
 import { useSearchParams } from "next/navigation"
 import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
@@ -37,6 +37,10 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 
 	const { users: onlineUsers } = useOnlineUsersStore()
 
+	useEffect(() => {
+		setUsers([])
+	}, [ searchValue ])
+
 	const updateUserStatus = (userId: number, newStatus: FriendStatus) => {
 		setUsers((prev) =>
 			prev.map((user) =>
@@ -68,12 +72,18 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 	);
 };
 
-export const useUsersBlockContext = () => {
+export const useUsersBlockContext = (usersData?: User[] | undefined | null) => {
 	const context = useContext(UsersBlockContext);
 
 	if (!context) {
 		throw new Error("useUser must be used within a UsersBlockProvider");
 	}
+
+	const { setUsers } = context
+
+	useEffect(() => {
+		if (usersData) setUsers(usersData)
+	}, [ usersData ])
 
 	return context;
 };

@@ -4,16 +4,18 @@ import React, { FC, useEffect, useRef } from "react"
 import { EmptyMessage } from "@/shared"
 import { SearchInput } from "@/feature/search-input"
 import { useUsersBlockContext } from "@/widgets/users-block"
-import { IntersectionPagination } from "@/feature/intersection-pagination"
 import { UserItem, UserItemSkeleton } from "@/entities/user-item"
 import { FriendStatus, Meta, User } from "../../../../global"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 import { useSkeleton } from "@/shared/ui/skeleton"
+import { Pagination } from "@/shared/ui/pagination"
+import { clsx } from "clsx"
 
 type Props = {
 	usersApiData: User[] | null | undefined
 	paginationMeta: Meta | null | undefined
 	isLoading: boolean
+	isFetching: boolean
 	skeletonsCount?: number
 	emptyMessage?: string
 	removeOnFriendStatusChange?: boolean
@@ -23,41 +25,31 @@ export const UsersBlock: FC<Props> = ({
 	usersApiData,
 	paginationMeta,
 	isLoading,
+	isFetching,
 	skeletonsCount = 15,
 	emptyMessage = "No data found",
 	removeOnFriendStatusChange = false
 }) => {
 	const {
 		users,
-		setUsers,
 		setPage,
 		setSearchValue,
 		onlineUsers,
 		updateUserStatus,
 		removeUserFromList
-	} = useUsersBlockContext()
+	} = useUsersBlockContext(usersApiData)
 
 	const skeletons = useSkeleton({
 		component: <UserItemSkeleton />,
-		isLoading: isLoading,
+		isLoading: isLoading || isFetching,
 		quantity: skeletonsCount
 	})
 
 	const containerRef = useRef<HTMLDivElement>(null)
 
 	useEffect(() => {
-		if (usersApiData) {
-			setUsers((prev) => {
-				const usersMap = new Map(prev.map((user) => [ user.id, user ]));
-
-				usersApiData.forEach((newUser) => {
-					usersMap.set(newUser.id, newUser);
-				});
-
-				return Array.from(usersMap.values());
-			})
-		}
-	}, [ usersApiData ])
+		if (isFetching && containerRef.current) containerRef.current.scrollTo(0, 0)
+	}, [ isFetching ])
 
 	const onFriendStatusChange = (userId: number, newStatus: FriendStatus) => {
 		updateUserStatus(userId, newStatus)
@@ -69,12 +61,14 @@ export const UsersBlock: FC<Props> = ({
 		<div className="flex flex-col gap-5 h-full">
 			<SearchInput onEnter={ (value) => setSearchValue(value) } />
 			<div
-				className="overflow-y-scroll m-[-10px] p-[10px]"
+				className={ clsx("overflow-y-scroll m-[-10px] p-[10px]", {
+					"hidden": !users?.length && !isLoading
+				}) }
 				ref={ containerRef }
 			>
 				<div className="flex flex-col gap-2">
 					{ skeletons }
-					{ !!users.length && (
+					{ !!users.length && !isLoading && !isFetching && (
 						users.map((user) => (
 							<UserItem
 								data={ user }
@@ -88,10 +82,9 @@ export const UsersBlock: FC<Props> = ({
 						) )
 					) }
 					{ paginationMeta && !!users.length && (
-						<IntersectionPagination
-							containerRef={ containerRef }
-							paginationMeta={ paginationMeta }
-							onLoadMore={ (page) => setPage(page) }
+						<Pagination
+							meta={ paginationMeta }
+							onChange={ setPage }
 						/>
 					) }
 				</div>

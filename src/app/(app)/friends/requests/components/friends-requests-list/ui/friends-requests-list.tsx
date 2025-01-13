@@ -10,7 +10,7 @@ export const FriendsRequestsList: FC = () => {
 		searchValue
 	} = useUsersBlockContext()
 
-	const { data, isLoading } = useFriendsRequestsListApi({
+	const { data, isLoading, isFetching } = useFriendsRequestsListApi({
 		page: page,
 		q: searchValue
 	})
@@ -20,6 +20,7 @@ export const FriendsRequestsList: FC = () => {
 			usersApiData={ data?.data }
 			paginationMeta={ data?.meta }
 			isLoading={ isLoading }
+			isFetching={ isFetching }
 			skeletonsCount={ 5 }
 			emptyMessage="You have no friend requests"
 			removeOnFriendStatusChange

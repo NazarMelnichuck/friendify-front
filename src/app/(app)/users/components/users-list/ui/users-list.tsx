@@ -9,7 +9,7 @@ export const UsersList: FC = () => {
 		searchValue,
 	} = useUsersBlockContext()
 
-	const { data, isLoading } = useGetUsersApi({
+	const { data, isLoading, isFetching } = useGetUsersApi({
 		page: page,
 		q: searchValue
 	})
@@ -19,6 +19,7 @@ export const UsersList: FC = () => {
 			usersApiData={ data?.data }
 			paginationMeta={ data?.meta }
 			isLoading={ isLoading }
+			isFetching={ isFetching }
 			emptyMessage="No users found"
 		/>
 	)

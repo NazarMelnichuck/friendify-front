@@ -11,7 +11,7 @@ export const FriendsList: FC = () => {
 		searchValue,
 	} = useUsersBlockContext()
 
-	const { data, isLoading } = useFriendsListApi({
+	const { data, isLoading, isFetching } = useFriendsListApi({
 		page: page,
 		q: searchValue,
 	})
@@ -21,6 +21,7 @@ export const FriendsList: FC = () => {
 			usersApiData={ data?.data }
 			paginationMeta={ data?.meta }
 			isLoading={ isLoading }
+			isFetching={ isFetching }
 			emptyMessage="Friends not found"
 			removeOnFriendStatusChange
 		/>
