@@ -1,6 +1,6 @@
 "use client"
 
-import React, { FC, useEffect, useRef } from "react"
+import React, { FC, useRef } from "react"
 import { EmptyMessage } from "@/shared"
 import { SearchInput } from "@/feature/search-input"
 import { useUsersBlockContext } from "@/widgets/users-block"
@@ -8,8 +8,8 @@ import { UserItem, UserItemSkeleton } from "@/entities/user-item"
 import { FriendStatus, Meta, User } from "../../../../global"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 import { useSkeleton } from "@/shared/ui/skeleton"
-import { Pagination } from "@/shared/ui/pagination"
 import { clsx } from "clsx"
+import { IntersectionPagination } from "@/feature/intersection-pagination"
 
 type Props = {
 	usersApiData: User[] | null | undefined
@@ -41,15 +41,11 @@ export const UsersBlock: FC<Props> = ({
 
 	const skeletons = useSkeleton({
 		component: <UserItemSkeleton />,
-		isLoading: isLoading || isFetching,
+		isLoading: isLoading,
 		quantity: skeletonsCount
 	})
 
 	const containerRef = useRef<HTMLDivElement>(null)
-
-	useEffect(() => {
-		if (isFetching && containerRef.current) containerRef.current.scrollTo(0, 0)
-	}, [ isFetching ])
 
 	const onFriendStatusChange = (userId: number, newStatus: FriendStatus) => {
 		updateUserStatus(userId, newStatus)
@@ -82,14 +78,15 @@ export const UsersBlock: FC<Props> = ({
 						) )
 					) }
 					{ paginationMeta && !!users.length && (
-						<Pagination
-							meta={ paginationMeta }
-							onChange={ setPage }
+						<IntersectionPagination
+							containerRef={ containerRef }
+							paginationMeta={ paginationMeta }
+							onLoadMore={ (page) => setPage(page) }
 						/>
 					) }
 				</div>
 			</div>
-			{ !usersApiData?.length && !isLoading && (
+			{ !usersApiData?.length && !users.length && !isLoading && (
 				<EmptyMessage className="flex justify-center items-center h-full">{ emptyMessage }</EmptyMessage>
 			) }
 		</div>

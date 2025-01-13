@@ -13,7 +13,7 @@ export const useFriendsRequestsListApi = ({ page, q, }: FriendsRequestsListReq) 
 		queryFn: async () => {
 			return await $axios.get("friends/requests", {
 				params: {
-					page,
+					page: q ? 1 : page,
 					q,
 				},
 			})
