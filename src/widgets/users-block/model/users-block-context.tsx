@@ -38,6 +38,10 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 
 	const { users: onlineUsers } = useOnlineUsersStore();
 
+	// useEffect(() => {
+	// 	if (searchValue) setUsers([]);
+	// }, [ searchValue ])
+
 	const updateUsersList = (usersData: User[], replace = false) => {
 		setUsers((prev) => {
 			if (replace) return usersData;
@@ -78,38 +82,38 @@ export const useUsersBlockContext = (usersApiData?: User[] | null) => {
 	const context = useContext(UsersBlockContext);
 	if (!context) throw new Error("useUsersBlockContext must be used within a UsersBlockProvider");
 
-	const { users, updateUsersList, page, searchValue } = context;
+	const { users, setUsers, updateUsersList, page, searchValue } = context;
 
 	const [ usersCache, setUsersCache ] = useState<User[]>(users);
 	const [ prevPage, setPrevPage ] = useState(page);
 	const [ prevSearchValue, setPrevSearchValue ] = useState(searchValue);
 
 	useEffect(() => {
-		// Ініціалізація списку при першому завантаженні
-		if (usersApiData && users.length === 0) {
-			updateUsersList(usersApiData, true);
-		}
-	}, [ usersApiData ]);
+		// If search value changed, we save cache data and clear users list for non-rendering old data
+		if (!usersCache.length) setUsersCache(users);
+		setUsers([])
+	}, [ searchValue ])
 
 	useEffect(() => {
 		if (usersApiData) {
-			// Якщо змінився пошуковий запит
+			// If search value changed
 			if (searchValue !== prevSearchValue) {
 				setPrevSearchValue(searchValue);
 
 				if (searchValue) {
-					// Якщо є результати, оновлюємо кеш
-					if (usersApiData.length > 0) {
-						setUsersCache(users);
-					}
-					updateUsersList(usersApiData, true); // Замінюємо список на результати пошуку
+					updateUsersList(usersApiData, true); // Change data to new search value
 				} else {
-					// Відновлення початкового списку з кешу
-					updateUsersList(usersCache, true);
+					if (usersCache.length) {
+						// If we have cache data, we use it
+						updateUsersList(usersCache, true);
+					} else {
+						// If we don't have cache data, we use new data
+						updateUsersList(usersApiData, true);
+					}
 				}
 			}
 
-			// Якщо змінилась сторінка (підвантажуємо нову сторінку)
+			// If page changed
 			if (page !== prevPage) {
 				setPrevPage(page);
 				updateUsersList(usersApiData, false); // Додаємо нові користувачі
