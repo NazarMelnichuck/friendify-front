@@ -41,8 +41,14 @@ export const UsersBlock: FC<Props> = ({
 
 	const skeletons = useSkeleton({
 		component: <UserItemSkeleton />,
-		isLoading: isLoading,
+		isLoading: isLoading && !users?.length,
 		quantity: skeletonsCount
+	})
+
+	const fetchingSkeletons = useSkeleton({
+		component: <UserItemSkeleton />,
+		isLoading: isLoading && !!users?.length,
+		quantity: 5
 	})
 
 	const containerRef = useRef<HTMLDivElement>(null)
@@ -64,7 +70,7 @@ export const UsersBlock: FC<Props> = ({
 			>
 				<div className="flex flex-col gap-2">
 					{ skeletons }
-					{ !!users.length && !isLoading && !isFetching && (
+					{ !!users.length && (
 						users.map((user) => (
 							<UserItem
 								data={ user }
@@ -77,6 +83,7 @@ export const UsersBlock: FC<Props> = ({
 							/>
 						) )
 					) }
+					{ fetchingSkeletons }
 					{ paginationMeta && !!users.length && (
 						<IntersectionPagination
 							containerRef={ containerRef }
