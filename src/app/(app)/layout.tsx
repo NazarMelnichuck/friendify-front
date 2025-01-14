@@ -4,7 +4,7 @@ import { Aside } from "@/widgets/aside"
 import { Notifications } from "@/widgets/notifications"
 
 import styles from "@/shared/styles/app-layout.module.scss"
-import { Block } from "@/shared"
+import { Header } from "@/widgets/header"
 
 export const metadata: Metadata = {
 	title: "Create Next App",
@@ -20,13 +20,7 @@ export default function RootLayout({
 		<div className={ styles.appLayout }>
 			<Aside />
 			<div className={ styles.right }>
-				<Block
-					classNames={{
-						root: styles.header,
-					}}
-				>
-					Header
-				</Block>
+				<Header />
 				<main className={ styles.main }>
 					<div className={ styles.mainContainer }>
 						{ children }
