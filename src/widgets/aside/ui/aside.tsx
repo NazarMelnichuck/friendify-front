@@ -10,14 +10,16 @@ import { ThemeSwitch } from "@/feature/theme-switch"
 
 export const Aside: FC = () => {
 	return (
-		<Block
-			classNames={{
-				root: styles.root,
-				container: styles.container,
-			}}
-		>
-			<LinksList />
-			<ThemeSwitch />
-		</Block>
+		<div className={ styles.wrapper }>
+			<Block
+				classNames={{
+					root: styles.root,
+					container: styles.container,
+				}}
+			>
+				<LinksList />
+				<ThemeSwitch />
+			</Block>
+		</div>
 	)
 }

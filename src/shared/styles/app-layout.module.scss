@@ -1,14 +1,13 @@
 .appLayout {
 	display: flex;
-	flex-direction: column-reverse;
-	gap: 20px;
-	padding: 10px;
+	flex-direction: column;
+	padding: 10px 0 10px 10px;
 	height: 100svh;
 
 	@screen md {
 		display: grid;
 		grid-template-columns: minmax(200px, 25vw) 1fr;
-		padding: 20px;
+		padding: 20px 0 20px 20px;
 	}
 
 	@screen xl {
@@ -16,18 +15,38 @@
 	}
 }
 
-.block {
+.right {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
-	background: theme("colors.blue.950");
-	height: 100dvh;
-	padding: 20px;
+	gap: 20px;
+	height: 100%;
+	overflow: hidden;;
+	padding: 0 20px 0 0;
+
+	@screen md {
+		padding: 0 20px 0 20px;
+	}
 }
 
-.title {
-	font-size: theme("fontSize.4xl");
-	color: theme("colors.white");
-	font-weight: 600;
-	margin-bottom: 20px;
+.header {
+	position: sticky;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: auto;
+	z-index: 100;
+}
+
+.main {
+	height: 100%;
+	overflow-y: auto;
+	margin-right: -20px;
+
+	@screen -md {
+		margin-bottom: 80px;
+	}
+
+	.mainContainer {
+		padding-right: 20px;
+	}
 }

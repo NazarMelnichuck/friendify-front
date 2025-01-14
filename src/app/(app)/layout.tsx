@@ -4,6 +4,7 @@ import { Aside } from "@/widgets/aside"
 import { Notifications } from "@/widgets/notifications"
 
 import styles from "@/shared/styles/app-layout.module.scss"
+import { Block } from "@/shared"
 
 export const metadata: Metadata = {
 	title: "Create Next App",
@@ -16,13 +17,20 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		// <div className="grid grid-cols-[300px_1fr] gap-5 h-dvh p-5 -xl:grid-cols-[minmax(200px,_25vw),_1fr]">
 		<div className={ styles.appLayout }>
 			<Aside />
-			{ /*<div className="m-[-10px] h-[calc(100svh-20px)]">*/ }
-			<div className="m-[-10px] overflow-hidden flex-grow">
-				<main className="felx flex-col overflow-y-auto h-full p-[10px]">
-					{ children }
+			<div className={ styles.right }>
+				<Block
+					classNames={{
+						root: styles.header,
+					}}
+				>
+					Header
+				</Block>
+				<main className={ styles.main }>
+					<div className={ styles.mainContainer }>
+						{ children }
+					</div>
 				</main>
 			</div>
 			<Notifications />

@@ -20,6 +20,7 @@ export { CustomSkeleton as Skeleton } from "./ui/skeleton/ui/custom-skeleton"
 export { Block } from "./ui/block"
 export { OnlineIndicator } from "./ui/online-indicator"
 export { ImageSlider } from "./ui/image-slider/image-slider"
+export { ViewportLimiter } from "./viewport-limiter"
 
 // Hooks
 export { useUserStore } from "@/shared/store/use-user-state"

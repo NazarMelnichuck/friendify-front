@@ -63,7 +63,7 @@ export const UsersBlock: FC<Props> = ({
 		<div className="flex flex-col gap-5 h-full">
 			<SearchInput onEnter={ (value) => setSearchValue(value) } />
 			<div
-				className={ clsx("overflow-y-scroll m-[-10px] p-[10px]", {
+				className={ clsx("overflow-y-scroll h-full", {
 					"hidden": !users?.length && !isLoading
 				}) }
 				ref={ containerRef }
