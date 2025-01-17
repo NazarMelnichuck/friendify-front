@@ -145,6 +145,7 @@ const otherRules = {
 	"react/jsx-one-expression-per-line": [ 0 ],
 	"react/jsx-boolean-value": [ 0 ],
 	"react/no-unescaped-entities": [ 0 ],
+	"no-case-declarations": [ 0 ],
 };
 
 const formattingRules = {

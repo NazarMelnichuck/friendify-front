@@ -7,6 +7,15 @@ import { useUserStore } from "@/shared"
 import { NewMassageToast } from "@/widgets/notifications/ui/components/new-massage-toast"
 import { User } from "../../../../global"
 
+enum NotificationTypes {
+	NEW_MASSAGE = "new-massage"
+}
+
+type NotificationData = {
+	type: string
+	data: any
+}
+
 export type  MassageNotificationsProps = {
 	id: number
 	chat_id: number
@@ -22,18 +31,26 @@ export const Notifications = () => {
 
 	useEffect(() => {
 		if (Echo && user.id) {
-			Echo.private("App.Models.User." + user.id)
-				.notification((notification: MassageNotificationsProps) => {
-					const userChat = window.location.pathname.includes("/messages/" + notification.friend.username)
+			Echo.private("users." + user.id)
+				.notification((notification: NotificationData) => {
+					console.log(notification)
 
-					if (!userChat) {
-						toast(() => (
-							<NewMassageToast
-								onClick={ () => toast.dismiss() }
-								{ ...notification }
-							/>
-						));
+					switch (notification.type) {
+						case NotificationTypes.NEW_MASSAGE:
+							const data = notification.data as MassageNotificationsProps
+
+							const userChat = window.location.pathname.includes("/messages/" + data.friend.username)
+
+							if (!userChat) {
+								toast(() => (
+									<NewMassageToast
+										onClick={ () => toast.dismiss() }
+										{ ...notification.data }
+									/>
+								));
+							}
 					}
+
 				})
 		}
 	}, [ Echo, user ])
