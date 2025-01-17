@@ -28,7 +28,7 @@ export const Item: FC<Props> = ({ data: { user, chat_id, content, created_at, up
 				{ /*<img src={user.image} className="rounded-full self-end w-10 h-10 object-cover" alt="avatar" />*/ }
 				<div
 					className={ cn("flex flex-col gap-1 bg-white px-4 py-3 rounded-[15px] max-w-[400px]", {
-						"rounded-br-none bg-green-300": me.id === user.id,
+						"rounded-br-none bg-green-300  dark:bg-blue-200/70": me.id === user.id,
 						"rounded-bl-none": me.id !== user.id,
 					}) }
 				>

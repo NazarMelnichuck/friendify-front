@@ -36,13 +36,13 @@ export const Messages: FC = () => {
 	}
 
 	return (
-		<div className="flex flex-col h-full bg-green-200">
+		<div className="flex flex-col h-full bg-green-200 dark:bg-blue-100/30">
 			<MessagesHeader
 				image={ data.friend.image }
 				username={ data.friend.username }
 			/>
 			<div className="flex flex-col h-full relative">
-				<div className="flex flex-col-reverse p-5 pb-8 flex-grow h-1 overflow-y-auto">
+				<div className="flex flex-col-reverse p-5 pb-8 flex-grow h-1 overflow-y-scroll">
 					<div className="flex flex-col gap-2">
 						{ messages && <MassagesInner messages={ messages } /> }
 					</div>

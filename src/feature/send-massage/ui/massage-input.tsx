@@ -61,18 +61,18 @@ export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
 		<form className="flex items-center bg-white pr-2">
 			<Textarea
 				placeholder="Type message"
-				className="rounded-none placeholder:text-gray-400 resize-none"
-				value={message}
-				onChange={(e) => handleTyping(e)}
-				onKeyDown={sentMessage}
-				ref={textareaRef}
+				className="!rounded-none !border-none !shadow-none !bg-transparent focus:!outline-none placeholder:text-gray-400 resize-none"
+				value={ message }
+				onChange={ (e) => handleTyping(e) }
+				onKeyDown={ sentMessage }
+				ref={ textareaRef }
 			/>
 			<div className="flex gap-1 items-center">
-				<EmojiPicker setEmoji={(emoji) => emojiHandler(emoji)} />
+				<EmojiPicker setEmoji={ (emoji) => emojiHandler(emoji) } />
 				<Button
 					className="p-2"
 					variant="ghost"
-					onClick={sentMessage}
+					onClick={ sentMessage }
 				>
 					<Send />
 				</Button>
