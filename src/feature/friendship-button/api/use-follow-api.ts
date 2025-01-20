@@ -19,7 +19,7 @@ export const useFollowApi = (setState: ApiHookParam) => {
 		onSuccess: (data) => {
 			setState({
 				id: data.friend_status.id,
-				is_sender: true,
+				is_sender: data.friend_status.is_sender,
 				status: FriendStatusValue.PENDING,
 			})
 		},
