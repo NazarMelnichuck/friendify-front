@@ -6,7 +6,7 @@ import { UserImage } from "@/shared"
 interface Props {
 	user: User
 	message: string
-	actions: ReactNode
+	actions?: ReactNode
 }
 
 export const FriendToast: FC<Props> = ({ user, message, actions }) => {

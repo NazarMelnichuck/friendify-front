@@ -29,6 +29,7 @@ export const FriendshipButton: FC<Props> = ({
 	if (localStatus?.status === FriendStatusValue.PENDING && !localStatus?.is_sender) {
 		return (
 			<AcceptButton
+				userId={ id }
 				friendStatus={ localStatus }
 				onChangeFriendStatus={ updateFriendStatus }
 			/>

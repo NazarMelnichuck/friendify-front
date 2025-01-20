@@ -9,6 +9,7 @@ import { Send } from "lucide-react"
 enum FriendNotificationType {
 	NEW_REQUEST = "new_request",
 	FRIEND_REQUEST_ACCEPTED = "friend_request_accepted",
+	SENDER_CANCEL_REQUEST = "sender_cancel_request",
 }
 
 export interface FriendNotification extends NotificationBase {
@@ -49,6 +50,13 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 						<Send />
 					</NavLink>
 				}
+			/>
+		))
+	} else if (notification_type === FriendNotificationType.SENDER_CANCEL_REQUEST) {
+		toast(() => (
+			<FriendToast
+				user={ user }
+				message="Oops! This user has canceled the invite"
 			/>
 		))
 	}
