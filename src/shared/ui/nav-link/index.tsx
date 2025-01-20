@@ -10,9 +10,10 @@ type Props = {
 	children: ReactNode
 	isCurrentPage?: boolean
 	className?: string
+	onClick?: () => void
 }
 
-export const NavLink: FC<Props> = ({ href, children, variant = "default", isCurrentPage, className }) => {
+export const NavLink: FC<Props> = ({ href, children, variant = "default", isCurrentPage, onClick, className }) => {
 	return (
 		<Link
 			href={ href }
@@ -27,6 +28,7 @@ export const NavLink: FC<Props> = ({ href, children, variant = "default", isCurr
 				},
 				className,
 			) }
+			onClick={ () => onClick }
 		>
 			{ children }
 		</Link>
