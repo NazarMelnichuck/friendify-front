@@ -36,7 +36,7 @@ export const useEcho = () => {
 					// eslint-disable-next-line @typescript-eslint/no-explicit-any
 					authorize: (socketId: any, callback: any) => {
 						$axios
-							.post("/broadcasting/auth", {
+							.post("broadcasting/auth", {
 								socket_id: socketId,
 								channel_name: channel.name,
 							})

@@ -35,7 +35,7 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 
 	const queryClient = useQueryClient();
 
-	useCsrfToken();
+	useCsrfToken(isAuth);
 	useGetOnlineUsersWs({ isAuth });
 
 	// Відновлення стану авторизації при завантаженні
