@@ -22,7 +22,6 @@ export default async function Page() {
 					profileActions={
 						<>
 							<UpdateProfileModal />
-							<LogoutButton />
 						</>
 					}
 				/>

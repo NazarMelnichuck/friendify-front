@@ -2,6 +2,7 @@ import { FC } from "react";
 import styles from "@/shared/styles/app-layout.module.scss"
 import { Block } from "@/shared"
 import { ThemeSwitch } from "@/feature/theme-switch"
+import { LogoutButton } from "@/feature/logout-button"
 
 export const Header: FC = ({}) => {
 	return (
@@ -12,6 +13,7 @@ export const Header: FC = ({}) => {
 			}}
 		>
 			<ThemeSwitch />
+			<LogoutButton />
 		</Block>
 	);
 };
