@@ -1,15 +1,13 @@
 "use client";
 
-import toast, { Toaster } from "react-hot-toast"
+import { Toaster } from "react-hot-toast"
 import React, { useEffect } from "react"
 import { useEcho } from "@/shared/lib/useEcho"
 import { useUserStore } from "@/shared"
-import { NewMassageToast } from "@/widgets/notifications/ui/components/new-massage-toast"
-import { User } from "../../../../global"
 import { NotificationBase } from "@/widgets/notifications/model/type"
 import { FriendNotification, friendNotification } from "@/widgets/notifications/model/friend-notification"
 import {
-	MassageNotificationsProps,
+	MassageNotification,
 	newMessageNotification
 } from "@/widgets/notifications/model/new-message-notification"
 
@@ -30,12 +28,11 @@ export const Notifications = () => {
 
 					switch (notification.type) {
 						case NotificationTypes.MESSAGES:
-							newMessageNotification(notification as MassageNotificationsProps)
+							newMessageNotification(notification as MassageNotification)
 							break
 						case NotificationTypes.FRIEND:
 							friendNotification(notification as FriendNotification)
 					}
-
 				})
 		}
 	}, [ Echo, user ])

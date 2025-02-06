@@ -1,8 +1,8 @@
 import React, { FC } from "react"
 import { cn } from "@/shared/lib/utils"
 import Link from "next/link"
-import { MassageNotificationsProps } from "@/widgets/notifications/ui/notifications"
 import { UserImage } from "@/shared"
+import { MassageNotificationsProps } from "@/widgets/notifications/model/new-message-notification"
 
 type Props = {
 	onClick?: (e: React.MouseEvent) => void
