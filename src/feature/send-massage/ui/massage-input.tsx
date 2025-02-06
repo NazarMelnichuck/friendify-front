@@ -10,11 +10,12 @@ import { useTypingWs } from "@/feature/send-massage/api/use-typing-ws"
 type Props = {
 	chatId: number | null
 	friendId: number
+	onSubmit?: (value: string) => void
 }
 
 type formEventType = React.KeyboardEvent<HTMLTextAreaElement> & React.MouseEvent<HTMLButtonElement>
 
-export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
+export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 	const [ message, setMessage ] = useState("")
 	const textareaRef = useRef<HTMLTextAreaElement>(null)
 
@@ -53,6 +54,7 @@ export const MessageInput: FC<Props> = ({ chatId, friendId }) => {
 		if (e.key === "Enter" || e.type === "click") {
 			e.preventDefault()
 			sendMessage({ content: message, friend_id: friendId })
+			onSubmit?.(message)
 			setMessage("")
 		}
 	}

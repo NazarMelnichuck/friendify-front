@@ -1,1 +1,1 @@
-export { Messages } from "./ui/messages";
+export { Index as Messages } from "./ui/index";

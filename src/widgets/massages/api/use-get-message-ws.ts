@@ -12,7 +12,7 @@ type MessageResponse = {
 }
 
 export const useGetMessageWs = ({ chatId }: Params) => {
-	const [message, setMessage] = useState<MessageResponse>()
+	const [ message, setMessage ] = useState<MessageResponse>()
 	const echo = useEcho()
 
 	useEffect(() => {
@@ -21,7 +21,7 @@ export const useGetMessageWs = ({ chatId }: Params) => {
 				setMessage(data)
 			})
 		}
-	}, [echo, chatId])
+	}, [ echo, chatId ])
 
 	return message
 }

@@ -1,6 +1,6 @@
 import { Message } from "@/widgets/massages/api/use-get-messages-api"
 
-export const compareMessageDate = (prev: Message | null, current: Message) => {
+export const compareMessageDate = (prev: Message, current: Message) => {
 	// Якщо попереднього повідомлення немає, виводимо дату поточного
 	if (!prev) {
 		return new Date(current.created_at).toLocaleDateString()
@@ -16,5 +16,5 @@ export const compareMessageDate = (prev: Message | null, current: Message) => {
 	}
 
 	// Повертаємо пустий рядок, якщо дати однакові
-	return ""
+	return null
 }

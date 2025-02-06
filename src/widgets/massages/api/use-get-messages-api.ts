@@ -1,6 +1,6 @@
 import { useQuery } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
-import { User } from "../../../../global"
+import { Meta, User } from "../../../../global"
 
 export type Message = {
 	id: number
@@ -15,13 +15,17 @@ type GetMessagesRes = {
 	data: Message[]
 	friend: User
 	chat_id: number | null
+	meta: Meta
 }
 
-export const useGetMessagesApi = (username: string) => {
+export const useGetMessagesApi = (username: string, page: number) => {
 	return useQuery<GetMessagesRes>({
-		queryKey: [ "messages", username ],
+		queryKey: [ "messages", username, page ],
 		queryFn: async () => {
-			return await $axios.get(`chats/${username}/messages`)
+			return await $axios.get(`chats/${username}/messages`, {
+				params: { page },
+			})
 		},
+		keepPreviousData: true,
 	})
 }

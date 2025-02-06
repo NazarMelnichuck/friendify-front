@@ -14,5 +14,5 @@ export const TypingMessage: FC<Props> = ({ chatId, friend, classname }) => {
 	const { isTyping, userTyping } = useTypingMessageWs({ chatId })
 
 	return userTyping !== user.id && userTyping === friend.id && isTyping &&
-		<div className={ classname }>Typing...</div>
+		<span className={ classname }>Typing...</span>
 }

@@ -12,7 +12,7 @@ type Props = {
 	data: Message
 }
 
-export const Item: FC<Props> = ({ data: { user, chat_id, content, created_at, updated_at } }) => {
+export const Item: FC<Props> = ({ data: { user, content, created_at } }) => {
 	const { user: me } = useUserStore()
 
 	const time = new Date(created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
