@@ -40,7 +40,13 @@ export const MessagesProvider = ({ children }: Props) => {
 		setTimeout(() => {
 			messagesContainerRef.current?.addEventListener("scroll", () => {
 				if (messagesContainerRef.current) {
-					setIsScrollButtonVisible(messagesContainerRef.current.scrollTop < -50)
+					const scrollTop = messagesContainerRef.current.scrollTop
+
+					setIsScrollButtonVisible(scrollTop < -50)
+
+					if (Math.abs(scrollTop) < 10 && scrollTop < 0) {
+						setNewMessages([])
+					}
 				}
 			})
 		}, 200);
@@ -66,12 +72,12 @@ export const MessagesProvider = ({ children }: Props) => {
 				(message) => !prev.some((prevMessage) => prevMessage.id === message.id)
 			);
 
-			return [ ...prev, ...uniqueMessages ];
+			return [ ...uniqueMessages, ...prev ];
 		});
 	}
 
 	const setNewMessagesHandler = (data: Message) => {
-		setMessagesHandler(data);
+		setMessages((prev) => [ ...prev, data ]);
 
 		if ((data || messages.length) && userMe.id !== data.user.id) {
 			setNewMessages(prev => [ ...prev, data ])

@@ -41,7 +41,7 @@ export const MassagesInner: FC<Props> = ({
 
 	const items = messages.map((item, index) => {
 		const date = compareMessageDate(messages[index - 1], item)
-		const newMessageId = newMessages.length && newMessages[newMessages.length - 1].id.toString()
+		const newMessageId = newMessages.length && newMessages[0].id.toString()
 
 		return (
 			<Fragment key={ item.id }>
