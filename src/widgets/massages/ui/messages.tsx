@@ -22,6 +22,7 @@ export const Messages: FC = () => {
 
 	const {
 		messages,
+		newMessages,
 		setMessagesHandler,
 		setIsNewMyMessage,
 		setNewMessagesHandler,
@@ -63,9 +64,12 @@ export const Messages: FC = () => {
 					friend={ data.friend }
 					classname="absolute bottom-[5px] left-[5px]"
 				/>
-				{ isScrollButtonVisible &&
-					<ScrollButton onClick={ scrollTFistNewMessageHandle } />
-				}
+				{ isScrollButtonVisible && (
+					<ScrollButton
+						newMessagesCount={ newMessages.length }
+						onClick={ scrollTFistNewMessageHandle }
+					/>
+				) }
 			</div>
 			<MessageInput
 				chatId={ data.chat_id }

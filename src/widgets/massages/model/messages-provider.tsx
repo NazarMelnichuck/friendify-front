@@ -51,8 +51,10 @@ export const MessagesProvider = ({ children }: Props) => {
 	}, [ messagesContainerRef.current ])
 
 	useEffect(() => {
-		if (newMessages.length) {
-			setIsScrollButtonVisible(true)
+		if (messagesContainerRef.current) {
+			if (newMessages.length && messagesContainerRef.current.scrollTop < 0) {
+				setIsScrollButtonVisible(true)
+			}
 		}
 	}, [ newMessages ])
 
@@ -64,7 +66,7 @@ export const MessagesProvider = ({ children }: Props) => {
 				(message) => !prev.some((prevMessage) => prevMessage.id === message.id)
 			);
 
-			return [ ...uniqueMessages, ...prev ];
+			return [ ...prev, ...uniqueMessages ];
 		});
 	}
 

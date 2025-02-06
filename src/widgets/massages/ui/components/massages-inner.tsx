@@ -27,7 +27,7 @@ export const MassagesInner: FC<Props> = ({
 		isLoading: isFetching,
 	})
 
-	const { messagesContainerRef, isNewMyMessage, setIsNewMyMessage, newMessages } = useMessagesContext()
+	const { isNewMyMessage, setIsNewMyMessage, newMessages, messagesContainerRef } = useMessagesContext()
 
 	useEffect(() => {
 		if (isNewMyMessage) {
