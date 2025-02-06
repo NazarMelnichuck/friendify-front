@@ -18,6 +18,8 @@ type MessagesContextType = {
 	newMessages: Message[]
 	setNewMessagesHandler: (data: Message) => void
 
+	newMessageId: number | null
+
 	isScrollButtonVisible: boolean
 	scrollTFistNewMessageHandle: () => void
 }
@@ -29,6 +31,8 @@ export const MessagesProvider = ({ children }: Props) => {
 
 	const [ isNewMyMessage, setIsNewMyMessage ] = useState(false)
 	const [ newMessages, setNewMessages ] = useState<Message[]>([])
+
+	const [ newMessageId, setNewMessageId ] = useState<number | null>(null)
 
 	const [ isScrollButtonVisible, setIsScrollButtonVisible ] = useState(false)
 
@@ -80,16 +84,34 @@ export const MessagesProvider = ({ children }: Props) => {
 		setMessages((prev) => [ ...prev, data ]);
 
 		if ((data || messages.length) && userMe.id !== data.user.id) {
-			setNewMessages(prev => [ ...prev, data ])
+			setNewMessages(prev => {
+				if (prev.length) {
+					setNewMessageId(prev[0].id)
+				} else {
+					setNewMessageId(data.id)
+				}
+
+				return [ ...prev, data ]
+			})
 		}
 	}
 
 	const scrollTFistNewMessageHandle = () => {
-		if (newMessages?.length) {
-			const element = document.getElementById("new_message_label");
+		const element = document.getElementById("new_message_label");
+		const container = messagesContainerRef.current;
+
+		if (newMessages?.length && container) {
 			if (element) {
-				element.scrollIntoView({ behavior: "smooth", block: "start" });
-				setIsScrollButtonVisible(false)
+				const elementTop = element.getBoundingClientRect().top;
+				const containerTop = container.getBoundingClientRect().top;
+
+				// If the element is above the container
+				if (elementTop < containerTop) {
+					container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+				} else {
+					element.scrollIntoView({ behavior: "smooth", block: "start" });
+					setIsScrollButtonVisible(false)
+				}
 			}
 		} else {
 			if (messagesContainerRef.current) {
@@ -109,6 +131,8 @@ export const MessagesProvider = ({ children }: Props) => {
 
 		setNewMessagesHandler,
 		newMessages,
+
+		newMessageId,
 
 		isScrollButtonVisible,
 		scrollTFistNewMessageHandle

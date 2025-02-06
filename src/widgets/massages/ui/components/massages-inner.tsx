@@ -27,7 +27,7 @@ export const MassagesInner: FC<Props> = ({
 		isLoading: isFetching,
 	})
 
-	const { isNewMyMessage, setIsNewMyMessage, newMessages, messagesContainerRef } = useMessagesContext()
+	const { isNewMyMessage, setIsNewMyMessage, newMessageId, messagesContainerRef } = useMessagesContext()
 
 	useEffect(() => {
 		if (isNewMyMessage) {
@@ -39,23 +39,23 @@ export const MassagesInner: FC<Props> = ({
 		}
 	}, [ isNewMyMessage ])
 
+
 	const items = messages.map((item, index) => {
 		const date = compareMessageDate(messages[index - 1], item)
-		const newMessageId = newMessages.length && newMessages[0].id.toString()
 
 		return (
 			<Fragment key={ item.id }>
 				{ date && (
-					<span className="self-center sticky top-0 my-2 py-1 px-4 rounded-2xl bg-green-300 text-[14px] dark:bg-blue-100">
+					<span className="self-center sticky top-0 my-2 py-1 px-4 rounded-2xl bg-green-300 text-[14px] dark:bg-blue-100 scroll-mt-[50px]">
 						{ date }
 					</span>
 				) }
-				{ newMessageId === item.id.toString() && messagesContainerRef.current?.scrollTop < 0 && (
+				{ newMessageId === item.id && messagesContainerRef.current && messagesContainerRef.current?.scrollTop < 0 && (
 					<span
-						className="self-center sticky top-0 my-2 py-1 px-4 rounded-2xl bg-green-300 text-[14px] dark:bg-blue-100"
+						className="top-0 my-2 w-full py-1 px-4 rounded-2xl text-center bg-green-300 text-[14px] dark:bg-blue-100 scroll-mt-[50px]"
 						id="new_message_label"
 					>
-						New message
+						New messages
 					</span>
 				) }
 				<MessageItem data={ item } />
