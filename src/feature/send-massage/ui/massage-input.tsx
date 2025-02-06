@@ -51,8 +51,9 @@ export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 	}
 
 	const sentMessage = (e: formEventType) => {
-		if (e.key === "Enter" || e.type === "click") {
-			e.preventDefault()
+		const validMessage = message.trim().length > 0
+
+		if ((e.key === "Enter" || e.type === "click") && validMessage) {
 			sendMessage({ content: message, friend_id: friendId })
 			onSubmit?.(message)
 			setMessage("")
@@ -74,6 +75,7 @@ export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 				<Button
 					className="p-2"
 					variant="ghost"
+					disabled={ !message }
 					onClick={ sentMessage }
 				>
 					<Send />
