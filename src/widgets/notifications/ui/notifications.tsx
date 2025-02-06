@@ -6,22 +6,16 @@ import { useEcho } from "@/shared/lib/useEcho"
 import { useUserStore } from "@/shared"
 import { NewMassageToast } from "@/widgets/notifications/ui/components/new-massage-toast"
 import { User } from "../../../../global"
-import { FriendToast } from "@/widgets/notifications/ui/components/friend-toast"
 import { NotificationBase } from "@/widgets/notifications/model/type"
 import { FriendNotification, friendNotification } from "@/widgets/notifications/model/friend-notification"
+import {
+	MassageNotificationsProps,
+	newMessageNotification
+} from "@/widgets/notifications/model/new-message-notification"
 
 enum NotificationTypes {
 	MESSAGES = "App\\Notifications\\NewMessageNotification",
 	FRIEND = "App\\Notifications\\FriendNotification"
-}
-
-export type MassageNotificationsProps = {
-	id: number
-	chat_id: number
-	content: string
-	massage_id: number
-	type: string
-	friend: User
 }
 
 export const Notifications = () => {
@@ -36,18 +30,7 @@ export const Notifications = () => {
 
 					switch (notification.type) {
 						case NotificationTypes.MESSAGES:
-							const data = notification.data as MassageNotificationsProps
-
-							const userChat = window.location.pathname.includes("/messages/" + data.friend.username)
-
-							if (!userChat) {
-								toast(() => (
-									<NewMassageToast
-										onClick={ () => toast.dismiss() }
-										{ ...notification.data }
-									/>
-								));
-							}
+							newMessageNotification(notification as MassageNotificationsProps)
 							break
 						case NotificationTypes.FRIEND:
 							friendNotification(notification as FriendNotification)
