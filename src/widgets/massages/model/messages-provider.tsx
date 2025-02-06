@@ -21,6 +21,7 @@ type MessagesContextType = {
 	newMessageId: number | null
 
 	isScrollButtonVisible: boolean
+	containerScrollPos: number
 	scrollTFistNewMessageHandle: () => void
 }
 
@@ -36,6 +37,8 @@ export const MessagesProvider = ({ children }: Props) => {
 
 	const [ isScrollButtonVisible, setIsScrollButtonVisible ] = useState(false)
 
+	const [ containerScrollPos, setContainerScrollPos ] = useState(0)
+
 	const messagesContainerRef = useRef<HTMLDivElement | null>(null)
 
 	const { user: userMe } = useUserStore()
@@ -44,11 +47,13 @@ export const MessagesProvider = ({ children }: Props) => {
 		setTimeout(() => {
 			messagesContainerRef.current?.addEventListener("scroll", () => {
 				if (messagesContainerRef.current) {
-					const scrollTop = messagesContainerRef.current.scrollTop
+					const scrollTop = Math.abs(messagesContainerRef.current.scrollTop)
 
-					setIsScrollButtonVisible(scrollTop < -50)
+					setContainerScrollPos(scrollTop)
 
-					if (Math.abs(scrollTop) < 10 && scrollTop < 0) {
+					setIsScrollButtonVisible(scrollTop > 50)
+
+					if (scrollTop < 10 && scrollTop <= 0) {
 						setNewMessages([])
 					}
 				}
@@ -83,16 +88,18 @@ export const MessagesProvider = ({ children }: Props) => {
 	const setNewMessagesHandler = (data: Message) => {
 		setMessages((prev) => [ ...prev, data ]);
 
-		if ((data || messages.length) && userMe.id !== data.user.id) {
-			setNewMessages(prev => {
-				if (prev.length) {
-					setNewMessageId(prev[0].id)
-				} else {
-					setNewMessageId(data.id)
-				}
+		if (containerScrollPos > 0) {
+			if ((data || messages.length) && userMe.id !== data.user.id) {
+				setNewMessages(prev => {
+					if (prev.length) {
+						setNewMessageId(prev[0].id)
+					} else {
+						setNewMessageId(data.id)
+					}
 
-				return [ ...prev, data ]
-			})
+					return [ ...prev, data ]
+				})
+			}
 		}
 	}
 
@@ -135,6 +142,7 @@ export const MessagesProvider = ({ children }: Props) => {
 		newMessageId,
 
 		isScrollButtonVisible,
+		containerScrollPos,
 		scrollTFistNewMessageHandle
 	}
 
