@@ -1,18 +1,19 @@
 "use server"
 
 import { cookies } from "next/headers"
-import { $axios } from "@/shared/api/axios-instance"
+import { $axiosServer } from "@/shared/api/axios-instance"
 
 export const serverAxios = async <T>(route: string, params?: Record<string, string>): Promise<T | undefined> => {
 	const cookie = await cookies()
+
 	try {
-		return await $axios.get(route, {
+		return await $axiosServer.get(route, {
 			params,
 			headers: {
-				"Cookie": cookie.toString()
-			}
+				"Authorization": `Bearer ${cookie.get("token")?.value}`
+			},
 		})
 	} catch (e) {
-		console.error(e)
+		console.log(e)
 	}
 };

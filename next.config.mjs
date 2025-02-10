@@ -27,7 +27,14 @@ const nextConfig = {
 
 		return config
 	},
-
+	async rewrites() {
+		return [
+			{
+				source: "/api/:path*",
+				destination: "http://www.chat.local/api/:path*", // Проксі через Nginx
+			},
+		];
+	},
 }
 
 export default nextConfig

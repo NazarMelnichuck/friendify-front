@@ -4,7 +4,6 @@ import { createContext, FC, ReactNode, useContext, useEffect, useState } from "r
 import { usePathname, useRouter } from "next/navigation"
 import { useUserStore } from "@/shared"
 import { useGetMeApi } from "@/shared/lib/providers/auth/api/use-get-me-api"
-import { useCsrfToken } from "@/shared/lib/providers/auth/api/use-csrf-token"
 import { useGetOnlineUsersWs } from "@/shared/lib/providers/auth/api/use-get-online-users-ws"
 import { disabledUrlsRedirect } from "@/shared/lib/providers/auth/config/disabled-urls-redirect"
 import { UserState } from "@/shared/store/use-user-state"
@@ -35,7 +34,6 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 
 	const queryClient = useQueryClient();
 
-	useCsrfToken(isAuth);
 	useGetOnlineUsersWs({ isAuth });
 
 	// Відновлення стану авторизації при завантаженні
@@ -81,6 +79,7 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 
 	const login = (token: string, user: Partial<UserState>) => {
 		localStorage.setItem("token", token);
+		document.cookie = `token=${token}; path=/; max-age=2592000`;
 		setToken(token);
 		setUser(user);
 		setIsAuth(true);
