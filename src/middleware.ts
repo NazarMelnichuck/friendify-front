@@ -1,9 +1,9 @@
-import { NextResponse } from "next/server"
-import type { NextRequest } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
 
-export function middleware(request: NextRequest) {
-	if (request.nextUrl.pathname.startsWith("/messages")) {
-		console.log("request.nextUrl.pathname", request.nextUrl.pathname)
-		return NextResponse.redirect(new URL("/profile", request.url))
+export async function middleware(req: NextRequest) {
+	const currentPath = req.nextUrl.pathname;
+
+	if (currentPath === "/") {
+		return NextResponse.redirect(new URL("/posts", req.nextUrl));
 	}
 }

@@ -9,6 +9,7 @@ import { disabledUrlsRedirect } from "@/shared/lib/providers/auth/config/disable
 import { UserState } from "@/shared/store/use-user-state"
 import { useQueryClient } from "react-query"
 import { ErrorResponse } from "@/shared/api/types"
+import { userSession } from "@/shared/lib/providers/auth/model/user-session"
 
 type Props = {
 	children: ReactNode
@@ -38,7 +39,7 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 
 	// Відновлення стану авторизації при завантаженні
 	useEffect(() => {
-		const token = localStorage.getItem("token");
+		const token = userSession.get();
 		if (token) {
 			setToken(token);
 			setIsAuth(true);
@@ -78,15 +79,14 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 	}, [ isSuccess, me, isLoading ]);
 
 	const login = (token: string, user: Partial<UserState>) => {
-		localStorage.setItem("token", token);
-		document.cookie = `token=${token}; path=/; max-age=2592000`;
+		userSession.set(token);
 		setToken(token);
 		setUser(user);
 		setIsAuth(true);
 	};
 
 	const logout = () => {
-		localStorage.removeItem("token");
+		userSession.remove()
 		clearUser();
 		setIsAuth(false);
 		replace("/sign-in");
