@@ -7,7 +7,7 @@ import { useParams } from "next/navigation"
 import { ChatItem } from "@/entities/chat-item"
 
 import { useChatApi } from "@/widgets/chat-list/api/chat-list-api"
-import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
+import { useOnlineUsersStore } from "@/shared/stores/use-online-users-store"
 import styles from "@/widgets/chat-list/ui/style.module.scss"
 import { useMediaQuery } from "@mantine/hooks"
 

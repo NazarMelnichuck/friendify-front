@@ -1,6 +1,6 @@
 import { useEcho } from "@/shared/lib/useEcho"
 import { useEffect } from "react"
-import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
+import { useOnlineUsersStore } from "@/shared/stores/use-online-users-store"
 
 type Params = {
 	isAuth: boolean

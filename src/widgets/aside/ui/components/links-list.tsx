@@ -5,7 +5,7 @@ import styles from "@/widgets/aside/ui/style.module.scss"
 import { NavLink, routes } from "@/shared"
 import { usePathname } from "next/navigation"
 import { UserMenu } from "@/feature/user-menu"
-import { useNotificationsStore } from "@/shared/store/use-notifications-state"
+import { useNotificationsStore } from "@/shared/stores/use-notifications-state"
 
 type Props = {}
 

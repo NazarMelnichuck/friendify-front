@@ -1,7 +1,7 @@
 import { createContext, Dispatch, FC, ReactNode, SetStateAction, useContext, useEffect, useState } from "react"
 import { FriendStatus, User } from "../../../../global"
 import { useSearchParams } from "next/navigation"
-import { useOnlineUsersStore } from "@/shared/store/use-online-users-store"
+import { useOnlineUsersStore } from "@/shared/stores/use-online-users-store"
 
 interface usersBlockContextType {
 	users: User[];

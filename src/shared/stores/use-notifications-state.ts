@@ -11,8 +11,8 @@ type NotificationsStore = {
 }
 
 /**
- * Zustand store for notifications state
- * @returns {NotificationsStore} Notifications store
+ * Zustand stores for notifications state
+ * @returns {NotificationsStore} Notifications stores
  */
 export const useNotificationsStore = create<NotificationsStore>()(() => ({
 	chat: {

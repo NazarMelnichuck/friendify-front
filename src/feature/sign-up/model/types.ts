@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { UserState } from "@/shared/store/use-user-state"
+import { UserState } from "@/shared/stores/use-user-state"
 
 export const Schema = z.object({
 	email: z.string().min(1, "Enter email").email("Invalid email address"),
