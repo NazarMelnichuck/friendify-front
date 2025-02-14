@@ -2,7 +2,7 @@ import { useMutation } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
 import { LoginForm, SignInResponse } from "@/feature/sign-in/model/types"
 import { ErrorResponse } from "@/shared/api/types"
-import { useAuth } from "@/shared/lib/providers/auth/auth-provider"
+import { useAuth } from "@/app/providers/auth/auth-provider"
 
 export const useSignInApi = () => {
 	const { login } = useAuth()

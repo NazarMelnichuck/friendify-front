@@ -1,6 +1,6 @@
 import axios from "axios"
 import { AxiosErrorType } from "@/shared/api/types"
-import { userSession } from "@/shared/lib/providers/auth/model/user-session"
+import { userSession } from "@/app/providers/auth/model/user-session"
 
 export const $axios = axios.create({
 	baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api/`,

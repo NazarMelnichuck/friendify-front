@@ -4,7 +4,7 @@ import { Toaster } from "react-hot-toast"
 import React, { useEffect } from "react"
 import { useEcho } from "@/shared/lib/useEcho"
 import { useUserStore } from "@/shared"
-import { NotificationBase } from "@/widgets/notifications/model/type"
+import { NotificationBase } from "@/widgets/notifications/types/type"
 import { FriendNotification, friendNotification } from "@/widgets/notifications/model/friend-notification"
 import {
 	MassageNotification,

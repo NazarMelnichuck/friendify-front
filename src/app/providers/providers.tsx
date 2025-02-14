@@ -2,7 +2,7 @@
 import React from "react"
 import { QueryClient, QueryClientProvider } from "react-query"
 import { createTheme, MantineProvider } from "@mantine/core"
-import { AuthProvider } from "@/shared/lib/providers/auth/auth-provider"
+import { AuthProvider } from "@/app/providers/auth/auth-provider"
 
 const queryClient = new QueryClient({
 	defaultOptions: {

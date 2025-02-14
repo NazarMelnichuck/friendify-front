@@ -1,5 +1,5 @@
 import toast from "react-hot-toast"
-import { NotificationBase } from "@/widgets/notifications/model/type"
+import { NotificationBase } from "@/widgets/notifications/types/type"
 import { User } from "../../../../global"
 import { FriendToast } from "@/widgets/notifications/ui/components/friend-toast"
 import { FriendshipButton } from "@/feature/friendship-button"

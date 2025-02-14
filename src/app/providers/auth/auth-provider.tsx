@@ -3,13 +3,13 @@
 import { createContext, FC, ReactNode, useContext, useEffect, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { useUserStore } from "@/shared"
-import { useGetMeApi } from "@/shared/lib/providers/auth/api/use-get-me-api"
-import { useGetOnlineUsersWs } from "@/shared/lib/providers/auth/api/use-get-online-users-ws"
-import { disabledUrlsRedirect } from "@/shared/lib/providers/auth/config/disabled-urls-redirect"
+import { useGetMeApi } from "@/app/providers/auth/api/use-get-me-api"
+import { useGetOnlineUsersWs } from "@/app/providers/auth/api/use-get-online-users-ws"
+import { disabledUrlsRedirect } from "@/app/providers/auth/config/disabled-urls-redirect"
 import { UserState } from "@/shared/store/use-user-state"
 import { useQueryClient } from "react-query"
 import { ErrorResponse } from "@/shared/api/types"
-import { userSession } from "@/shared/lib/providers/auth/model/user-session"
+import { userSession } from "@/app/providers/auth/model/user-session"
 
 type Props = {
 	children: ReactNode

@@ -1,4 +1,4 @@
-export { Providers } from "./lib/providers"
+export { Providers } from "../app/providers/providers"
 export { routes } from "./lib/routes"
 
 // Forms

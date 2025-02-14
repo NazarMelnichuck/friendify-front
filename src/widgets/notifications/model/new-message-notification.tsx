@@ -1,7 +1,7 @@
 import toast from "react-hot-toast"
 import { NewMassageToast } from "@/widgets/notifications/ui/components/new-massage-toast"
 import { User } from "../../../../global"
-import { NotificationBase } from "@/widgets/notifications/model/type"
+import { NotificationBase } from "@/widgets/notifications/types/type"
 
 export type MassageNotificationsProps = {
 	id: number

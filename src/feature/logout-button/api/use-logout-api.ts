@@ -1,6 +1,6 @@
 import { useMutation } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
-import { useAuth } from "@/shared/lib/providers/auth/auth-provider"
+import { useAuth } from "@/app/providers/auth/auth-provider"
 
 export const useLogoutApi = () => {
 	const { logout } = useAuth()
