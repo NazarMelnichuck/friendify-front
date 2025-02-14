@@ -1,4 +1,4 @@
-import { FC, Fragment, useEffect } from "react"
+import { FC, Fragment, useEffect, useRef } from "react"
 import { Message } from "@/widgets/massages/api/use-get-messages-api"
 import { compareMessageDate } from "@/widgets/massages/model/compare-message-date"
 import { MessageItem, MessageItemSkeleton } from "@/entities/massage-item"
@@ -6,6 +6,7 @@ import { IntersectionPagination } from "@/feature/intersection-pagination"
 import { Meta } from "../../../../../global"
 import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { useSkeleton } from "@/shared/ui/skeleton"
+import { useNotificationsStore } from "@/shared/stores"
 
 type Props = {
 	messages: Message[]
@@ -20,19 +21,22 @@ export const MassagesInner: FC<Props> = ({
 	isFetching,
 	onLoadMore
 }) => {
-
 	const skeletons = useSkeleton({
 		component: <MessageItemSkeleton />,
 		quantity: 3,
 		isLoading: isFetching,
 	})
 
-	const { isNewMyMessage,
+	const {
+		isNewMyMessage,
 		setIsNewMyMessage,
 		newMessageId,
 		containerScrollPos,
 		messagesContainerRef
 	} = useMessagesContext()
+
+	const { chat } = useNotificationsStore();
+	const observerRef = useRef<IntersectionObserver | null>(null);
 
 	useEffect(() => {
 		if (isNewMyMessage) {
@@ -43,6 +47,23 @@ export const MassagesInner: FC<Props> = ({
 			setIsNewMyMessage?.(false)
 		}
 	}, [ isNewMyMessage ])
+
+	useEffect(() => {
+		observerRef.current = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						const messageId = Number(entry.target.getAttribute("data-id"));
+						chat.decrementNewMessage(messageId);
+						observerRef.current?.unobserve(entry.target);
+					}
+				});
+			},
+			{ threshold: 1.0 }
+		);
+
+		return () => observerRef.current?.disconnect();
+	}, [ chat.decrementNewMessage ]);
 
 
 	const items = messages.map((item, index) => {
@@ -63,7 +84,10 @@ export const MassagesInner: FC<Props> = ({
 						New messages
 					</span>
 				) }
-				<MessageItem data={ item } />
+				<MessageItem
+					ref={ (el) => el && observerRef.current?.observe(el) }
+					data={ item }
+				/>
 			</Fragment>
 		)
 	})

@@ -1,6 +1,6 @@
 "use client"
 
-import { FC } from "react"
+import {  forwardRef } from "react"
 import { cn } from "@/shared/lib/utils"
 
 import { useUserStore } from "@/shared"
@@ -12,13 +12,17 @@ type Props = {
 	data: Message
 }
 
-export const Item: FC<Props> = ({ data: { user, content, created_at } }) => {
+export const Item = forwardRef<HTMLDivElement, Props>(({ data: { id, user, content, created_at } }, ref) => {
 	const { user: me } = useUserStore()
 
 	const time = new Date(created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
 
 	return (
-		<div className="flex flex-col gap-5">
+		<div
+			ref={ ref }
+			className="flex flex-col gap-5"
+			data-id={ id }
+		>
 			<div
 				className={ cn("flex items-center gap-3", {
 					"self-end flex-row-reverse ml-[50px]": me.id === user.id,
@@ -45,4 +49,4 @@ export const Item: FC<Props> = ({ data: { user, content, created_at } }) => {
 			</div>
 		</div>
 	)
-}
+})

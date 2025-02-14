@@ -4,32 +4,56 @@ import { NotificationsStore } from "@/shared/stores/notification-store/types"
 export type ChatItem = {
 	id: number;
 	total: number;
+	messageIds: number[];
 };
 
 type Chat = {
 	total: number;
 	chatItems: ChatItem[];
-	newMessage: (chatId: number) => void;
+	newChatMessage: (chatId: number, newMessageId: number) => void;
+	decrementNewMessage: (chatId: number) => void;
 }
 
 export type ChatSlice = {
 	chat: Chat
 };
 
-export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set) => ({
+export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set, get) => ({
 	chat: {
 		total: 0,
 		chatItems: [],
-		newMessage: (chatId: number) =>
+		newChatMessage: (chatId: number, newMessageId: number) =>
 			set((state) => {
-				state.chat.total += 1;
+				const existingChat = state.chat.chatItems.find((item) => item.id === chatId);
 
-				const index = state.chat.chatItems.findIndex((item: ChatItem) => item.id === chatId);
-
-				if (index === -1) {
-					state.chat.chatItems.push({ id: chatId, total: 1 });
+				if (!existingChat) {
+					state.chat.total += 1;
+					state.chat.chatItems = [
+						...state.chat.chatItems,
+						{
+							id: chatId,
+							total: 1,
+							messageIds: [ newMessageId ],
+						},
+					];
 				} else {
-					state.chat.chatItems[index].total += 1;
+					existingChat.total += 1;
+					existingChat.messageIds = [ ...existingChat.messageIds, newMessageId ];
+				}
+			}),
+		decrementNewMessage: (messageId: number) =>
+			set((state) => {
+				const chatItem = state.chat.chatItems.find((item) =>
+					item.messageIds.includes(messageId)
+				);
+
+				if (chatItem) {
+					chatItem.messageIds = chatItem.messageIds.filter((id) => id !== messageId);
+
+					if (chatItem.total > 0) {
+						// chatItem.total -= 1;
+						state.chat.total -= 1;
+					}
 				}
 			}),
 	}

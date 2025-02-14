@@ -8,7 +8,7 @@ export type MassageNotificationsProps = {
 	id: number
 	chat_id: number
 	content: string
-	massage_id: number
+	message_id: number
 	type: string
 	friend: User
 }
@@ -18,8 +18,7 @@ export type MassageNotification = {
 } & NotificationBase
 
 export const newMessageNotification = (message: MassageNotification) => {
-
-	useNotificationsStore.getState().chat.newMessage(message.data.chat_id)
+	useNotificationsStore.getState().chat.newChatMessage(message.data.chat_id, message.data.message_id)
 
 	const userChat = window.location.pathname.includes("/messages/" + message.data.friend.username)
 
