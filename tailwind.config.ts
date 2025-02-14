@@ -4,7 +4,9 @@ const config: Config = {
 	darkMode: [ "class" ],
 	content: [
 		"./src/**/*.{js,ts,jsx,tsx,mdx}",
-		"./src/**/*.{css,scss}"
+		"./src/**/*.{css,scss}",
+		"./app/**/*.{js,ts,jsx,tsx,mdx}",
+		"./app/**/*.{css,scss}"
 	],
 	theme: {
 		screens: {

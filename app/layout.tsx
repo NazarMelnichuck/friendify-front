@@ -1,5 +1,5 @@
 import React from "react"
-import "../src/shared/styles/globals.scss"
+import "@/shared/styles/globals.scss"
 import { Providers } from "@/shared"
 
 export const metadata = {
