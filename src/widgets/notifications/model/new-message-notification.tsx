@@ -2,6 +2,7 @@ import toast from "react-hot-toast"
 import { NewMassageToast } from "@/widgets/notifications/ui/components/new-massage-toast"
 import { User } from "../../../../global"
 import { NotificationBase } from "@/widgets/notifications/types/type"
+import { useNotificationsStore } from "@/shared/stores"
 
 export type MassageNotificationsProps = {
 	id: number
@@ -17,6 +18,9 @@ export type MassageNotification = {
 } & NotificationBase
 
 export const newMessageNotification = (message: MassageNotification) => {
+
+	useNotificationsStore.getState().chat.newMessage(message.data.chat_id)
+
 	const userChat = window.location.pathname.includes("/messages/" + message.data.friend.username)
 
 	if (!userChat) {

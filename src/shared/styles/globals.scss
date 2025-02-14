@@ -3,13 +3,14 @@
 @import "@mantine/dropzone/styles.css";
 @import "@mantine/dates/styles.css";
 
+@import "theme";
+@import "typography";
+@import "mantine/index";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import "../../shared/styles/theme";
-@import "../../shared/styles/typography";
-@import "../../shared/styles/mantine/index";
 
 * {
 	scroll-behavior: smooth;

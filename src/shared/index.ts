@@ -27,3 +27,6 @@ export { useUserStore } from "@/shared/stores/use-user-state"
 export { useSetFormErrors } from "./hooks/use-set-form-errors"
 export { serverAxios } from "./api/server-axios"
 export { useIsMyProfileLink } from "./hooks/use-is-my-profile-link"
+
+// Types
+export * from "./types/global"

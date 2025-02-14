@@ -24,8 +24,6 @@ export const Notifications = () => {
 		if (Echo && user.id) {
 			Echo.private("users." + user.id)
 				.notification((notification: NotificationBase) => {
-					console.log(notification)
-
 					switch (notification.type) {
 						case NotificationTypes.MESSAGES:
 							newMessageNotification(notification as MassageNotification)
