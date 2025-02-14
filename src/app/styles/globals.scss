@@ -1,15 +1,15 @@
-@import "styles.css";
-@import "styles.css";
-@import "styles.css";
-@import "styles.css";
+@import "@mantine/core/styles.css";
+@import "@mantine/carousel/styles.css";
+@import "@mantine/dropzone/styles.css";
+@import "@mantine/dates/styles.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import "theme";
-@import "typography";
-@import "mantine/index";
+@import "../../shared/styles/theme";
+@import "../../shared/styles/typography";
+@import "../../shared/styles/mantine/index";
 
 * {
 	scroll-behavior: smooth;
