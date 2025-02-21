@@ -13,8 +13,6 @@ type Props = {
 	onSubmit?: (value: string) => void
 }
 
-type formEventType = React.KeyboardEvent<HTMLTextAreaElement> & React.MouseEvent<HTMLButtonElement>
-
 export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 	const [ message, setMessage ] = useState("")
 	const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -50,16 +48,27 @@ export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 		handleInput()
 	}
 
-	const sentMessage = (e: formEventType) => {
-		const validMessage = message.trim().length > 0
-
-		if ((e.key === "Enter" || e.type === "click") && validMessage) {
-			sendMessage({ content: message, friend_id: friendId })
-			onSubmit?.(message)
-			setMessage("")
+	const pressedEnter = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+		if (e.key === "Enter" && !e.shiftKey) {
+			e.preventDefault();
+			sentMessage();
 		}
-	}
+	};
 
+	const clickedButton = () => {
+		sentMessage();
+	};
+
+	const sentMessage = () => {
+		const trimmedMessage = message.trim();
+		const isValidMessage = trimmedMessage.length > 0;
+
+		if (isValidMessage) {
+			sendMessage({ content: trimmedMessage, friend_id: friendId });
+			onSubmit?.(trimmedMessage);
+			setMessage("");
+		}
+	};
 	return (
 		<form className="flex items-center bg-white pr-2">
 			<Textarea
@@ -67,7 +76,7 @@ export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 				className="!rounded-none !border-none !shadow-none !bg-transparent focus:!outline-none placeholder:text-gray-400 resize-none"
 				value={ message }
 				onChange={ (e) => handleTyping(e) }
-				onKeyDown={ sentMessage }
+				onKeyDown={ pressedEnter }
 				ref={ textareaRef }
 			/>
 			<div className="flex gap-1 items-center">
@@ -75,8 +84,8 @@ export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 				<Button
 					className="p-2"
 					variant="ghost"
-					disabled={ !message }
-					onClick={ sentMessage }
+					disabled={ message.trim().length === 0 }
+					onClick={ clickedButton }
 				>
 					<Send />
 				</Button>

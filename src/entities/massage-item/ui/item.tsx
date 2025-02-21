@@ -5,7 +5,7 @@ import { cn } from "@/shared/lib/utils"
 
 import { useUserStore } from "@/shared"
 
-import { Message } from "@/widgets/massages/api/use-get-messages-api"
+import { Message } from "@/widgets/massages/api/use-get-read-messages-api"
 import { clsx } from "clsx"
 
 type Props = {

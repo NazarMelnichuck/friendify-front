@@ -5,34 +5,45 @@ import { useParams } from "next/navigation"
 
 import { MessageInput } from "@/feature/send-massage/ui/massage-input"
 import { useGetMessageWs } from "@/widgets/massages/api/use-get-message-ws"
-import { useGetMessagesApi } from "@/widgets/massages/api/use-get-messages-api"
+import { useGetReadMessagesApi } from "@/widgets/massages/api/use-get-read-messages-api"
 import { MassagesInner } from "@/widgets/massages/ui/components/massages-inner"
 import { TypingMessage } from "@/feature/typing-message"
 import { MessagesHeader } from "@/widgets/massages/ui/components/messages-header"
 import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { ScrollButton } from "@/widgets/massages/ui/components/scroll-button"
+import { useNotificationsStore } from "@/shared/stores"
+import { useGetUnreadMessagesApi } from "@/widgets/massages/api/use-get-unread-messages-api"
 
 export const Messages: FC = () => {
 	const [ page, setPage ] = useState(1)
 
 	const { username } = useParams<{ username: string }>()
 
-	const { data, isFetching } = useGetMessagesApi(username, page )
-	const newMessage = useGetMessageWs({ chatId: data?.chat_id })
+	const {
+		data: readData,
+		isFetching: isReadFetching
+	} = useGetReadMessagesApi(username, page )
+
+	const {
+		data: unreadData,
+		isFetching: isUnreadFetching
+	} = useGetUnreadMessagesApi(username, page )
+
+	const newMessage = useGetMessageWs({ chatId: readData?.chat_id })
 
 	const {
 		messages,
-		newMessages,
+		newMessagesCount,
 		setMessagesHandler,
 		setIsNewMyMessage,
 		setNewMessagesHandler,
 		isScrollButtonVisible,
 		scrollTFistNewMessageHandle,
-	} = useMessagesContext()
+	} = useMessagesContext(readData?.chat_id)
 
 	useEffect(() => {
-		if (data && data.data) setMessagesHandler(data.data);
-	}, [ data ]);
+		if (readData && unreadData) setMessagesHandler(readData.data, unreadData.data);
+	}, [ readData, unreadData ]);
 
 	useEffect(() => {
 		if (newMessage) {
@@ -40,40 +51,41 @@ export const Messages: FC = () => {
 		}
 	}, [ newMessage ]);
 
-	if (!data) {
+	if (!readData) {
 		return null
 	}
 
 	return (
 		<div className="flex flex-col h-full bg-green-200 dark:bg-blue-100/30 overflow-hidden">
 			<MessagesHeader
-				image={ data.friend.image }
-				username={ data.friend.username }
+				image={ readData.friend.image }
+				username={ readData.friend.username }
 			/>
 			<div className="flex flex-col h-full min-h-0 relative">
 				{ messages && (
 					<MassagesInner
 						messages={ messages }
-						meta={ data.meta }
-						isFetching={ isFetching }
+						meta={ readData.meta }
+						chatId={ readData.chat_id }
+						isFetching={ isReadFetching }
 						onLoadMore={ () => setPage((prev) => prev + 1) }
 					/>
 				) }
 				<TypingMessage
-					chatId={ data.chat_id }
-					friend={ data.friend }
+					chatId={ readData.chat_id }
+					friend={ readData.friend }
 					classname="absolute bottom-[5px] left-[5px]"
 				/>
 				{ isScrollButtonVisible && (
 					<ScrollButton
-						newMessagesCount={ newMessages.length }
+						newMessagesCount={ newMessagesCount }
 						onClick={ scrollTFistNewMessageHandle }
 					/>
 				) }
 			</div>
 			<MessageInput
-				chatId={ data.chat_id }
-				friendId={ data.friend.id }
+				chatId={ readData.chat_id }
+				friendId={ readData.friend.id }
 				onSubmit={ () => setIsNewMyMessage?.(true) }
 			/>
 		</div>

@@ -1,6 +1,7 @@
 import React, { createContext, Dispatch, ReactNode, useContext, useEffect, useRef, useState } from "react"
-import { Message } from "@/widgets/massages/api/use-get-messages-api"
+import { Message } from "@/widgets/massages/api/use-get-read-messages-api"
 import { useUserStore } from "@/shared"
+import { useNotificationsStore } from "@/shared/stores"
 
 type Props = {
 	children: ReactNode
@@ -10,11 +11,14 @@ type MessagesContextType = {
 	messagesContainerRef: React.MutableRefObject<HTMLDivElement | null>
 
 	messages: Message[]
-	setMessagesHandler: (data: Message | Message[]) => void
+	setMessagesHandler: (readData: Message | Message[], unreadData: Message[]) => void
+	newMessagesCount: number
+	setNewMessagesCount: Dispatch<React.SetStateAction<number>>
 
 	setIsNewMyMessage: Dispatch<React.SetStateAction<boolean>>
 	isNewMyMessage: boolean
 
+	hasNewMessages: boolean
 	newMessages: Message[]
 	setNewMessagesHandler: (data: Message) => void
 
@@ -29,6 +33,8 @@ const MessagesContext = createContext<MessagesContextType | undefined>(undefined
 
 export const MessagesProvider = ({ children }: Props) => {
 	const [ messages, setMessages ] = useState<Message[]>([])
+	const [ newMessagesCount, setNewMessagesCount ] = useState(0)
+	const [ hasNewMessages, setHasNewMessages ] = useState(false)
 
 	const [ isNewMyMessage, setIsNewMyMessage ] = useState(false)
 	const [ newMessages, setNewMessages ] = useState<Message[]>([])
@@ -73,17 +79,26 @@ export const MessagesProvider = ({ children }: Props) => {
 		}
 	}, [ newMessages ])
 
-	const setMessagesHandler = (data: Message | Message[]) => {
+	const setMessagesHandler = (readData: Message | Message[], unreadData: Message[]) => {
 		setMessages((prev) => {
-			const newMessages = Array.isArray(data) ? data : [ data ];
+			const newMessages = Array.isArray(readData) ? readData : [ readData ];
 
-			const uniqueMessages = newMessages.filter(
+			const uniqueReadMessages = newMessages.filter(
 				(message) => !prev.some((prevMessage) => prevMessage.id === message.id)
 			);
 
-			return [ ...uniqueMessages, ...prev ];
+			const uniqueUnreadMessages = unreadData.filter(
+				(message) => !prev.some((prevMessage) => prevMessage.id === message.id)
+			);
+
+			if (unreadData) {
+				setHasNewMessages(true)
+			}
+
+			return [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...prev ];
 		});
-	}
+	};
+
 
 	const setNewMessagesHandler = (data: Message) => {
 		setMessages((prev) => [ ...prev, data ]);
@@ -104,34 +119,36 @@ export const MessagesProvider = ({ children }: Props) => {
 	}
 
 	const scrollTFistNewMessageHandle = () => {
-		const element = document.getElementById("new_message_label");
+		const newMessageLabel = document.getElementById("new_message_label");
 		const container = messagesContainerRef.current;
 
 		if (newMessages?.length && container) {
-			if (element) {
-				const elementTop = element.getBoundingClientRect().top;
+			if (newMessageLabel) {
+				const newMessageLabelTop = newMessageLabel.getBoundingClientRect().top;
 				const containerTop = container.getBoundingClientRect().top;
+				const containerBottom = container.getBoundingClientRect().bottom;
+				const newMessageLabelBottom = newMessageLabel.getBoundingClientRect().bottom;
 
-				// If the element is above the container
-				if (elementTop < containerTop) {
-					container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+				if (newMessageLabelTop < containerTop || newMessageLabelBottom > containerBottom) {
+					newMessageLabel.scrollIntoView({ behavior: "smooth", block: "start" });
 				} else {
-					element.scrollIntoView({ behavior: "smooth", block: "start" });
-					setIsScrollButtonVisible(false)
+					container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
 				}
 			}
 		} else {
 			if (messagesContainerRef.current) {
-				messagesContainerRef.current.scrollTo(0, 0)
+				messagesContainerRef.current.scrollTo(0, 0);
 			}
 		}
-	}
+	};
 
 	const values = {
 		messagesContainerRef,
 
 		messages,
 		setMessagesHandler,
+		newMessagesCount,
+		setNewMessagesCount,
 
 		setIsNewMyMessage,
 		isNewMyMessage,
@@ -139,6 +156,7 @@ export const MessagesProvider = ({ children }: Props) => {
 		setNewMessagesHandler,
 		newMessages,
 
+		hasNewMessages,
 		newMessageId,
 
 		isScrollButtonVisible,
@@ -153,12 +171,25 @@ export const MessagesProvider = ({ children }: Props) => {
 	)
 }
 
-export const useMessagesContext = () => {
+/**
+ * Hook for getting messages context
+ * @param chatId param for initializing messages
+ */
+export const useMessagesContext = (chatId?: number | null | undefined) => {
 	const context = useContext(MessagesContext);
 
 	if (!context) {
 		throw new Error("useMessagesContext must be used within a MessagesProvider")
 	}
+
+	const { chat } = useNotificationsStore();
+
+	useEffect(() => {
+		if (chatId) {
+			const chatItem = chat.chatItems.find((item) => item.id === chatId);
+			context.setNewMessagesCount(chatItem?.total || 0);
+		}
+	}, [ chatId, chat.chatItems ]);
 
 	return context
 }

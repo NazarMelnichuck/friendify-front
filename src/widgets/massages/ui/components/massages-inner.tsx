@@ -1,5 +1,5 @@
-import { FC, Fragment, useEffect, useRef } from "react"
-import { Message } from "@/widgets/massages/api/use-get-messages-api"
+import { FC, Fragment, useEffect, useLayoutEffect, useRef } from "react"
+import { Message } from "@/widgets/massages/api/use-get-read-messages-api"
 import { compareMessageDate } from "@/widgets/massages/model/compare-message-date"
 import { MessageItem, MessageItemSkeleton } from "@/entities/massage-item"
 import { IntersectionPagination } from "@/feature/intersection-pagination"
@@ -11,6 +11,7 @@ import { useNotificationsStore } from "@/shared/stores"
 type Props = {
 	messages: Message[]
 	meta: Meta
+	chatId: number
 	isFetching: boolean
 	onLoadMore: () => void
 }
@@ -18,6 +19,7 @@ type Props = {
 export const MassagesInner: FC<Props> = ({
 	messages,
 	meta,
+	chatId,
 	isFetching,
 	onLoadMore
 }) => {
@@ -32,11 +34,14 @@ export const MassagesInner: FC<Props> = ({
 		setIsNewMyMessage,
 		newMessageId,
 		containerScrollPos,
-		messagesContainerRef
+		messagesContainerRef,
+		hasNewMessages
 	} = useMessagesContext()
 
 	const { chat } = useNotificationsStore();
 	const observerRef = useRef<IntersectionObserver | null>(null);
+
+	const newMessageLabelRef = useRef<HTMLDivElement | null>(null)
 
 	useEffect(() => {
 		if (isNewMyMessage) {
@@ -65,9 +70,15 @@ export const MassagesInner: FC<Props> = ({
 		return () => observerRef.current?.disconnect();
 	}, [ chat.decrementNewMessage ]);
 
+	useLayoutEffect(() => {
+		if (newMessageLabelRef.current) {
+			newMessageLabelRef.current.scrollIntoView({ behavior: "auto", block: "center" });
+		}
+	}, [ hasNewMessages ]);
 
 	const items = messages.map((item, index) => {
 		const date = compareMessageDate(messages[index - 1], item)
+		const isNewMessage = messages.findIndex((message) => message.read_status === "unread") === index
 
 		return (
 			<Fragment key={ item.id }>
@@ -76,16 +87,19 @@ export const MassagesInner: FC<Props> = ({
 						{ date }
 					</span>
 				) }
-				{ newMessageId === item.id && containerScrollPos > 0 && (
+				{ isNewMessage && containerScrollPos >= 0 && (
 					<span
 						className="top-0 my-2 w-full py-1 px-4 rounded-2xl text-center bg-green-300 text-[14px] dark:bg-blue-100 scroll-mt-[50px]"
 						id="new_message_label"
+						ref={ newMessageLabelRef }
 					>
 						New messages
 					</span>
 				) }
 				<MessageItem
-					ref={ (el) => el && observerRef.current?.observe(el) }
+					ref={ (el) => {
+						if (el) observerRef.current?.observe(el);
+					} }
 					data={ item }
 				/>
 			</Fragment>

@@ -51,7 +51,11 @@ export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set, get)
 					chatItem.messageIds = chatItem.messageIds.filter((id) => id !== messageId);
 
 					if (chatItem.total > 0) {
-						// chatItem.total -= 1;
+						chatItem.total -= 1;
+					}
+
+					if (chatItem.total === 0) {
+						state.chat.chatItems = state.chat.chatItems.filter((item) => item.id !== chatItem.id);
 						state.chat.total -= 1;
 					}
 				}

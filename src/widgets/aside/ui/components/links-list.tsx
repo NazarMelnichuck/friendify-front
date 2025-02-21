@@ -17,7 +17,9 @@ export const LinksList: FC<Props> = () => {
 
 	const checkHasIndicator = (href: string) => {
 		if (href === "/messages") {
-			return true
+			if (chat.total > 0) {
+				return true
+			}
 		}
 
 		return false

@@ -17,23 +17,50 @@ export const IntersectionPagination: FC<Props> = ({
 	isFetching,
 	onLoadMore
 }) => {
-	const { ref, entry } = useIntersection({
-		root: containerRef.current,
-		threshold: 0.1,
-		rootMargin: `${ rootMargin }px`
-	})
+	// const { ref, entry } = useIntersection({
+	// 	root: containerRef.current,
+	// 	threshold: 0.1,
+	// 	rootMargin: `${ rootMargin }px`
+	// })
+	//
+	// useEffect(() => {
+	// 	if (containerRef.current && paginationMeta) {
+	// 		containerRef.current.style.position = "relative"
+	// 	}
+	// }, [ containerRef ])
+	//
+	// useEffect(() => {
+	// 	if (entry?.isIntersecting && paginationMeta && paginationMeta?.current_page < paginationMeta?.last_page && !isFetching) {
+	// 		onLoadMore(Number(paginationMeta?.current_page + 1))
+	// 	}
+	// }, [ entry?.isIntersecting ])
+	//
+	// return paginationMeta && <div ref={ ref }></div>
 
 	useEffect(() => {
-		if (containerRef.current && paginationMeta) {
-			containerRef.current.style.position = "relative"
-		}
-	}, [ containerRef ])
+		const container = containerRef.current;
 
-	useEffect(() => {
-		if (entry?.isIntersecting && paginationMeta && paginationMeta?.current_page < paginationMeta?.last_page && !isFetching) {
-			onLoadMore(Number(paginationMeta?.current_page + 1))
-		}
-	}, [ entry?.isIntersecting ])
+		const handleScroll = () => {
+			if (container && paginationMeta) {
+				const { scrollTop, scrollHeight, clientHeight } = container;
 
-	return paginationMeta && <div ref={ ref }></div>
+				if (scrollHeight - Math.abs(scrollTop) === clientHeight) {
+					onLoadMore(Number(paginationMeta?.current_page + 1))
+				}
+			}
+		};
+
+		if (container) {
+			container.addEventListener("scroll", handleScroll);
+		}
+
+		// Очистка при демонтажі
+		return () => {
+			if (container) {
+				container.removeEventListener("scroll", handleScroll);
+			}
+		};
+	}, [ containerRef, onLoadMore ]);
+
+	return null
 }

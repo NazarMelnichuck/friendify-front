@@ -11,10 +11,6 @@
 @import "typography";
 @import "mantine/index";
 
-* {
-	scroll-behavior: smooth;
-}
-
 body {
 	background-color: theme("colors.blue-50");
 	min-width: 320px;

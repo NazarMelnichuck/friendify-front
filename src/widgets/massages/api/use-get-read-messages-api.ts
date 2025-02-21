@@ -7,6 +7,8 @@ export type Message = {
 	user: User
 	chat_id: number
 	content: string
+	read_status: "read" | "unread"
+	is_read: boolean
 	created_at: string
 	updated_at: string
 }
@@ -18,12 +20,14 @@ type GetMessagesRes = {
 	meta: Meta
 }
 
-export const useGetMessagesApi = (username: string, page: number) => {
+export const useGetReadMessagesApi = (username: string, page: number) => {
 	return useQuery<GetMessagesRes>({
-		queryKey: [ "messages", username, page ],
+		queryKey: [ "read_messages", username, page ],
 		queryFn: async () => {
-			return await $axios.get(`chats/${username}/messages`, {
-				params: { page },
+			return await $axios.get(`chats/${username}/messages/read`, {
+				params: {
+					page,
+				},
 			})
 		},
 		keepPreviousData: true,
