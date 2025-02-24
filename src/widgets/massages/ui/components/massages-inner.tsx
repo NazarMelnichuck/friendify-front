@@ -7,6 +7,7 @@ import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { useSkeleton } from "@/shared/ui/skeleton"
 import { Message, MessageReadStatus } from "@/widgets/massages/model/types"
 import { useScrollMessages } from "@/widgets/massages/model/use-scroll-messages"
+import { useUserStore } from "@/shared"
 
 type Props = {
 	messages: Message[]
@@ -37,11 +38,13 @@ export const MassagesInner: FC<Props> = ({
 		messagesContainerRef,
 	} = useMessagesContext()
 
+	const { user } = useUserStore()
+
 	const { newMessageLabelRef, messageItemRef } = useScrollMessages()
 
 	const items = messages.map((item, index) => {
 		const date = compareMessageDate(messages[index - 1], item)
-		const isNewMessage = messages.findIndex((message) => message.read_status === MessageReadStatus.UNREAD) === index
+		const isNewMessage = messages.findIndex((message) => message.read_status === MessageReadStatus.UNREAD && message.user.id !== user.id) === index
 
 		return (
 			<Fragment key={ item.id }>
