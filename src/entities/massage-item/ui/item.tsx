@@ -5,14 +5,15 @@ import { cn } from "@/shared/lib/utils"
 
 import { useUserStore } from "@/shared"
 
-import { Message } from "@/widgets/massages/api/use-get-read-messages-api"
 import { clsx } from "clsx"
+import { Message } from "@/widgets/massages/model/types"
+import { Check, CheckCheck } from "lucide-react"
 
 type Props = {
 	data: Message
 }
 
-export const Item = forwardRef<HTMLDivElement, Props>(({ data: { id, user, content, created_at } }, ref) => {
+export const Item = forwardRef<HTMLDivElement, Props>(({ data: { id, user, content, is_read, created_at } }, ref) => {
 	const { user: me } = useUserStore()
 
 	const time = new Date(created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
@@ -22,6 +23,7 @@ export const Item = forwardRef<HTMLDivElement, Props>(({ data: { id, user, conte
 			ref={ ref }
 			className="flex flex-col gap-5"
 			data-id={ id }
+			data-is-read={ is_read }
 		>
 			<div
 				className={ cn("flex items-center gap-3", {
@@ -38,12 +40,13 @@ export const Item = forwardRef<HTMLDivElement, Props>(({ data: { id, user, conte
 				>
 					<span className="">{ content }</span>
 					<span
-						className={ clsx("text-[12px]", {
+						className={ clsx("inline-flex justify-between items-end gap-5 text-[12px]", {
 							"text-gray-600 self-end": me.id === user.id,
 							"text-gray-500": me.id !== user.id,
 						}) }
 					>
 						{ time }
+						{ !is_read ? <Check className="opacity-60" /> : <CheckCheck /> }
 					</span>
 				</div>
 			</div>

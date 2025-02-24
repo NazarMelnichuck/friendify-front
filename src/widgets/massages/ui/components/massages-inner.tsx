@@ -2,7 +2,7 @@ import { FC, Fragment } from "react"
 import { compareMessageDate } from "@/widgets/massages/lib/compare-message-date"
 import { MessageItem, MessageItemSkeleton } from "@/entities/massage-item"
 import { IntersectionPagination } from "@/feature/intersection-pagination"
-import { Meta } from "../../../../../global"
+import { Meta, User } from "../../../../../global"
 import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { useSkeleton } from "@/shared/ui/skeleton"
 import { Message, MessageReadStatus } from "@/widgets/massages/model/types"
@@ -11,6 +11,7 @@ import { useUserStore } from "@/shared"
 
 type Props = {
 	messages: Message[]
+	friend: User
 	readMeta: Meta
 	unreadMeta: Meta
 	chatId: number
@@ -21,6 +22,7 @@ type Props = {
 
 export const MassagesInner: FC<Props> = ({
 	messages,
+	friend,
 	readMeta,
 	unreadMeta,
 	isFetching,
@@ -40,7 +42,7 @@ export const MassagesInner: FC<Props> = ({
 
 	const { user } = useUserStore()
 
-	const { newMessageLabelRef, messageItemRef } = useScrollMessages()
+	const { newMessageLabelRef, messageItemRef } = useScrollMessages(friend.username)
 
 	const items = messages.map((item, index) => {
 		const date = compareMessageDate(messages[index - 1], item)

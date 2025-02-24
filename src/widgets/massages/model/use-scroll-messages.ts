@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useRef } from "react"
 import { useNotificationsStore } from "@/shared/stores"
 import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
-export const useScrollMessages = () => {
+import { useUpdateMessageStatusApi } from "@/widgets/massages/api/use-update-message-status-api"
+
+export const useScrollMessages = (friendName: string) => {
 	const {
 		isNewMyMessage,
 		setIsNewMyMessage,
@@ -14,6 +16,9 @@ export const useScrollMessages = () => {
 	const newMessageLabelRef = useRef<HTMLDivElement | null>(null)
 	const messageItemRef = useRef<IntersectionObserver | null>(null);
 
+	const { mutate } = useUpdateMessageStatusApi()
+	const observedMessages = new Set<number>();
+
 	useEffect(() => {
 		if (isNewMyMessage) {
 			messagesContainerRef.current?.scrollTo({
@@ -25,21 +30,35 @@ export const useScrollMessages = () => {
 	}, [ isNewMyMessage ])
 
 	useEffect(() => {
-		messageItemRef.current = new IntersectionObserver(
+		const observer = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
 					if (entry.isIntersecting) {
 						const messageId = Number(entry.target.getAttribute("data-id"));
+
+						if (observedMessages.has(messageId)) return;
+
+						const isRead = entry.target.getAttribute("data-is-read");
+
+						if (isRead === "true") return;
+
+						observedMessages.add(messageId);
+
+						mutate({ username: friendName, messageId });
+
 						chat.decrementNewMessage(messageId);
-						messageItemRef.current?.unobserve(entry.target);
+
+						observer.unobserve(entry.target);
 					}
 				});
 			},
 			{ threshold: 1.0 }
 		);
 
-		return () => messageItemRef.current?.disconnect();
-	}, [ chat.decrementNewMessage ]);
+		messageItemRef.current = observer;
+
+		return () => observer.disconnect();
+	}, []);
 
 	useLayoutEffect(() => {
 		if (newMessageLabelRef.current) {

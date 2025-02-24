@@ -65,6 +65,7 @@ export const Messages: FC = () => {
 				{ messages && readData.chat_id ? (
 					<MassagesInner
 						messages={ messages }
+						friend={ readData.friend }
 						readMeta={ readData.meta }
 						unreadMeta={ unreadData.meta }
 						chatId={ readData.chat_id }
