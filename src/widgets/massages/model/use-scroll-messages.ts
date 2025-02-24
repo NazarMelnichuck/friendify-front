@@ -39,12 +39,15 @@ export const useScrollMessages = (friendName: string) => {
 						if (observedMessages.has(messageId)) return;
 
 						const isRead = entry.target.getAttribute("data-is-read");
+						const isOwner = entry.target.getAttribute("data-is-owner");
 
 						if (isRead === "true") return;
 
 						observedMessages.add(messageId);
 
-						mutate({ username: friendName, messageId });
+						if (isOwner === "false") {
+							mutate({ username: friendName, messageId });
+						}
 
 						chat.decrementNewMessage(messageId);
 

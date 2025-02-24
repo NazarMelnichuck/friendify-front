@@ -24,6 +24,7 @@ export const Item = forwardRef<HTMLDivElement, Props>(({ data: { id, user, conte
 			className="flex flex-col gap-5"
 			data-id={ id }
 			data-is-read={ is_read }
+			data-is-owner={ me.id === user.id }
 		>
 			<div
 				className={ cn("flex items-center gap-3", {
@@ -46,7 +47,9 @@ export const Item = forwardRef<HTMLDivElement, Props>(({ data: { id, user, conte
 						}) }
 					>
 						{ time }
-						{ !is_read ? <Check className="opacity-60" /> : <CheckCheck /> }
+						{ me.id === user.id && (
+							!is_read ? <Check className="opacity-60" /> : <CheckCheck />
+						) }
 					</span>
 				</div>
 			</div>
