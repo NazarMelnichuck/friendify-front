@@ -10,17 +10,21 @@ import { useScrollMessages } from "@/widgets/massages/model/use-scroll-messages"
 
 type Props = {
 	messages: Message[]
-	meta: Meta
+	readMeta: Meta
+	unreadMeta: Meta
 	chatId: number
 	isFetching: boolean
-	onLoadMore: () => void
+	onLoadTopMore: (page: number) => void
+	onLoadBottomMore: (page: number) => void
 }
 
 export const MassagesInner: FC<Props> = ({
 	messages,
-	meta,
+	readMeta,
+	unreadMeta,
 	isFetching,
-	onLoadMore
+	onLoadTopMore,
+	onLoadBottomMore
 }) => {
 	const skeletons = useSkeleton({
 		component: <MessageItemSkeleton />,
@@ -72,14 +76,23 @@ export const MassagesInner: FC<Props> = ({
 		>
 			<div className="flex flex-col gap-2">
 				<IntersectionPagination
-					paginationMeta={ meta }
+					paginationMeta={ readMeta }
 					containerRef={ messagesContainerRef }
+					scrollDirection="top"
 					rootMargin={ 1000 }
 					isFetching={ isFetching }
-					onLoadMore={ onLoadMore }
+					onLoadTopMore={ onLoadTopMore }
 				/>
 				{ skeletons }
 				{ items }
+				<IntersectionPagination
+					paginationMeta={ unreadMeta }
+					containerRef={ messagesContainerRef }
+					scrollDirection="bottom"
+					rootMargin={ 1000 }
+					isFetching={ isFetching }
+					onLoadBottomMore={ onLoadBottomMore }
+				/>
 			</div>
 		</div>
 	)

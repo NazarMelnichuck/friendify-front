@@ -14,19 +14,20 @@ import { ScrollButton } from "@/widgets/massages/ui/components/scroll-button"
 import { useGetUnreadMessagesApi } from "@/widgets/massages/api/use-get-unread-messages-api"
 
 export const Messages: FC = () => {
-	const [ page, setPage ] = useState(1)
+	const [ pageRead, setPageRead ] = useState(1)
+	const [ pageUnread, setPageUnread ] = useState(1)
 
 	const { username } = useParams<{ username: string }>()
 
 	const {
 		data: readData,
 		isFetching: isReadFetching
-	} = useGetReadMessagesApi(username, page )
+	} = useGetReadMessagesApi(username, pageRead )
 
 	const {
 		data: unreadData,
 		isFetching: isUnreadFetching
-	} = useGetUnreadMessagesApi(username, page )
+	} = useGetUnreadMessagesApi(username, pageUnread )
 
 	const newMessage = useGetMessageWs({ chatId: readData?.chat_id })
 
@@ -50,7 +51,7 @@ export const Messages: FC = () => {
 		}
 	}, [ newMessage ]);
 
-	if (!readData) {
+	if (!readData || !unreadData) {
 		return null
 	}
 
@@ -64,10 +65,12 @@ export const Messages: FC = () => {
 				{ messages && readData.chat_id ? (
 					<MassagesInner
 						messages={ messages }
-						meta={ readData.meta }
+						readMeta={ readData.meta }
+						unreadMeta={ unreadData.meta }
 						chatId={ readData.chat_id }
 						isFetching={ isReadFetching }
-						onLoadMore={ () => setPage((prev) => prev + 1) }
+						onLoadTopMore={ setPageRead }
+						onLoadBottomMore={ setPageUnread }
 					/>
 				) : (
 					<p>Chat not found</p>

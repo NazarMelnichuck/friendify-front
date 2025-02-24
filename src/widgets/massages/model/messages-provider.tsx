@@ -95,10 +95,15 @@ export const MessagesProvider = ({ children }: Props) => {
 				setHasNewMessages(true)
 			}
 
-			return [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...prev ];
+			if (uniqueReadMessages.length) {
+				return [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...prev ];
+			} else if (uniqueUnreadMessages.length) {
+				return [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ];
+			} else {
+				return [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ];
+			}
 		});
 	};
-
 
 	const setNewMessagesHandler = (data: Message) => {
 		setMessages((prev) => [ ...prev, data ]);
