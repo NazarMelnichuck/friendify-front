@@ -11,7 +11,6 @@ import { TypingMessage } from "@/feature/typing-message"
 import { MessagesHeader } from "@/widgets/massages/ui/components/messages-header"
 import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { ScrollButton } from "@/widgets/massages/ui/components/scroll-button"
-import { useNotificationsStore } from "@/shared/stores"
 import { useGetUnreadMessagesApi } from "@/widgets/massages/api/use-get-unread-messages-api"
 
 export const Messages: FC = () => {
@@ -62,7 +61,7 @@ export const Messages: FC = () => {
 				username={ readData.friend.username }
 			/>
 			<div className="flex flex-col h-full min-h-0 relative">
-				{ messages && (
+				{ messages && readData.chat_id ? (
 					<MassagesInner
 						messages={ messages }
 						meta={ readData.meta }
@@ -70,6 +69,8 @@ export const Messages: FC = () => {
 						isFetching={ isReadFetching }
 						onLoadMore={ () => setPage((prev) => prev + 1) }
 					/>
+				) : (
+					<p>Chat not found</p>
 				) }
 				<TypingMessage
 					chatId={ readData.chat_id }

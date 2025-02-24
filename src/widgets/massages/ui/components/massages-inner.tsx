@@ -1,12 +1,12 @@
-import { FC, Fragment, useEffect, useLayoutEffect, useRef } from "react"
-import { Message } from "@/widgets/massages/api/use-get-read-messages-api"
-import { compareMessageDate } from "@/widgets/massages/model/compare-message-date"
+import { FC, Fragment } from "react"
+import { compareMessageDate } from "@/widgets/massages/lib/compare-message-date"
 import { MessageItem, MessageItemSkeleton } from "@/entities/massage-item"
 import { IntersectionPagination } from "@/feature/intersection-pagination"
 import { Meta } from "../../../../../global"
 import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { useSkeleton } from "@/shared/ui/skeleton"
-import { useNotificationsStore } from "@/shared/stores"
+import { Message, MessageReadStatus } from "@/widgets/massages/model/types"
+import { useScrollMessages } from "@/widgets/massages/model/use-scroll-messages"
 
 type Props = {
 	messages: Message[]
@@ -19,7 +19,6 @@ type Props = {
 export const MassagesInner: FC<Props> = ({
 	messages,
 	meta,
-	chatId,
 	isFetching,
 	onLoadMore
 }) => {
@@ -30,55 +29,15 @@ export const MassagesInner: FC<Props> = ({
 	})
 
 	const {
-		isNewMyMessage,
-		setIsNewMyMessage,
-		newMessageId,
 		containerScrollPos,
 		messagesContainerRef,
-		hasNewMessages
 	} = useMessagesContext()
 
-	const { chat } = useNotificationsStore();
-	const observerRef = useRef<IntersectionObserver | null>(null);
-
-	const newMessageLabelRef = useRef<HTMLDivElement | null>(null)
-
-	useEffect(() => {
-		if (isNewMyMessage) {
-			messagesContainerRef.current?.scrollTo({
-				top: 0,
-				behavior: "instant"
-			})
-			setIsNewMyMessage?.(false)
-		}
-	}, [ isNewMyMessage ])
-
-	useEffect(() => {
-		observerRef.current = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						const messageId = Number(entry.target.getAttribute("data-id"));
-						chat.decrementNewMessage(messageId);
-						observerRef.current?.unobserve(entry.target);
-					}
-				});
-			},
-			{ threshold: 1.0 }
-		);
-
-		return () => observerRef.current?.disconnect();
-	}, [ chat.decrementNewMessage ]);
-
-	useLayoutEffect(() => {
-		if (newMessageLabelRef.current) {
-			newMessageLabelRef.current.scrollIntoView({ behavior: "auto", block: "center" });
-		}
-	}, [ hasNewMessages ]);
+	const { newMessageLabelRef, messageItemRef } = useScrollMessages()
 
 	const items = messages.map((item, index) => {
 		const date = compareMessageDate(messages[index - 1], item)
-		const isNewMessage = messages.findIndex((message) => message.read_status === "unread") === index
+		const isNewMessage = messages.findIndex((message) => message.read_status === MessageReadStatus.UNREAD) === index
 
 		return (
 			<Fragment key={ item.id }>
@@ -98,7 +57,7 @@ export const MassagesInner: FC<Props> = ({
 				) }
 				<MessageItem
 					ref={ (el) => {
-						if (el) observerRef.current?.observe(el);
+						if (el) messageItemRef.current?.observe(el);
 					} }
 					data={ item }
 				/>

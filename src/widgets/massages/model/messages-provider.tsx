@@ -1,7 +1,7 @@
 import React, { createContext, Dispatch, ReactNode, useContext, useEffect, useRef, useState } from "react"
-import { Message } from "@/widgets/massages/api/use-get-read-messages-api"
 import { useUserStore } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
+import { Message } from "@/widgets/massages/model/types"
 
 type Props = {
 	children: ReactNode
