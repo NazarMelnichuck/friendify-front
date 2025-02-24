@@ -2,6 +2,7 @@ import React, { createContext, Dispatch, ReactNode, useContext, useEffect, useRe
 import { useUserStore } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
 import { Message } from "@/widgets/massages/model/types"
+import { useMessageStatusWs } from "@/widgets/massages/api/use-message-status-ws"
 
 type Props = {
 	children: ReactNode
@@ -9,6 +10,9 @@ type Props = {
 
 type MessagesContextType = {
 	messagesContainerRef: React.MutableRefObject<HTMLDivElement | null>
+
+	setChatId: Dispatch<React.SetStateAction<number | null>>
+	chatId: number | null
 
 	messages: Message[]
 	setMessagesHandler: (readData: Message | Message[], unreadData: Message[]) => void
@@ -32,6 +36,8 @@ type MessagesContextType = {
 const MessagesContext = createContext<MessagesContextType | undefined>(undefined);
 
 export const MessagesProvider = ({ children }: Props) => {
+	const [ chatId, setChatId ] = useState<number | null>(null)
+
 	const [ messages, setMessages ] = useState<Message[]>([])
 	const [ newMessagesCount, setNewMessagesCount ] = useState(0)
 	const [ hasNewMessages, setHasNewMessages ] = useState(false)
@@ -46,6 +52,8 @@ export const MessagesProvider = ({ children }: Props) => {
 	const [ containerScrollPos, setContainerScrollPos ] = useState(0)
 
 	const messagesContainerRef = useRef<HTMLDivElement | null>(null)
+
+	useMessageStatusWs({ chatId })
 
 	const { user: userMe } = useUserStore()
 
@@ -150,6 +158,9 @@ export const MessagesProvider = ({ children }: Props) => {
 	const values = {
 		messagesContainerRef,
 
+		setChatId,
+		chatId,
+
 		messages,
 		setMessagesHandler,
 		newMessagesCount,
@@ -191,6 +202,7 @@ export const useMessagesContext = (chatId?: number | null | undefined) => {
 
 	useEffect(() => {
 		if (chatId) {
+			context.setChatId(chatId);
 			const chatItem = chat.chatItems.find((item) => item.id === chatId);
 			context.setNewMessagesCount(chatItem?.total || 0);
 		}
