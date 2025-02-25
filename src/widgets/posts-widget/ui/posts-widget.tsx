@@ -8,7 +8,6 @@ import { useGetPostsApi } from "@/widgets/posts-widget/api/use-get-posts-api"
 import { EmptyMessage } from "@/shared"
 import { CustomPagination } from "@/shared/ui/pagination/ui/pagination"
 import { useSkeleton } from "@/shared/ui/skeleton"
-import { useNotificationsStore } from "@/shared/stores"
 
 type Props = {
 	userId?: number
@@ -19,8 +18,6 @@ export const PostsWidget: FC<Props> = ({ userId, isMyProfile = false }) => {
 	const [ page, setPage ] = useState(1)
 	const { data, isLoading } = useGetPostsApi(page, userId, isMyProfile)
 
-	const { chat } = useNotificationsStore()
-
 	const skeleton = useSkeleton({
 		component: <PostItemSkeleton />,
 		isLoading: isLoading,
@@ -29,8 +26,6 @@ export const PostsWidget: FC<Props> = ({ userId, isMyProfile = false }) => {
 
 	return (
 		<div className="flex flex-col gap-5">
-			<span>Total new chat: { chat.total }</span>
-			<span>Total new messages on first chat: { chat.chatItems[0]?.total }</span>
 			<CreatePostModal />
 			<div className="flex flex-col gap-5 h-full">
 				{ skeleton }
