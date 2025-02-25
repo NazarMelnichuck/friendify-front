@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { useEcho } from "@/shared/lib/useEcho"
 import { MessageReadStatus } from "@/widgets/massages/model/types"
 
@@ -13,13 +13,16 @@ type WsResponse = {
 }
 
 export const useMessageStatusWs = ({ chatId }: Params) => {
+	const [ newMessageStatus, setNewMessageStatus ] = useState<WsResponse | null>(null)
 	const echo = useEcho()
 
 	useEffect(() => {
 		if (echo && chatId) {
 			echo.private(`chat.${chatId}`).listen("UpdateMessageStatusEvent", (data: WsResponse) => {
-				console.log(data)
+				setNewMessageStatus(data)
 			})
 		}
 	}, [ echo, chatId ])
+
+	return newMessageStatus
 }

@@ -53,7 +53,7 @@ export const MessagesProvider = ({ children }: Props) => {
 
 	const messagesContainerRef = useRef<HTMLDivElement | null>(null)
 
-	useMessageStatusWs({ chatId })
+	const newMessageStatus = useMessageStatusWs({ chatId })
 
 	const { user: userMe } = useUserStore()
 
@@ -86,6 +86,20 @@ export const MessagesProvider = ({ children }: Props) => {
 			}
 		}
 	}, [ newMessages ])
+
+	useEffect(() => {
+		if (newMessageStatus) {
+			const { message_id, read_status, is_read } = newMessageStatus;
+
+			setMessages((prevMessages) =>
+				prevMessages.map((message) =>
+					message.id === message_id
+						? { ...message, read_status, is_read }
+						: message
+				)
+			);
+		}
+	}, [ newMessageStatus ]);
 
 	const setMessagesHandler = (readData: Message | Message[], unreadData: Message[]) => {
 		setMessages((prev) => {
