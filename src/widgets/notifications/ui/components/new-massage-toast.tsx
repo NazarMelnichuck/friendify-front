@@ -8,7 +8,7 @@ type Props = {
 	onClick?: (e: React.MouseEvent) => void
 } & MassageNotificationsProps
 
-export const NewMassageToast: FC<Props> = ({ massage_id, type, id, friend, content, chat_id, onClick }) => {
+export const NewMassageToast: FC<Props> = ({ type, id, friend, content, chat_id, onClick }) => {
 	return (
 		<Link
 			href={ `/messages/${friend.username}` }

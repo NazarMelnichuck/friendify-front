@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useEcho } from "@/shared/lib/useEcho"
-import { Message } from "@/widgets/massages/api/use-get-read-messages-api"
+import { Message } from "@/widgets/massages/model/types"
 
 type Params = {
 	chatId: number | null | undefined
