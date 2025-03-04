@@ -1,7 +1,7 @@
-import React, { createContext, Dispatch, ReactNode, useContext, useEffect, useRef, useState } from "react"
+import React, { createContext, Dispatch, ReactNode, useContext, useEffect, useMemo, useRef, useState } from "react"
 import { useUserStore } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
-import { Message } from "@/widgets/massages/model/types"
+import { Message, MessageReadStatus } from "@/widgets/massages/model/types"
 import { useMessageStatusWs } from "@/widgets/massages/api/use-message-status-ws"
 
 type Props = {
@@ -24,6 +24,7 @@ type MessagesContextType = {
 
 	hasNewMessages: boolean
 	newMessages: Message[]
+	firstUnreadIndex: number | null
 	setNewMessagesHandler: (data: Message) => void
 
 	newMessageId: number | null
@@ -43,6 +44,7 @@ export const MessagesProvider = ({ children }: Props) => {
 	const [ hasNewMessages, setHasNewMessages ] = useState(false)
 
 	const [ isNewMyMessage, setIsNewMyMessage ] = useState(false)
+	const [ firstUnreadIndex, setFirstUnreadIndex ] = useState<number | null>(null);
 	const [ newMessages, setNewMessages ] = useState<Message[]>([])
 
 	const [ newMessageId, setNewMessageId ] = useState<number | null>(null)
@@ -89,14 +91,14 @@ export const MessagesProvider = ({ children }: Props) => {
 
 	useEffect(() => {
 		if (newMessageStatus) {
-			const { message_id, is_read } = newMessageStatus;
+			const { message_id, read_status, is_read } = newMessageStatus;
 
 			setMessages((prevMessages) =>
 				prevMessages.map((message) => {
-					if (message.user.id !== userMe.id) return message;
+					// if (message.user.id !== userMe.id) return message;
 
 					return message.id === message_id
-						? { ...message, is_read }
+						? { ...message, read_status, is_read }
 						: message;
 				})
 			);
@@ -115,16 +117,22 @@ export const MessagesProvider = ({ children }: Props) => {
 				(message) => !prev.some((prevMessage) => prevMessage.id === message.id)
 			);
 
-			if (unreadData) {
+			if (unreadData.length) {
 				setHasNewMessages(true)
 			}
 
 			if (uniqueReadMessages.length) {
-				return [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...prev ];
+				const data = [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...prev ]
+				hasNewMessagesHandler(data)
+				return data;
 			} else if (uniqueUnreadMessages.length) {
+				const data = [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ]
+				hasNewMessagesHandler(data)
 				return [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ];
 			} else {
-				return [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ];
+				const data = [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ]
+				hasNewMessagesHandler(data)
+				return data
 			}
 		});
 	};
@@ -134,6 +142,7 @@ export const MessagesProvider = ({ children }: Props) => {
 
 		if (containerScrollPos > 0) {
 			if ((data || messages.length) && userMe.id !== data.user.id) {
+				hasNewMessagesHandler([ ...messages, data ])
 				setNewMessages(prev => {
 					if (prev.length) {
 						setNewMessageId(prev[0].id)
@@ -171,7 +180,19 @@ export const MessagesProvider = ({ children }: Props) => {
 		}
 	};
 
-	const values = {
+	const hasNewMessagesHandler = (data: Message[]) => {
+		if (firstUnreadIndex === null) {
+			const index = data.findIndex(
+				(message) => message.read_status === MessageReadStatus.UNREAD && message.user.id !== userMe.id
+			);
+
+			if (index !== -1) {
+				setFirstUnreadIndex(index);
+			}
+		}
+	}
+
+	const values = useMemo(() => ({
 		messagesContainerRef,
 
 		setChatId,
@@ -187,14 +208,25 @@ export const MessagesProvider = ({ children }: Props) => {
 
 		setNewMessagesHandler,
 		newMessages,
-
+		firstUnreadIndex,
 		hasNewMessages,
 		newMessageId,
 
 		isScrollButtonVisible,
 		containerScrollPos,
 		scrollTFistNewMessageHandle
-	}
+	}), [
+		chatId,
+		messages,
+		newMessagesCount,
+		isNewMyMessage,
+		newMessages,
+		firstUnreadIndex,
+		hasNewMessages,
+		newMessageId,
+		isScrollButtonVisible,
+		containerScrollPos,
+	]);
 
 	return (
 		<MessagesContext.Provider value={ values }>

@@ -64,6 +64,7 @@ export const useScrollMessages = (friendName: string) => {
 	}, []);
 
 	useLayoutEffect(() => {
+		console.log(hasNewMessages)
 		if (newMessageLabelRef.current) {
 			newMessageLabelRef.current.scrollIntoView({ behavior: "auto", block: "center" });
 		}

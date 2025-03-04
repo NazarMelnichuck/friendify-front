@@ -5,9 +5,8 @@ import { IntersectionPagination } from "@/feature/intersection-pagination"
 import { Meta, User } from "../../../../../global"
 import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { useSkeleton } from "@/shared/ui/skeleton"
-import { Message, MessageReadStatus } from "@/widgets/massages/model/types"
+import { Message } from "@/widgets/massages/model/types"
 import { useScrollMessages } from "@/widgets/massages/model/use-scroll-messages"
-import { useUserStore } from "@/shared"
 
 type Props = {
 	messages: Message[]
@@ -36,17 +35,15 @@ export const MassagesInner: FC<Props> = ({
 	})
 
 	const {
-		containerScrollPos,
 		messagesContainerRef,
+		firstUnreadIndex
 	} = useMessagesContext()
-
-	const { user } = useUserStore()
 
 	const { newMessageLabelRef, messageItemRef } = useScrollMessages(friend.username)
 
 	const items = messages.map((item, index) => {
 		const date = compareMessageDate(messages[index - 1], item)
-		const isNewMessage = messages.findIndex((message) => message.read_status === MessageReadStatus.UNREAD && message.user.id !== user.id) === index
+		const isNewMessage = index === firstUnreadIndex;
 
 		return (
 			<Fragment key={ item.id }>
@@ -55,7 +52,7 @@ export const MassagesInner: FC<Props> = ({
 						{ date }
 					</span>
 				) }
-				{ isNewMessage && containerScrollPos >= 0 && (
+				{ isNewMessage && (
 					<span
 						className="top-0 my-2 w-full py-1 px-4 rounded-2xl text-center bg-green-300 text-[14px] dark:bg-blue-100 scroll-mt-[50px]"
 						id="new_message_label"
