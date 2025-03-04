@@ -89,14 +89,16 @@ export const MessagesProvider = ({ children }: Props) => {
 
 	useEffect(() => {
 		if (newMessageStatus) {
-			const { message_id, read_status, is_read } = newMessageStatus;
+			const { message_id, is_read } = newMessageStatus;
 
 			setMessages((prevMessages) =>
-				prevMessages.map((message) =>
-					message.id === message_id
-						? { ...message, read_status, is_read }
-						: message
-				)
+				prevMessages.map((message) => {
+					if (message.user.id !== userMe.id) return message;
+
+					return message.id === message_id
+						? { ...message, is_read }
+						: message;
+				})
 			);
 		}
 	}, [ newMessageStatus ]);
