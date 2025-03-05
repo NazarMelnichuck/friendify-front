@@ -10,12 +10,13 @@ export const $axios = axios.create({
 })
 
 $axios.interceptors.request.use((config) => {
-	const token = userSession.get()
+	if (typeof window !== "undefined") {
+		const token = userSession.get()
 
-	if (token) {
-		config.headers.set("Authorization", `Bearer ${token}`)
+		if (token) {
+			config.headers.set("Authorization", `Bearer ${token}`)
+		}
 	}
-
 	return config
 })
 

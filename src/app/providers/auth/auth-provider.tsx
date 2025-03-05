@@ -92,23 +92,23 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 		replace("/sign-in");
 	};
 
-	const renderChildren = () => {
-		// Перевірка, чи сторінка є закритою
-		const isRestrictedPage = disabledUrlsRedirect.protected.some((url) =>
-			pathname.startsWith(url)
-		);
-		
-		// Якщо не ініціалізовано, завантажується, або на закритій сторінці без авторизації
-		if (!initialized || isLoading || (isRestrictedPage && !isAuth)) {
-			return null; // Можна замінити на Spinner або індикатор завантаження
-		}
-
-		return <>{ children }</>;
-	};
+	// const renderChildren = () => {
+	// 	// Перевірка, чи сторінка є закритою
+	// 	const isRestrictedPage = disabledUrlsRedirect.protected.some((url) =>
+	// 		pathname.startsWith(url)
+	// 	);
+	//
+	// 	// Якщо не ініціалізовано, завантажується, або на закритій сторінці без авторизації
+	// 	if (!initialized || isLoading || (isRestrictedPage && !isAuth)) {
+	// 		return <div className="loading-placeholder">test</div>; // Можна замінити на Spinner або індикатор завантаження
+	// 	}
+	//
+	// 	return <>{ children }</>;
+	// };
 
 	return (
 		<AuthContext.Provider value={{ isAuth, login, logout }}>
-			{ renderChildren() }
+			{ children }
 		</AuthContext.Provider>
 	);
 }
