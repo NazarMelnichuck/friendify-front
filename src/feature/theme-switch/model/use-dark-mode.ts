@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import Cookies from "js-cookie"
 
 type Return = {
 	isDarkMode: boolean
@@ -6,29 +7,34 @@ type Return = {
 }
 
 export const useDarkMode = (): Return => {
-	const [ isDarkMode, setIsDarkMode ] = useState(() => {
-		if (typeof window !== "undefined") {
-			const storedTheme = window.localStorage.getItem("dark-mode");
-			if (storedTheme) {
-				return storedTheme === "dark";
-			}
-			return window.matchMedia("(prefers-color-scheme: dark)").matches;
-		}
-		return false;
-	});
+	const initialTheme = typeof window !== "undefined"
+		? document.documentElement.classList.contains("dark")
+		: false;
+
+	const [ isDarkMode, setIsDarkMode ] = useState(initialTheme);
 
 	useEffect(() => {
-		const root = window.document.documentElement;
-		if (isDarkMode) {
-			root.classList.add("dark");
-			window.localStorage.setItem("dark-mode", "dark");
-		} else {
-			root.classList.remove("dark");
-			window.localStorage.setItem("dark-mode", "light");
+		const theme = Cookies.get("theme");
+		if (theme) {
+			setIsDarkMode(theme === "dark");
 		}
-	}, [ isDarkMode ]);
+	}, []);
 
-	const toggleDarkMode = () => setIsDarkMode((prev) => !prev);
+	const [ hasMounted, setHasMounted ] = useState(false);
 
-	return { isDarkMode, toggleDarkMode };
+	useEffect(() => {
+		setHasMounted(true);
+	}, []);
+
+	const toggleDarkMode = () => {
+		setIsDarkMode((prev) => {
+			const newTheme = !prev;
+			Cookies.set("theme", newTheme ? "dark" : "light");
+			document.documentElement.classList.toggle("dark", newTheme);
+			document.documentElement.classList.toggle("light", !newTheme);
+			return newTheme;
+		});
+	};
+
+	return { isDarkMode, toggleDarkMode, hasMounted };
 };
