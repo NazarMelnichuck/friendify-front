@@ -8,7 +8,6 @@ export async function middleware(req: NextRequest) {
 		currentPath.startsWith("/api/") ||
 		currentPath.startsWith("/favicon.ico")
 	) {
-		console.log("middleware: skip", currentPath);
 		return NextResponse.next();
 	}
 
