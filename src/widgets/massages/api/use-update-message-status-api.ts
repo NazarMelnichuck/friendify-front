@@ -4,14 +4,14 @@ import { ErrorResponse } from "@/shared/api/types"
 
 type updateMessageStatusRequest = {
 	username: string
-	messageId: number
+	messageIds: number[]
 }
 
 export const useUpdateMessageStatusApi = () => {
 	return useMutation<string, ErrorResponse, updateMessageStatusRequest>({
-		mutationFn: async ({ username, messageId }) => {
+		mutationFn: async ({ username, messageIds }) => {
 			return await $axios.put(`chats/${username}/messages/status`, {
-				message_id: messageId,
+				message_ids: messageIds,
 			})
 		},
 	})

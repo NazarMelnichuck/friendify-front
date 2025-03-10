@@ -91,15 +91,14 @@ export const MessagesProvider = ({ children }: Props) => {
 
 	useEffect(() => {
 		if (newMessageStatus) {
-			const { message_id, read_status, is_read } = newMessageStatus;
+			const { message_ids, read_status, is_read } = newMessageStatus;
 
 			setMessages((prevMessages) =>
 				prevMessages.map((message) => {
-					// if (message.user.id !== userMe.id) return message;
-
-					return message.id === message_id
-						? { ...message, read_status, is_read }
-						: message;
+					if (message_ids.includes(message.id) || message.id <= Math.max(...message_ids)) {
+						return { ...message, read_status, is_read };
+					}
+					return message;
 				})
 			);
 		}

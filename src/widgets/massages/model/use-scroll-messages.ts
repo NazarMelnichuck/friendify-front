@@ -16,6 +16,8 @@ export const useScrollMessages = (friendName: string) => {
 	const newMessageLabelRef = useRef<HTMLDivElement | null>(null)
 	const messageItemRef = useRef<IntersectionObserver | null>(null);
 
+	let updateTimeout: NodeJS.Timeout | null = null;
+
 	const { mutate } = useUpdateMessageStatusApi()
 	const observedMessages = new Set<number>();
 
@@ -33,26 +35,37 @@ export const useScrollMessages = (friendName: string) => {
 		const observer = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						const messageId = Number(entry.target.getAttribute("data-id"));
+					if (!entry.isIntersecting) return;
 
-						if (observedMessages.has(messageId)) return;
+					const messageId = Number(entry.target.getAttribute("data-id"));
+					const isRead = entry.target.getAttribute("data-is-read") === "true";
+					const isOwner = entry.target.getAttribute("data-is-owner") === "false";
 
-						const isRead = entry.target.getAttribute("data-is-read");
-						const isOwner = entry.target.getAttribute("data-is-owner");
+					if (isRead || !isOwner || observedMessages.has(messageId)) return;
 
-						if (isRead === "true") return;
+					observedMessages.add(messageId);
 
-						observedMessages.add(messageId);
+					if (window.scrollY === 0) {
+						mutate({
+							username: friendName,
+							messageIds: Array.from(observedMessages),
+						});
 
-						if (isOwner === "false") {
-							mutate({ username: friendName, messageId });
+						observedMessages.clear();
+					} else {
+						if (!updateTimeout) {
+							updateTimeout = setTimeout(() => {
+								mutate({
+									username: friendName,
+									messageIds: Array.from(observedMessages),
+								});
+
+								observedMessages.clear();
+								updateTimeout = null;
+							}, 500);
 						}
-
-						chat.decrementNewMessage(messageId);
-
-						observer.unobserve(entry.target);
 					}
+
 				});
 			},
 			{ threshold: 1.0 }

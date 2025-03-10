@@ -73,6 +73,8 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 	useEffect(() => {
 		if (isSuccess && me) {
 			login(me.token, me.data);
+
+
 		} else if (!isLoading && !isAuth) {
 			logout();
 		}

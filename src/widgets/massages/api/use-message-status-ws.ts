@@ -8,7 +8,7 @@ type Params = {
 }
 
 type WsResponse = {
-	message_id: number
+	message_ids: number[]
 	is_read: boolean
 	read_status: MessageReadStatus
 }
@@ -21,8 +21,11 @@ export const useMessageStatusWs = ({ chatId }: Params) => {
 	useEffect(() => {
 		if (echo && chatId) {
 			echo.private(`chat.${chatId}`).listen("UpdateMessageStatusEvent", (data: WsResponse) => {
-				if (user.id === data.message_id) return
-				setNewMessageStatus(data)
+				data.message_ids.forEach((messageId) => {
+					if (user.id === messageId) return
+
+					setNewMessageStatus(data)
+				})
 			})
 		}
 	}, [ echo, chatId ])
