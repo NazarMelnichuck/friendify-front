@@ -23,16 +23,14 @@ const theme = createTheme({
 export const Index = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<QueryClientProvider client={ queryClient }>
-			<ThemeProvider>
-				<AuthProvider>
-					<MantineProvider
-						theme={ theme }
-						defaultColorScheme="light"
-					>
-						{ children }
-					</MantineProvider>
-				</AuthProvider>
-			</ThemeProvider>
+			<AuthProvider>
+				<MantineProvider
+					theme={ theme }
+					defaultColorScheme="light"
+				>
+					{ children }
+				</MantineProvider>
+			</AuthProvider>
 		</QueryClientProvider>
 	)
 }
