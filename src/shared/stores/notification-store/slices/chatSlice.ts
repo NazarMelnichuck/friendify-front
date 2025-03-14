@@ -8,26 +8,41 @@ export type ChatItem = {
 };
 
 type Chat = {
-	total: number;
+	unreadChats: number;
 	chatItems: ChatItem[];
-	newChatMessage: (chatId: number, newMessageId: number) => void;
-	decrementNewMessage: (chatId: number) => void;
+	setUnreadChats: (total: number) => void;
+	setNewChatMessage: (chatId: number, newMessageId: number) => void;
+	setChatMessages: ( params: {chatId: number, count: number, messageIds?: number[]}) => void;
+	decrementNewMessage: (chatId: number, messageId: number[]) => void;
 }
 
 export type ChatSlice = {
 	chat: Chat
 };
 
-export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set, get) => ({
+export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set) => ({
 	chat: {
-		total: 0,
+		unreadChats: 0,
 		chatItems: [],
-		newChatMessage: (chatId: number, newMessageId: number) =>
+		setUnreadChats: (total: number) => set((state) => {
+			state.chat.unreadChats = total;
+		}),
+		setChatMessages: ({ chatId, count, messageIds }) => set((state) => {
+			state.chat.chatItems = [
+				...state.chat.chatItems,
+				{
+					id: chatId,
+					total: count,
+					messageIds: messageIds ?? [],
+				},
+			];
+		}),
+		setNewChatMessage: (chatId: number, newMessageId: number) =>
 			set((state) => {
-				const existingChat = state.chat.chatItems.find((item) => item.id === chatId);
+				const notificationChatItem = state.chat.chatItems.find((item) => item.id === chatId);
 
-				if (!existingChat) {
-					state.chat.total += 1;
+				if (!notificationChatItem) {
+					state.chat.unreadChats += 1;
 					state.chat.chatItems = [
 						...state.chat.chatItems,
 						{
@@ -37,18 +52,18 @@ export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set, get)
 						},
 					];
 				} else {
-					existingChat.total += 1;
-					existingChat.messageIds = [ ...existingChat.messageIds, newMessageId ];
+					notificationChatItem.total += 1;
+					notificationChatItem.messageIds = [ ...notificationChatItem.messageIds, newMessageId ];
 				}
 			}),
-		decrementNewMessage: (messageId: number) =>
+		decrementNewMessage: (chatId: number, messageIds: number[]) =>
 			set((state) => {
-				const chatItem = state.chat.chatItems.find((item) =>
-					item.messageIds.includes(messageId)
-				);
+				const chatItem = state.chat.chatItems.find((chat) => chat.id === chatId);
 
 				if (chatItem) {
-					chatItem.messageIds = chatItem.messageIds.filter((id) => id !== messageId);
+					chatItem.messageIds = chatItem.messageIds.filter(
+						(id) => !messageIds.includes(id)
+					);
 
 					if (chatItem.total > 0) {
 						chatItem.total -= 1;
@@ -56,7 +71,7 @@ export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set, get)
 
 					if (chatItem.total === 0) {
 						state.chat.chatItems = state.chat.chatItems.filter((item) => item.id !== chatItem.id);
-						state.chat.total -= 1;
+						state.chat.unreadChats -= 1;
 					}
 				}
 			}),

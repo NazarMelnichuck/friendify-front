@@ -5,10 +5,12 @@ import { useUpdateMessageStatusApi } from "@/widgets/massages/api/use-update-mes
 
 export const useScrollMessages = (friendName: string) => {
 	const {
+		chatId,
 		isNewMyMessage,
 		setIsNewMyMessage,
 		messagesContainerRef,
-		hasNewMessages
+		hasNewMessages,
+		containerScrollPos
 	} = useMessagesContext()
 
 	const { chat } = useNotificationsStore();
@@ -32,6 +34,8 @@ export const useScrollMessages = (friendName: string) => {
 	}, [ isNewMyMessage ])
 
 	useEffect(() => {
+		if (!chatId) return;
+
 		const observer = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
@@ -44,28 +48,14 @@ export const useScrollMessages = (friendName: string) => {
 					if (isRead || !isOwner || observedMessages.has(messageId)) return;
 
 					observedMessages.add(messageId);
+					chat.decrementNewMessage(chatId as number, Array.from(observedMessages));
 
-					if (window.scrollY === 0) {
-						mutate({
-							username: friendName,
-							messageIds: Array.from(observedMessages),
-						});
-
-						observedMessages.clear();
-					} else {
-						if (!updateTimeout) {
-							updateTimeout = setTimeout(() => {
-								mutate({
-									username: friendName,
-									messageIds: Array.from(observedMessages),
-								});
-
-								observedMessages.clear();
-								updateTimeout = null;
-							}, 500);
-						}
+					if (!updateTimeout) {
+						updateTimeout = setTimeout(() => {
+							fetchUpdateMessageStatus(Array.from(observedMessages));
+							updateTimeout = null;
+						}, 500);
 					}
-
 				});
 			},
 			{ threshold: 1.0 }
@@ -74,13 +64,22 @@ export const useScrollMessages = (friendName: string) => {
 		messageItemRef.current = observer;
 
 		return () => observer.disconnect();
-	}, []);
+	}, [ chatId ]);
 
 	useLayoutEffect(() => {
 		if (newMessageLabelRef.current) {
 			newMessageLabelRef.current.scrollIntoView({ behavior: "auto", block: "center" });
 		}
 	}, [ hasNewMessages ]);
+
+	const fetchUpdateMessageStatus = (messageIds: number[]) => {
+		mutate({
+			username: friendName,
+			messageIds
+		})
+
+		observedMessages.clear();
+	}
 
 	return {
 		newMessageLabelRef,

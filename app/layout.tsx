@@ -18,7 +18,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 			data-mantine-color-scheme="light"
 			className={ themeCookie === "dark" ? "dark" : "light" }
 		>
-			<body className="antialiased">
+			<body
+				className="antialiased"
+				cz-shortcut-listen="true"
+			>
 				<Index>{ children }</Index>
 			</body>
 		</html>

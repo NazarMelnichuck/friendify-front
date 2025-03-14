@@ -185,6 +185,8 @@ export const MessagesProvider = ({ children }: Props) => {
 				(message) => message.read_status === MessageReadStatus.UNREAD && message.user.id !== userMe.id
 			);
 
+			console.log(index, data)
+
 			if (index !== -1) {
 				setFirstUnreadIndex(index);
 			}

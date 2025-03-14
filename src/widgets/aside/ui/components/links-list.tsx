@@ -1,6 +1,5 @@
 "use client"
 
-import { FC } from "react"
 import styles from "@/widgets/aside/ui/style.module.scss"
 import { NavLink, routes } from "@/shared"
 import { usePathname } from "next/navigation"
@@ -8,16 +7,14 @@ import { UserMenu } from "@/feature/user-menu"
 import { useNotificationsStore } from "@/shared/stores"
 import { Indicator } from "@mantine/core"
 
-type Props = {}
-
-export const LinksList: FC<Props> = () => {
+export const LinksList = () => {
 	const currentUrl = usePathname()
 
 	const { chat } = useNotificationsStore()
 
 	const checkHasIndicator = (href: string) => {
 		if (href === "/messages") {
-			if (chat.total > 0) {
+			if (chat.unreadChats > 0) {
 				return true
 			}
 		}
@@ -33,7 +30,7 @@ export const LinksList: FC<Props> = () => {
 			{ routes.map((route) => (
 				<li key={ route.href }>
 					<Indicator
-						label={ chat.total }
+						label={ chat.unreadChats }
 						size={ 25 }
 						withBorder
 						offset={ 5 }

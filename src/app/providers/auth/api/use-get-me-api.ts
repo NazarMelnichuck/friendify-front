@@ -4,6 +4,9 @@ import { UserFull } from "@/entities/profile-user-info/model/types"
 
 type MeResponse = {
 	data: UserFull
+	notifications: {
+		chats: number
+	}
 	token: string
 }
 

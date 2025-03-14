@@ -10,6 +10,7 @@ import { UserState } from "@/shared/stores/use-user-state"
 import { useQueryClient } from "react-query"
 import { ErrorResponse } from "@/shared/api/types"
 import { userSession } from "@/app/providers/auth/model/user-session"
+import { useNotificationsStore } from "@/shared/stores"
 
 type Props = {
 	children: ReactNode
@@ -28,6 +29,7 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 	const [ isAuth, setIsAuth ] = useState(false);
 
 	const { setUser, setToken, clearUser } = useUserStore();
+	const notifications = useNotificationsStore()
 	const { data: me, isLoading, isSuccess } = useGetMeApi();
 
 	const pathname = usePathname()
@@ -74,7 +76,7 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 		if (isSuccess && me) {
 			login(me.token, me.data);
 
-
+			notifications.chat.setUnreadChats(me.notifications.chats)
 		} else if (!isLoading && !isAuth) {
 			logout();
 		}
@@ -93,20 +95,6 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 		setIsAuth(false);
 		replace("/sign-in");
 	};
-
-	// const renderChildren = () => {
-	// 	// Перевірка, чи сторінка є закритою
-	// 	const isRestrictedPage = disabledUrlsRedirect.protected.some((url) =>
-	// 		pathname.startsWith(url)
-	// 	);
-	//
-	// 	// Якщо не ініціалізовано, завантажується, або на закритій сторінці без авторизації
-	// 	if (!initialized || isLoading || (isRestrictedPage && !isAuth)) {
-	// 		return <div className="loading-placeholder">test</div>; // Можна замінити на Spinner або індикатор завантаження
-	// 	}
-	//
-	// 	return <>{ children }</>;
-	// };
 
 	return (
 		<AuthContext.Provider value={{ isAuth, login, logout }}>

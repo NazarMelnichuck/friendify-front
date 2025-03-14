@@ -69,7 +69,7 @@ export const Messages: FC = () => {
 						readMeta={ readData.meta }
 						unreadMeta={ unreadData.meta }
 						chatId={ readData.chat_id }
-						isFetching={ isReadFetching }
+						isFetching={ isReadFetching || isUnreadFetching }
 						onLoadTopMore={ setPageRead }
 						onLoadBottomMore={ setPageUnread }
 					/>
