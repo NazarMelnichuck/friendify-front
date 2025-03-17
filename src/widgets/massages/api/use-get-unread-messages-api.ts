@@ -15,6 +15,15 @@ export const useGetUnreadMessagesApi = (username: string, page: number) => {
 				},
 			})
 		},
+		onSuccess: (data) => {
+			if (data.chat_id) {
+				chat.setChatMessages({
+					chatId: data.chat_id,
+					count: data.unread_messages_ids.length,
+					messageIds: data.unread_messages_ids,
+				})
+			}
+		},
 		keepPreviousData: true,
 	})
 }

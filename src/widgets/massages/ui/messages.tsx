@@ -12,6 +12,7 @@ import { MessagesHeader } from "@/widgets/massages/ui/components/messages-header
 import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { ScrollButton } from "@/widgets/massages/ui/components/scroll-button"
 import { useGetUnreadMessagesApi } from "@/widgets/massages/api/use-get-unread-messages-api"
+import { useLastReadMessageApi } from "@/widgets/massages/api/use-last-read-message-api"
 
 export const Messages: FC = () => {
 	const [ pageRead, setPageRead ] = useState(1)
@@ -29,6 +30,8 @@ export const Messages: FC = () => {
 		isFetching: isUnreadFetching
 	} = useGetUnreadMessagesApi(username, pageUnread )
 
+	const { mutate: updateLastReadMessage } = useLastReadMessageApi()
+
 	const newMessage = useGetMessageWs({ chatId: readData?.chat_id })
 
 	const {
@@ -40,6 +43,12 @@ export const Messages: FC = () => {
 		isScrollButtonVisible,
 		scrollTFistNewMessageHandle,
 	} = useMessagesContext(readData?.chat_id)
+
+	useEffect(() => {
+		return () => {
+			updateLastReadMessage({ username })
+		}
+	}, [ username ])
 
 	useEffect(() => {
 		if (readData && unreadData) setMessagesHandler(readData.data, unreadData.data);
