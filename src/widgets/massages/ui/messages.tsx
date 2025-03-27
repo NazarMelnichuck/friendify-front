@@ -13,6 +13,8 @@ import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { ScrollButton } from "@/widgets/massages/ui/components/scroll-button"
 import { useGetUnreadMessagesApi } from "@/widgets/massages/api/use-get-unread-messages-api"
 import { useLastReadMessageApi } from "@/widgets/massages/api/use-last-read-message-api"
+import { checkIsNewMessageScrolled } from "@/widgets/massages/lib/check-is-new-message-scrolled"
+import { useScrollBottomMessagesApi } from "@/widgets/massages/api/use-scroll-bottom-messages-api"
 
 export const Messages: FC = () => {
 	const [ pageRead, setPageRead ] = useState(1)
@@ -32,6 +34,8 @@ export const Messages: FC = () => {
 
 	const { mutate: updateLastReadMessage } = useLastReadMessageApi()
 
+	const { mutate: scrollBottomApi } = useScrollBottomMessagesApi()
+
 	const newMessage = useGetMessageWs({ chatId: readData?.chat_id })
 
 	const {
@@ -41,7 +45,9 @@ export const Messages: FC = () => {
 		setIsNewMyMessage,
 		setNewMessagesHandler,
 		isScrollButtonVisible,
-		scrollTFistNewMessageHandle,
+		scrollMessagesHandle,
+		messagesContainerRef,
+		deleteAllMessagesHandle
 	} = useMessagesContext(readData?.chat_id)
 
 	useEffect(() => {
@@ -59,6 +65,18 @@ export const Messages: FC = () => {
 			setNewMessagesHandler(newMessage.message)
 		}
 	}, [ newMessage ]);
+
+	const scrollButtonHandle = () => {
+		const isNewMessageScrolled = checkIsNewMessageScrolled(messagesContainerRef.current)
+
+		if (isNewMessageScrolled && unreadData) {
+			deleteAllMessagesHandle()
+			setPageUnread(unreadData.meta.last_page)
+			scrollBottomApi({ chatId: readData?.chat_id as number })
+		}
+
+		scrollMessagesHandle()
+	}
 
 	if (!readData || !unreadData) {
 		return null
@@ -93,7 +111,7 @@ export const Messages: FC = () => {
 				{ isScrollButtonVisible && (
 					<ScrollButton
 						newMessagesCount={ newMessagesCount }
-						onClick={ scrollTFistNewMessageHandle }
+						onClick={ scrollButtonHandle }
 					/>
 				) }
 			</div>

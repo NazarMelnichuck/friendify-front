@@ -3,6 +3,7 @@ import { useUserStore } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
 import { Message, MessageReadStatus } from "@/widgets/massages/model/types"
 import { useMessageStatusWs } from "@/widgets/massages/api/use-message-status-ws"
+import { checkIsNewMessageScrolled } from "@/widgets/massages/lib/check-is-new-message-scrolled"
 
 type Props = {
 	children: ReactNode
@@ -11,6 +12,12 @@ type Props = {
 type MessagesContextType = {
 	messagesContainerRef: React.MutableRefObject<HTMLDivElement | null>
 
+	pageRead: number
+	setPageRead: Dispatch<React.SetStateAction<number>>
+
+	pageUnread: number
+	setPageUnread: Dispatch<React.SetStateAction<number>>
+
 	setChatId: Dispatch<React.SetStateAction<number | null>>
 	chatId: number | null
 
@@ -18,6 +25,7 @@ type MessagesContextType = {
 	setMessagesHandler: (readData: Message | Message[], unreadData: Message[]) => void
 	newMessagesCount: number
 	setNewMessagesCount: Dispatch<React.SetStateAction<number>>
+	deleteAllMessagesHandle: () => void
 
 	setIsNewMyMessage: Dispatch<React.SetStateAction<boolean>>
 	isNewMyMessage: boolean
@@ -31,12 +39,15 @@ type MessagesContextType = {
 
 	isScrollButtonVisible: boolean
 	containerScrollPos: number
-	scrollTFistNewMessageHandle: () => void
+	scrollMessagesHandle: () => void
 }
 
 const MessagesContext = createContext<MessagesContextType | undefined>(undefined);
 
 export const MessagesProvider = ({ children }: Props) => {
+	const [ pageRead, setPageRead ] = useState(1)
+	const [ pageUnread, setPageUnread ] = useState(1)
+
 	const [ chatId, setChatId ] = useState<number | null>(null)
 
 	const [ messages, setMessages ] = useState<Message[]>([])
@@ -155,27 +166,23 @@ export const MessagesProvider = ({ children }: Props) => {
 		}
 	}
 
-	const scrollTFistNewMessageHandle = () => {
+	const scrollMessagesHandle = () => {
 		const newMessageLabel = document.getElementById("new_message_label");
 		const container = messagesContainerRef.current;
 
-		if (newMessages?.length && container) {
-			if (newMessageLabel) {
-				const newMessageLabelTop = newMessageLabel.getBoundingClientRect().top;
-				const containerTop = container.getBoundingClientRect().top;
-				const containerBottom = container.getBoundingClientRect().bottom;
-				const newMessageLabelBottom = newMessageLabel.getBoundingClientRect().bottom;
+		const isNewMessageScrolled = checkIsNewMessageScrolled(container);
 
-				if (newMessageLabelTop < containerTop || newMessageLabelBottom > containerBottom) {
-					newMessageLabel.scrollIntoView({ behavior: "smooth", block: "start" });
-				} else {
-					container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
-				}
+		if (newMessages?.length) {
+			if (isNewMessageScrolled) {
+				if (!container) return
+				container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+			} else {
+				if (!newMessageLabel) return
+				newMessageLabel.scrollIntoView({ behavior: "smooth", block: "start" });
 			}
 		} else {
-			if (messagesContainerRef.current) {
-				messagesContainerRef.current.scrollTo(0, 0);
-			}
+			if (!container) return
+			container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
 		}
 	};
 
@@ -191,8 +198,19 @@ export const MessagesProvider = ({ children }: Props) => {
 		}
 	}
 
+	const deleteAllMessagesHandle = () => {
+		setMessages([])
+		setNewMessages([])
+	}
+
 	const values = useMemo(() => ({
 		messagesContainerRef,
+
+		pageRead,
+		setPageRead,
+
+		pageUnread,
+		setPageUnread,
 
 		setChatId,
 		chatId,
@@ -201,6 +219,7 @@ export const MessagesProvider = ({ children }: Props) => {
 		setMessagesHandler,
 		newMessagesCount,
 		setNewMessagesCount,
+		deleteAllMessagesHandle,
 
 		setIsNewMyMessage,
 		isNewMyMessage,
@@ -213,7 +232,7 @@ export const MessagesProvider = ({ children }: Props) => {
 
 		isScrollButtonVisible,
 		containerScrollPos,
-		scrollTFistNewMessageHandle
+		scrollMessagesHandle
 	}), [
 		chatId,
 		messages,

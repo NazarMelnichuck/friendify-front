@@ -77,14 +77,16 @@ export const MassagesInner: FC<Props> = ({
 			ref={ messagesContainerRef }
 		>
 			<div className="flex flex-col gap-2">
-				<IntersectionPagination
-					paginationMeta={ readMeta }
-					containerRef={ messagesContainerRef }
-					scrollDirection="top"
-					rootMargin={ 1000 }
-					isFetching={ isFetching }
-					onLoadTopMore={ onLoadTopMore }
-				/>
+				{ !!items.length && (
+					<IntersectionPagination
+						paginationMeta={ readMeta }
+						containerRef={ messagesContainerRef }
+						scrollDirection="top"
+						rootMargin={ 1000 }
+						isFetching={ isFetching }
+						onLoadTopMore={ onLoadTopMore }
+					/>
+				) }
 				{ skeletons }
 				{ items }
 				<IntersectionPagination
