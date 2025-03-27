@@ -1,7 +1,7 @@
 import React, { createContext, Dispatch, ReactNode, useContext, useEffect, useMemo, useRef, useState } from "react"
 import { useUserStore } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
-import { Message } from "@/widgets/massages/model/types"
+import { Message, MessageReadStatus } from "@/widgets/massages/model/types"
 import { useMessageStatusWs } from "@/widgets/massages/api/use-message-status-ws"
 import { checkIsNewMessageScrolled } from "@/widgets/massages/lib/check-is-new-message-scrolled"
 
@@ -189,7 +189,7 @@ export const MessagesProvider = ({ children }: Props) => {
 	const hasNewMessagesHandler = (data: Message[]) => {
 		if (firstUnreadIndex === null) {
 			const index = data.findIndex(
-				(message) => !message.is_read && message.user.id !== userMe.id
+				(message) => message.read_status === MessageReadStatus.UNREAD && message.user.id !== userMe.id
 			);
 
 			if (index !== -1) {
