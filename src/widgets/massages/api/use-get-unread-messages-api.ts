@@ -2,9 +2,11 @@ import { useQuery } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
 import { GetMessagesRes } from "@/widgets/massages/model/types"
 import { useNotificationsStore } from "@/shared/stores"
+import { useUserStore } from "@/shared"
 
 export const useGetUnreadMessagesApi = (username: string, page: number) => {
 	const { chat } = useNotificationsStore()
+	const { user } = useUserStore()
 	
 	return useQuery<GetMessagesRes & {unread_messages_ids: number[]}>({
 		queryKey: [ "unread_messages", username, page ],
@@ -24,6 +26,7 @@ export const useGetUnreadMessagesApi = (username: string, page: number) => {
 				})
 			}
 		},
+		enabled: user?.id !== null,
 		keepPreviousData: true,
 	})
 }

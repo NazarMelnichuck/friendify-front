@@ -6,6 +6,7 @@ export type Message = {
 	chat_id: number
 	content: string
 	read_status: MessageReadStatus
+	is_owner: boolean
 	is_read: boolean
 	created_at: string
 	updated_at: string

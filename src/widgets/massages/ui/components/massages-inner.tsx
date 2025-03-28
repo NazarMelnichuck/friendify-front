@@ -36,14 +36,14 @@ export const MassagesInner: FC<Props> = ({
 
 	const {
 		messagesContainerRef,
-		firstUnreadIndex
+		firstUnreadId
 	} = useMessagesContext()
 
 	const { newMessageLabelRef, messageItemRef } = useScrollMessages(friend.username)
 
 	const items = messages.map((item, index) => {
 		const date = compareMessageDate(messages[index - 1], item)
-		const isNewMessage = index === firstUnreadIndex;
+		const isNewMessage = item.id === firstUnreadId;
 
 		return (
 			<Fragment key={ item.id }>
@@ -89,14 +89,16 @@ export const MassagesInner: FC<Props> = ({
 				) }
 				{ skeletons }
 				{ items }
-				<IntersectionPagination
-					paginationMeta={ unreadMeta }
-					containerRef={ messagesContainerRef }
-					scrollDirection="bottom"
-					rootMargin={ 1000 }
-					isFetching={ isFetching }
-					onLoadBottomMore={ onLoadBottomMore }
-				/>
+				{ !!items.length && (
+					<IntersectionPagination
+						paginationMeta={ unreadMeta }
+						containerRef={ messagesContainerRef }
+						scrollDirection="bottom"
+						rootMargin={ 1000 }
+						isFetching={ isFetching }
+						onLoadBottomMore={ onLoadBottomMore }
+					/>
+				) }
 			</div>
 		</div>
 	)

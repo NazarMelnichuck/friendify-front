@@ -15,6 +15,7 @@ import { useGetUnreadMessagesApi } from "@/widgets/massages/api/use-get-unread-m
 import { useLastReadMessageApi } from "@/widgets/massages/api/use-last-read-message-api"
 import { checkIsNewMessageScrolled } from "@/widgets/massages/lib/check-is-new-message-scrolled"
 import { useScrollBottomMessagesApi } from "@/widgets/massages/api/use-scroll-bottom-messages-api"
+import { useUserStore } from "@/shared"
 
 export const Messages: FC = () => {
 	const [ pageRead, setPageRead ] = useState(1)
@@ -22,15 +23,18 @@ export const Messages: FC = () => {
 
 	const { username } = useParams<{ username: string }>()
 
+	const { user } = useUserStore()
+
 	const {
 		data: readData,
-		isFetching: isReadFetching
-	} = useGetReadMessagesApi(username, pageRead )
+		isFetching: isReadFetching,
+		refetch: refetchReadApi,
+	} = useGetReadMessagesApi(username, pageRead)
 
 	const {
 		data: unreadData,
-		isFetching: isUnreadFetching
-	} = useGetUnreadMessagesApi(username, pageUnread )
+		isFetching: isUnreadFetching,
+	} = useGetUnreadMessagesApi(username, pageUnread)
 
 	const { mutate: updateLastReadMessage } = useLastReadMessageApi()
 
@@ -57,25 +61,31 @@ export const Messages: FC = () => {
 	}, [ username ])
 
 	useEffect(() => {
-		if (readData && unreadData) setMessagesHandler(readData.data, unreadData.data);
-	}, [ readData, unreadData ]);
+		if (user.id === null) return
+		if (readData && unreadData) setMessagesHandler(readData.data, unreadData.data)
+	}, [ readData, unreadData, user.id ])
 
 	useEffect(() => {
 		if (newMessage) {
 			setNewMessagesHandler(newMessage.message)
 		}
-	}, [ newMessage ]);
+	}, [ newMessage ])
 
 	const scrollButtonHandle = () => {
 		const isNewMessageScrolled = checkIsNewMessageScrolled(messagesContainerRef.current)
 
 		if (isNewMessageScrolled && unreadData) {
 			deleteAllMessagesHandle()
-			setPageUnread(unreadData.meta.last_page)
 			scrollBottomApi({ chatId: readData?.chat_id as number })
+			setPageRead(1)
+			refetchReadApi().then(res => {
+				if (!res.data) return;
+				setMessagesHandler(res.data.data, []);
+			})
+			scrollMessagesHandle("instant")
+		} else {
+			scrollMessagesHandle("smooth")
 		}
-
-		scrollMessagesHandle()
 	}
 
 	if (!readData || !unreadData) {
