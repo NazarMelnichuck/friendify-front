@@ -16,10 +16,13 @@ import { useLastReadMessageApi } from "@/widgets/massages/api/use-last-read-mess
 import { checkIsNewMessageScrolled } from "@/widgets/massages/lib/check-is-new-message-scrolled"
 import { useScrollBottomMessagesApi } from "@/widgets/massages/api/use-scroll-bottom-messages-api"
 import { useUserStore } from "@/shared"
+import { useNotificationsStore } from "@/shared/stores"
 
 export const Messages: FC = () => {
 	const [ pageRead, setPageRead ] = useState(1)
 	const [ pageUnread, setPageUnread ] = useState(1)
+
+	const [ isManualUpdate, setIsManualUpdate ] = useState(false);
 
 	const { username } = useParams<{ username: string }>()
 
@@ -54,6 +57,8 @@ export const Messages: FC = () => {
 		deleteAllMessagesHandle
 	} = useMessagesContext(readData?.chat_id)
 
+	const { chat } = useNotificationsStore()
+
 	useEffect(() => {
 		return () => {
 			updateLastReadMessage({ username })
@@ -61,8 +66,17 @@ export const Messages: FC = () => {
 	}, [ username ])
 
 	useEffect(() => {
-		if (user.id === null) return
-		if (readData && unreadData) setMessagesHandler(readData.data, unreadData.data)
+		if (user.id === null) return;
+
+		if (isManualUpdate) {
+			setIsManualUpdate(false);
+			return;
+		}
+
+		if (readData && unreadData) {
+			console.log("useEffect")
+			setMessagesHandler(readData.data, unreadData.data);
+		}
 	}, [ readData, unreadData, user.id ])
 
 	useEffect(() => {
@@ -72,19 +86,29 @@ export const Messages: FC = () => {
 	}, [ newMessage ])
 
 	const scrollButtonHandle = () => {
-		const isNewMessageScrolled = checkIsNewMessageScrolled(messagesContainerRef.current)
+		const isNewMessageScrolled = checkIsNewMessageScrolled(messagesContainerRef.current);
 
-		if (isNewMessageScrolled && unreadData) {
-			deleteAllMessagesHandle()
-			scrollBottomApi({ chatId: readData?.chat_id as number })
-			setPageRead(1)
-			refetchReadApi().then(res => {
-				if (!res.data) return;
-				setMessagesHandler(res.data.data, []);
-			})
-			scrollMessagesHandle("instant")
+		if (isNewMessageScrolled && unreadData?.data.length) {
+			deleteAllMessagesHandle();
+			setIsManualUpdate(true);
+
+			scrollBottomApi(
+				{ chatId: readData?.chat_id as number },
+				{
+					onSuccess: () => {
+						refetchReadApi().then(res => {
+							if (!res.data) return;
+							console.log("onSuccess")
+							setMessagesHandler(res.data.data, []);
+						});
+					},
+				}
+			);
+
+			scrollMessagesHandle("instant");
+			chat.removeChat(readData?.chat_id as number);
 		} else {
-			scrollMessagesHandle("smooth")
+			scrollMessagesHandle("smooth");
 		}
 	}
 

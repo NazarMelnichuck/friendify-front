@@ -14,6 +14,7 @@ type Chat = {
 	setNewChatMessage: (chatId: number, newMessageId: number) => void;
 	setChatMessages: ( params: {chatId: number, count: number, messageIds?: number[]}) => void;
 	decrementNewMessage: (chatId: number, messageId: number[]) => void;
+	removeChat: (chatId: number) => void;
 }
 
 export type ChatSlice = {
@@ -75,5 +76,9 @@ export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set) => (
 					}
 				}
 			}),
+		removeChat: (chatId: number) => set((state) => {
+			state.chat.chatItems = state.chat.chatItems.filter((item) => item.id !== chatId);
+			state.chat.unreadChats -= 1;
+		})
 	}
 });
