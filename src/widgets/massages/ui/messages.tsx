@@ -60,8 +60,15 @@ export const Messages: FC = () => {
 	const { chat } = useNotificationsStore()
 
 	useEffect(() => {
+		const onUnloadHandle = () => {
+			updateLastReadMessage({ username })
+		}
+
+		window.addEventListener("beforeunload", onUnloadHandle)
+
 		return () => {
 			updateLastReadMessage({ username })
+			window.removeEventListener("beforeunload", onUnloadHandle)
 		}
 	}, [ username ])
 
