@@ -22,7 +22,7 @@ export type ChatSlice = {
 	chat: Chat
 };
 
-export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set) => ({
+export const createChatSlice: ImmerStateCreator<ChatSlice> = (set) => ({
 	chat: {
 		unreadChats: 0,
 		chatItems: [],
