@@ -82,6 +82,10 @@ export const Messages: FC = () => {
 
 		if (readData && unreadData) {
 			setMessagesHandler(readData.data, unreadData.data);
+
+			if (unreadData.chat_id) {
+				chat.fixUnreadCount(unreadData.chat_id, unreadData.unread_messages_ids);
+			}
 		}
 	}, [ readData, unreadData, user.id ])
 

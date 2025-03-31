@@ -15,6 +15,7 @@ type Chat = {
 	setChatMessages: ( params: {chatId: number, count: number, messageIds?: number[]}) => void;
 	decrementNewMessage: (chatId: number, messageId: number[]) => void;
 	removeChat: (chatId: number) => void;
+	fixUnreadCount: (chatId: number, correctMessageIds: number[] ) => void;
 }
 
 export type ChatSlice = {
@@ -79,6 +80,17 @@ export const createChatSlice: ImmerStateCreator<NotificationsStore> = (set) => (
 		removeChat: (chatId: number) => set((state) => {
 			state.chat.chatItems = state.chat.chatItems.filter((item) => item.id !== chatId);
 			state.chat.unreadChats -= 1;
+		}),
+		fixUnreadCount: (chatId: number, correctMessageIds: number[]) => set((state) => {
+			const chatItem = state.chat.chatItems.find((chat) => chat.id === chatId);
+
+			if (!chatItem) return;
+
+			chatItem.messageIds.filter(id => {
+				if (!correctMessageIds.includes(id)) {
+					chatItem.total -= 1;
+				}
+			});
 		})
 	}
 });
