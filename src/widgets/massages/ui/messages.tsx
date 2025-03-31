@@ -74,7 +74,6 @@ export const Messages: FC = () => {
 		}
 
 		if (readData && unreadData) {
-			console.log("useEffect")
 			setMessagesHandler(readData.data, unreadData.data);
 		}
 	}, [ readData, unreadData, user.id ])
@@ -98,7 +97,6 @@ export const Messages: FC = () => {
 					onSuccess: () => {
 						refetchReadApi().then(res => {
 							if (!res.data) return;
-							console.log("onSuccess")
 							setMessagesHandler(res.data.data, []);
 						});
 					},

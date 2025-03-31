@@ -116,61 +116,61 @@ export const MessagesProvider = ({ children }: Props) => {
 		}
 	}, [ newMessageStatus ]);
 
-	// const setMessagesHandler = (readData: Message | Message[], unreadData: Message[]) => {
-	// 	setMessages((prev) => {
-	// 		const newMessages = Array.isArray(readData) ? readData : [ readData ];
-	//
-	// 		const uniqueReadMessages = newMessages.filter(
-	// 			(message) => !prev.some((prevMessage) => prevMessage.id === message.id)
-	// 		);
-	//
-	// 		const uniqueUnreadMessages = unreadData.filter(
-	// 			(message) => !prev.some((prevMessage) => prevMessage.id === message.id)
-	// 		);
-	//
-	// 		if (unreadData.length) {
-	// 			setHasNewMessages(true)
-	// 		}
-	//
-	// 		if (uniqueReadMessages.length) {
-	// 			const data = [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...prev ]
-	// 			hasNewMessagesHandler(data)
-	// 			return data;
-	// 		} else if (uniqueUnreadMessages.length) {
-	// 			const data = [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ]
-	// 			hasNewMessagesHandler(data)
-	// 			return [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ];
-	// 		} else {
-	// 			const data = [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ]
-	// 			hasNewMessagesHandler(data)
-	// 			return data
-	// 		}
-	// 	});
-	// };
-
 	const setMessagesHandler = (readData: Message | Message[], unreadData: Message[]) => {
 		setMessages((prev) => {
-			const currentMessages = [ ...prev ]; // Фіксуємо поточний стан
 			const newMessages = Array.isArray(readData) ? readData : [ readData ];
 
 			const uniqueReadMessages = newMessages.filter(
-				(message) => !currentMessages.some((prevMessage) => prevMessage.id === message.id)
+				(message) => !prev.some((prevMessage) => prevMessage.id === message.id)
 			);
 
 			const uniqueUnreadMessages = unreadData.filter(
-				(message) => !currentMessages.some((prevMessage) => prevMessage.id === message.id)
+				(message) => !prev.some((prevMessage) => prevMessage.id === message.id)
 			);
 
 			if (unreadData.length) {
-				setHasNewMessages(true);
+				setHasNewMessages(true)
 			}
 
-			const updatedMessages = [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...currentMessages ];
-
-			hasNewMessagesHandler(updatedMessages);
-			return updatedMessages;
+			if (uniqueReadMessages.length) {
+				const data = [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...prev ]
+				hasNewMessagesHandler(data)
+				return data;
+			} else if (uniqueUnreadMessages.length) {
+				const data = [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ]
+				hasNewMessagesHandler(data)
+				return [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ];
+			} else {
+				const data = [ ...prev, ...uniqueReadMessages, ...uniqueUnreadMessages ]
+				hasNewMessagesHandler(data)
+				return data
+			}
 		});
 	};
+
+	// const setMessagesHandler = (readData: Message | Message[], unreadData: Message[]) => {
+	// 	setMessages((prev) => {
+	// 		const currentMessages = [ ...prev ];
+	// 		const newMessages = Array.isArray(readData) ? readData : [ readData ];
+	//
+	// 		const uniqueReadMessages = newMessages.filter(
+	// 			(message) => !currentMessages.some((prevMessage) => prevMessage.id === message.id)
+	// 		);
+	//
+	// 		const uniqueUnreadMessages = unreadData.filter(
+	// 			(message) => !currentMessages.some((prevMessage) => prevMessage.id === message.id)
+	// 		);
+	//
+	// 		if (unreadData.length) {
+	// 			setHasNewMessages(true);
+	// 		}
+	//
+	// 		const updatedMessages = [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...currentMessages ];
+	//
+	// 		hasNewMessagesHandler(updatedMessages);
+	// 		return updatedMessages;
+	// 	});
+	// };
 
 	const setNewMessagesHandler = (data: Message) => {
 		setMessages((prev) => [ ...prev, data ]);
