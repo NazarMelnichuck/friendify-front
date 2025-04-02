@@ -1,24 +1,5 @@
-@use '@/shared/styles/mixins' as *;
-
-
-.list {
-	position: relative;
-	margin-bottom: var(--mantine-spacing-md);
-}
-
 .indicator {
 	background-color: theme('colors.blue-100');
 	border-radius: var(--mantine-radius-md);
 	box-shadow: theme("boxShadow.shadow-block");
-}
-
-.tab {
-	z-index: 1;
-	font-weight: 500;
-	transition: color 100ms ease;
-	color: var(--mantine-color-gray-7);
-
-	&[data-active] {
-		color: var(--mantine-color-black);
-	}
 }

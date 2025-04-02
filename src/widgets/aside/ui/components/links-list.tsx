@@ -10,16 +10,28 @@ import { Indicator } from "@mantine/core"
 export const LinksList = () => {
 	const currentUrl = usePathname()
 
-	const { chat } = useNotificationsStore()
+	const { chat, friends } = useNotificationsStore()
 
 	const checkHasIndicator = (href: string) => {
-		if (href === "/messages") {
-			if (chat.unreadChats > 0) {
-				return true
-			}
+		switch (href) {
+			case routes.posts.href:
+				return chat.unreadChats > 0;
+			case routes.friends.href:
+				return friends.count > 0
+			default:
+				return false
 		}
+	}
 
-		return false
+	const getIndicatorLabel = (href: string) => {
+		switch (href) {
+			case routes.posts.href:
+				return chat.unreadChats
+			case routes.friends.href:
+				return friends.count
+			default:
+				return false
+		}
 	}
 
 	return (
@@ -27,10 +39,10 @@ export const LinksList = () => {
 			<li>
 				<UserMenu />
 			</li>
-			{ routes.map((route) => (
+			{ Object.values(routes).map((route) => (
 				<li key={ route.href }>
 					<Indicator
-						label={ chat.unreadChats }
+						label={ getIndicatorLabel(route.href) }
 						size={ 25 }
 						withBorder
 						offset={ 5 }

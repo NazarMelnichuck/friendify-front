@@ -77,6 +77,7 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 			login(me.token, me.data);
 
 			notifications.chat.setUnreadChats(me.notifications.chats)
+			notifications.friends.setFriendsCount(me.notifications.friend_requests)
 		} else if (!isLoading && !isAuth) {
 			logout();
 		}

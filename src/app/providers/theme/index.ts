@@ -1,0 +1,1 @@
+export { mantineThemeOverride } from "./mantine-theme-override"

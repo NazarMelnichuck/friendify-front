@@ -6,6 +6,7 @@ type MeResponse = {
 	data: UserFull
 	notifications: {
 		chats: number
+		friend_requests: number
 	}
 	token: string
 }

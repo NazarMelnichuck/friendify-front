@@ -9,7 +9,7 @@ export type FriendsSlice = {
 
 export const createFriendsSlice: ImmerStateCreator<FriendsSlice> = (set) => ({
 	friends: {
-		count: 9,
+		count: 0,
 		setFriendsCount: (count: number) => set((state) => {
 			state.friends.count = count;
 		})
