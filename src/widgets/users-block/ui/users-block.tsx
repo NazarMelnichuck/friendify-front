@@ -86,9 +86,10 @@ export const UsersBlock: FC<Props> = ({
 					{ fetchingSkeletons }
 					{ paginationMeta && !!users.length && (
 						<IntersectionPagination
+							scrollDirection="bottom"
 							containerRef={ containerRef }
 							paginationMeta={ paginationMeta }
-							onLoadMore={ (page) => setPage(page) }
+							onLoadBottomMore={ (page) => setPage(page) }
 						/>
 					) }
 				</div>

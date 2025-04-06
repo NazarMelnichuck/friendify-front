@@ -7,6 +7,7 @@ type PropsBase = {
 	rootMargin?: number;
 	isFetching?: boolean;
 	scrollDirection?: "top" | "bottom";
+	isColumnReverse?: boolean;
 };
 
 type Props = PropsBase &
@@ -23,29 +24,39 @@ export const IntersectionPagination: FC<Props> = ({
 	rootMargin = 200,
 	isFetching,
 	onLoadTopMore,
-	onLoadBottomMore
+	onLoadBottomMore,
+	isColumnReverse = false,
 }) => {
 	const handleScroll = () => {
 		const container = containerRef.current;
+		if (!container || isFetching || !paginationMeta) return;
 
-		if (container && paginationMeta && paginationMeta.current_page < paginationMeta.last_page) {
-			const { scrollTop, scrollHeight, clientHeight } = container;
+		const nextPage = paginationMeta.current_page + 1;
+		if (paginationMeta.current_page >= paginationMeta.last_page) return;
 
-			if (scrollDirection === "top") {
-				if (scrollHeight - Math.abs(scrollTop) === clientHeight) {
-					onLoadTopMore?.(Number(paginationMeta?.current_page + 1))
-				}
+		const { scrollTop, scrollHeight, clientHeight } = container;
+
+		if (scrollDirection === "top") {
+			const distanceFromTop = scrollHeight + scrollTop - clientHeight;
+
+			if (distanceFromTop <= rootMargin) {
+				onLoadTopMore?.(nextPage);
 			}
+		}
 
-			if (scrollDirection === "bottom") {
+		if (scrollDirection === "bottom") {
+			if (isColumnReverse) {
 				if (Math.abs(scrollTop) <= rootMargin) {
-					console.log("bottom")
-					onLoadBottomMore?.(Number(paginationMeta?.current_page + 1))
+					onLoadBottomMore?.(nextPage);
+				}
+			} else {
+				const distanceFromBottom = scrollHeight - scrollTop - clientHeight;
+				if (distanceFromBottom <= rootMargin) {
+					onLoadBottomMore?.(nextPage);
 				}
 			}
 		}
 	};
-
 	useEffect(() => {
 		const container = containerRef.current;
 

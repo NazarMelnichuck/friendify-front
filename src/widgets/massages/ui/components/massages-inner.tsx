@@ -97,6 +97,7 @@ export const MassagesInner: FC<Props> = ({
 						rootMargin={ 1000 }
 						isFetching={ isFetching }
 						onLoadBottomMore={ onLoadBottomMore }
+						isColumnReverse
 					/>
 				) }
 			</div>
