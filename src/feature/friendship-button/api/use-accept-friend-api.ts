@@ -15,13 +15,13 @@ export const useAcceptFriendApi = (setState: ApiHookParam) => {
 				user_id: user_id,
 			})
 		},
-		onSuccess: (data) => {
-			setState({
-				id: data.friend_status.id,
-				is_sender: data.friend_status.is_sender,
-				status: data.friend_status.status,
-			})
-		},
+		// onSuccess: (data) => {
+		// 	setState({
+		// 		id: data.friend_status.id,
+		// 		is_sender: data.friend_status.is_sender,
+		// 		status: data.friend_status.status,
+		// 	})
+		// },
 		onError: (error, variables) => {
 			if (variables) {
 				setState({

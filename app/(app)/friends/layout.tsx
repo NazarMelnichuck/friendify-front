@@ -1,10 +1,9 @@
 "use client"
 
-import React, { useEffect, useRef, useState } from "react"
+import React, { useRef, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { ViewportLimiter } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
-import { clsx } from "clsx"
 import { FloatingIndicator, Indicator, Tabs } from "@mantine/core"
 import style from "@/shared/ui/tabs/ui/styles.module.scss"
 

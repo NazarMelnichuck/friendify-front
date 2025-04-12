@@ -1,7 +1,9 @@
-import { createContext, Dispatch, FC, ReactNode, SetStateAction, useContext, useEffect, useState } from "react"
+import { createContext, Dispatch, FC, ReactNode, SetStateAction, useContext, useEffect, useMemo, useState } from "react"
 import { FriendStatus, User } from "../../../../global"
 import { useSearchParams } from "next/navigation"
 import { useOnlineUsersStore } from "@/shared/stores/use-online-users-store"
+import { useNotificationsStore } from "@/shared/stores"
+import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 
 interface usersBlockContextType {
 	users: User[];
@@ -36,7 +38,8 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 	const [ page, setPage ] = useState(Number(pageParam) || 1);
 	const [ searchValue, setSearchValue ] = useState(qParam);
 
-	const { users: onlineUsers } = useOnlineUsersStore();
+	const { users: onlineUsers } = useOnlineUsersStore()
+	const { friends } = useNotificationsStore()
 
 	const updateUsersList = (usersData: User[], replace = false) => {
 		setUsers((prev) => {
@@ -49,6 +52,14 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 	};
 
 	const updateUserStatus = (userId: number, newStatus: FriendStatus) => {
+		const user = users.find((user) => user.id === userId);
+
+		if (
+			user?.friend_status.status !== FriendStatusValue.FRIEND &&
+			(newStatus.status === FriendStatusValue.FRIEND || newStatus.status === FriendStatusValue.NOT_FRIEND)) {
+			friends.deleteFriendsCount()
+		}
+
 		setUsers((prev) =>
 			prev.map((user) => (user.id === userId ? { ...user, friend_status: newStatus } : user))
 		);
@@ -58,7 +69,7 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 		setUsers((prev) => prev.filter((user) => user.id !== userId));
 	};
 
-	const values = {
+	const values = useMemo(() => ({
 		users,
 		setUsers,
 		page,
@@ -69,7 +80,18 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 		updateUsersList,
 		updateUserStatus,
 		removeUserFromList,
-	};
+	}), [
+		users,
+		setUsers,
+		page,
+		setPage,
+		searchValue,
+		setSearchValue,
+		onlineUsers,
+		updateUsersList,
+		updateUserStatus,
+		removeUserFromList,
+	])
 
 	return <UsersBlockContext.Provider value={ values }>{ children }</UsersBlockContext.Provider>;
 };

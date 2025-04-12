@@ -9,19 +9,12 @@ export const useDismissFriendApi = (setState: ApiHookParam) => {
 			setState({
 				id: null,
 				status: FriendStatusValue.NOT_FRIEND,
-				is_sender: false,
+				is_sender: null,
 			})
 			return $axios.delete(`/friends/dismiss/${friend_request_id}`, {
 				params: {
 					user_id: user_id
 				}
-			})
-		},
-		onSuccess: () => {
-			setState({
-				id: null,
-				is_sender: null,
-				status: FriendStatusValue.NOT_FRIEND,
 			})
 		},
 		onError: (_, variables) => {
