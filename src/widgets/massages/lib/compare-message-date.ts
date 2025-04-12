@@ -1,4 +1,4 @@
-import { Message } from "@/widgets/massages/api/use-get-read-messages-api"
+import { Message } from "@/widgets/massages/model/types"
 
 export const compareMessageDate = (prev: Message, current: Message) => {
 	// Якщо попереднього повідомлення немає, виводимо дату поточного
