@@ -1,10 +1,12 @@
 "use client"
 
-import React, { Suspense } from "react"
-import { CustomTabs, Tabs } from "@/shared/ui/tabs"
+import React, { useEffect, useRef, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { ViewportLimiter } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
+import { clsx } from "clsx"
+import { FloatingIndicator, Indicator, Tabs } from "@mantine/core"
+import style from "@/shared/ui/tabs/ui/styles.module.scss"
 
 type Props = {
 	children: React.ReactNode
@@ -34,7 +36,29 @@ export default function FriendsLayout({ children }: Props) {
 
 	const { friends } = useNotificationsStore()
 
-	const clickTabHandler = (value: string | null) => {
+	const activeTab = Object.values(tabs).find((tab) => tab.href.startsWith(pathname))?.value
+
+	const [ value, setValue ] = useState<string | null>(
+		activeTab ?? Object.values(tabs)[0].value,
+	)
+
+	const [ isRefsInitialized, setIsRefsInitialized ] = useState(false)
+	const rootRef = useRef<HTMLDivElement | null>(null)
+	const controlsRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+
+	const setControlRef = (val: string) => (node: HTMLButtonElement | null) => {
+		controlsRefs.current[val] = node
+		if (
+			Object.keys(controlsRefs.current).length === Object.values(tabs).length &&
+			Object.values(controlsRefs.current).every(Boolean)
+		) {
+			setIsRefsInitialized(true)
+		}
+	}
+
+	const onChangeHandler = (value: string | null) => {
+		setValue(value)
+
 		const currentTab = Object.values(tabs).find((tab) => tab.value === value)
 
 		if (currentTab?.href) {
@@ -44,7 +68,7 @@ export default function FriendsLayout({ children }: Props) {
 
 	const getIndicatorLabel = (href: string) => {
 		switch (href) {
-			case tabs.friends.href:
+			case tabs.invites.href:
 				return friends.count
 			default:
 				return
@@ -53,30 +77,38 @@ export default function FriendsLayout({ children }: Props) {
 
 	return (
 		<ViewportLimiter>
-			<Tabs>
+			<Tabs
+				variant="none"
+				value={ value }
+				onChange={ onChangeHandler }
+			>
+				<Tabs.List ref={ rootRef }>
+					{ Object.values(tabs).map((tab) => (
+						<Indicator
+							disabled={ !getIndicatorLabel(tab.href) }
+							label={ getIndicatorLabel(tab.href) }
+							size={ 20 }
+							key={ tab.value }
+						>
+							<Tabs.Tab
+								value={ tab.value }
+								ref={ setControlRef(tab.value) }
+							>
+								{ tab.label }
+							</Tabs.Tab>
+						</Indicator>
+					)) }
+					{ isRefsInitialized && (
+						<FloatingIndicator
+							target={ value ? controlsRefs.current[value] : null }
+							parent={ rootRef.current }
+							className={ style.indicator }
+						/>
+					) }
+				</Tabs.List>
 
+				{ children }
 			</Tabs>
-			{ /*<CustomTabs*/ }
-			{ /*	tabs={ Object.values(tabs) }*/ }
-			{ /*	classNames={{*/ }
-			{ /*		root: "flex flex-col h-full gap-5",*/ }
-			{ /*		list: "!mb-0",*/ }
-			{ /*	}}*/ }
-			{ /*	indicator={{*/ }
-			{ /*		label: getIndicatorLabel(tabs.friends.href),*/ }
-			{ /*		size: 20,*/ }
-			{ /*		disabled: !replace,*/ }
-			{ /*	}}*/ }
-			{ /*	onChange={ clickTabHandler }*/ }
-			{ /*	activeTab={ Object.values(tabs).find((tab) => tab.href.startsWith(pathname))?.value }*/ }
-			{ /*>*/ }
-			{ /*	<div className={ "flex flex-col h-[calc(100%-54px)]" }>*/ }
-			{ /*		<Suspense>*/ }
-			{ /*			{ children }*/ }
-			{ /*		</Suspense>*/ }
-			{ /*	</div>*/ }
-			{ /*</CustomTabs>*/ }
-			{ children }
 		</ViewportLimiter>
 	)
 }

@@ -152,6 +152,7 @@ const formattingRules = {
 	"arrow-spacing": [
 		"error"
 	],
+	"@stylistic/ jsx/ jsx-curly-spacing": [ 0 ]
 };
 
 
