@@ -80,6 +80,9 @@ export default function FriendsLayout({ children }: Props) {
 				variant="none"
 				value={ value }
 				onChange={ onChangeHandler }
+				classNames={{
+					root: "h-full"
+				}}
 			>
 				<Tabs.List ref={ rootRef }>
 					{ Object.values(tabs).map((tab) => (
@@ -105,8 +108,9 @@ export default function FriendsLayout({ children }: Props) {
 						/>
 					) }
 				</Tabs.List>
-
-				{ children }
+				<div className="h-[calc(100%-50px)]">
+					{ children }
+				</div>
 			</Tabs>
 		</ViewportLimiter>
 	)

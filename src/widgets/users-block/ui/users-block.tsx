@@ -1,6 +1,6 @@
 "use client"
 
-import React, { FC, useRef } from "react"
+import React, { FC, useEffect, useRef, useState } from "react"
 import { EmptyMessage } from "@/shared"
 import { SearchInput } from "@/feature/search-input"
 import { useUsersBlockContext } from "@/widgets/users-block"
@@ -39,6 +39,8 @@ export const UsersBlock: FC<Props> = ({
 		removeUserFromList
 	} = useUsersBlockContext(usersApiData)
 
+	const [ isInitialized, setIsInitialized ] = useState(false);
+
 	const skeletons = useSkeleton({
 		component: <UserItemSkeleton />,
 		isLoading: isLoading && !users?.length,
@@ -52,6 +54,12 @@ export const UsersBlock: FC<Props> = ({
 	})
 
 	const containerRef = useRef<HTMLDivElement>(null)
+
+	useEffect(() => {
+		if (usersApiData) {
+			setIsInitialized(true);
+		}
+	}, [ usersApiData ]);
 
 	const onFriendStatusChange = (userId: number, newStatus: FriendStatus) => {
 		updateUserStatus(userId, newStatus)
@@ -94,8 +102,10 @@ export const UsersBlock: FC<Props> = ({
 					) }
 				</div>
 			</div>
-			{ !usersApiData?.length && !users.length && !isLoading && (
-				<EmptyMessage className="flex justify-center items-center h-full">{ emptyMessage }</EmptyMessage>
+			{ isInitialized && !isLoading && !users.length && (
+				<EmptyMessage className="flex justify-center items-center h-full">
+					{ emptyMessage }
+				</EmptyMessage>
 			) }
 		</div>
 	)
