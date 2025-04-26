@@ -13,7 +13,7 @@ export async function middleware(req: NextRequest) {
 
 	const token = req.cookies.get("token")?.value;
 
-	if (!token && currentPath !== "/sign-in") {
+	if (!token && currentPath !== "/sign-in" && currentPath !== "/sign-up") {
 		return NextResponse.redirect(new URL("/sign-in", req.nextUrl));
 	} else if (token && currentPath === "/sign-in") {
 		return NextResponse.redirect(new URL("/posts", req.nextUrl));
