@@ -8,7 +8,7 @@ export const Schema = z.object({
 	c_password: z.string().min(1, "Enter confirm password"),
 }).refine((data) => data.password === data.c_password, {
 	message: "Passwords do not match",
-	path: [ "c_password" ], // вказуємо на яке поле кидати помилку
+	path: [ "c_password" ],
 });
 
 export type SignUpFormType = z.TypeOf<typeof Schema>

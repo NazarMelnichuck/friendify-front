@@ -3,12 +3,12 @@
 import React, { FC, useEffect } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 
-import { Button, FormInput, useSetFormErrors, useUserStore } from "@/shared"
+import { Button, FormInput, useSetFormErrors } from "@/shared"
 import { zodResolver } from "@hookform/resolvers/zod"
 
-import { redirect } from "next/navigation"
 import { Schema, SignUpFormType } from "@/feature/sign-up/model/types"
 import { useSignUpApi } from "@/feature/sign-up/api/use-sign-up-api"
+import { useAuth } from "@/app/providers/auth/auth-provider"
 
 export const SignUpForm: FC = () => {
 	const methods = useForm<SignUpFormType>({
@@ -22,12 +22,11 @@ export const SignUpForm: FC = () => {
 		setError: methods.setError
 	})
 
-	const { setUser } = useUserStore()
+	const { login } = useAuth()
 
 	useEffect(() => {
 		if (status === "success") {
-			setUser(data.user)
-			redirect("/")
+			login(data.token, data.user)
 		}
 	}, [ status ])
 
