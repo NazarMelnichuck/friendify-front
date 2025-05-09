@@ -14,7 +14,7 @@ export const LinksList = () => {
 
 	const checkHasIndicator = (href: string) => {
 		switch (href) {
-			case routes.posts.href:
+			case routes.messages.href:
 				return chat.unreadChats > 0;
 			case routes.friends.href:
 				return friends.count > 0
@@ -25,7 +25,7 @@ export const LinksList = () => {
 
 	const getIndicatorLabel = (href: string) => {
 		switch (href) {
-			case routes.posts.href:
+			case routes.messages.href:
 				return chat.unreadChats
 			case routes.friends.href:
 				return friends.count
