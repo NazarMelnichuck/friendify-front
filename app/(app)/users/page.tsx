@@ -1,17 +1,17 @@
-"use client"
-
-import { UsersBlockProvider } from "@/widgets/users-block"
-import { UsersList } from "./components/users-list/ui/users-list"
 import { Suspense } from "react"
 import { ViewportLimiter } from "@/shared"
+import { Metadata } from "next"
+import { UsersList } from "./components"
+
+export const metadata: Metadata = {
+	title: "Friendify | Users",
+}
 
 export default function Users() {
 	return (
 		<ViewportLimiter>
 			<Suspense>
-				<UsersBlockProvider>
-					<UsersList />
-				</UsersBlockProvider>
+				<UsersList />
 			</Suspense>
 		</ViewportLimiter>
 	)

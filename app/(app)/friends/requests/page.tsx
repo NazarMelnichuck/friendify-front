@@ -1,14 +1,12 @@
-"use client"
+import { Metadata } from "next"
+import { FriendsRequestsList } from "./components/friends-requests-list"
 
-import {
-	FriendsRequestsList
-} from "./components/friends-requests-list/ui/friends-requests-list"
-import { UsersBlockProvider } from "@/widgets/users-block"
+export const metadata: Metadata = {
+	title: "Friendify | Friends Requests",
+}
 
 export default function FriendsRequestsPage() {
 	return (
-		<UsersBlockProvider>
-			<FriendsRequestsList />
-		</UsersBlockProvider>
+		<FriendsRequestsList />
 	)
 };

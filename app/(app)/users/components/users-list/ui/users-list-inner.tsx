@@ -1,18 +1,17 @@
-"use client"
-
 import { FC } from "react"
-import { useFriendsInvitesListApi } from "../api/use-friends-invites-list-api"
+
+import { useGetUsersApi } from "../api/get-users-api"
 import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
 
-export const FriendsInvitesList: FC = () => {
+export const UsersListInner: FC = () => {
 	const {
 		page,
 		searchValue,
 	} = useUsersBlockContext()
 
-	const { data, isLoading, isFetching } = useFriendsInvitesListApi({
+	const { data, isLoading, isFetching } = useGetUsersApi({
 		page: page,
-		q: searchValue,
+		q: searchValue
 	})
 
 	return (
@@ -21,9 +20,7 @@ export const FriendsInvitesList: FC = () => {
 			paginationMeta={ data?.meta }
 			isLoading={ isLoading }
 			isFetching={ isFetching }
-			skeletonsCount={ 5 }
-			emptyMessage="You have no friend invites"
-			removeOnFriendStatusChange
+			emptyMessage="No users found"
 		/>
 	)
 }

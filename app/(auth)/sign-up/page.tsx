@@ -1,6 +1,11 @@
 import { Block } from "@/shared"
 import { SignUpForm } from "@/feature/sign-up"
 import Link from "next/link"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+	title: "Friendify | Sign Up",
+}
 
 export default function RegistrationPage() {
 	return (

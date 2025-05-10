@@ -1,12 +1,12 @@
-"use client"
+import { FriendsInvitesList } from "./components/friends-invites-list"
+import { Metadata } from "next"
 
-import { UsersBlockProvider } from "@/widgets/users-block"
-import { FriendsInvitesList } from "./components/friends-invites-list/ui/friends-invites-list"
+export const metadata: Metadata = {
+	title: "Friendify | Friends Invites",
+}
 
 export default function FriendsInvitesPage() {
 	return (
-		<UsersBlockProvider>
-			<FriendsInvitesList />
-		</UsersBlockProvider>
+		<FriendsInvitesList />
 	)
 }

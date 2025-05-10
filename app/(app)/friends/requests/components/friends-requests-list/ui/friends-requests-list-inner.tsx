@@ -1,10 +1,9 @@
-"use client"
 
 import { FC } from "react"
 import { useFriendsRequestsListApi } from "../api/use-friends-requests-list-api"
 import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
 
-export const FriendsRequestsList: FC = () => {
+export const FriendsRequestsListInner: FC = () => {
 	const {
 		page,
 		searchValue

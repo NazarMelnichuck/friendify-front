@@ -1,17 +1,19 @@
+"use client"
+
 import { FC } from "react"
 
-import { useGetUsersApi } from "../api/get-users-api"
+import { useFriendsListApi } from "../api/use-friends-list-api"
 import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
 
-export const UsersList: FC = () => {
+export const FriendsListInner: FC = () => {
 	const {
 		page,
 		searchValue,
 	} = useUsersBlockContext()
 
-	const { data, isLoading, isFetching } = useGetUsersApi({
+	const { data, isLoading, isFetching } = useFriendsListApi({
 		page: page,
-		q: searchValue
+		q: searchValue,
 	})
 
 	return (
@@ -20,7 +22,8 @@ export const UsersList: FC = () => {
 			paginationMeta={ data?.meta }
 			isLoading={ isLoading }
 			isFetching={ isFetching }
-			emptyMessage="No users found"
+			emptyMessage="Friends not found"
+			removeOnFriendStatusChange
 		/>
 	)
 }
