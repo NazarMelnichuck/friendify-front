@@ -3,7 +3,7 @@
 import { cookies } from "next/headers"
 import { $axiosServer } from "@/shared/api/axios-instance"
 
-export const serverAxios = async <T>(route: string, params?: Record<string, string>): Promise<T | undefined> => {
+export const serverAxios = async <T>(route: string, params?: Record<string, string | number>): Promise<T | undefined> => {
 	const cookie = await cookies()
 
 	try {
