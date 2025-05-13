@@ -12,6 +12,8 @@ import { clsx } from "clsx"
 type Props = {
     name: string;
 	placeholder: string;
+	onDelete?: (file: File) => void;
+	onChange?: (file: File | null) => void;
 };
 
 const ValueComponent: FileInputProps["valueComponent"] = ({ value }) => {
@@ -43,7 +45,7 @@ const ValueComponent: FileInputProps["valueComponent"] = ({ value }) => {
 	)
 };
 
-export const FormFile: FC<Props> = ({ name, placeholder }) => {
+export const FormFile: FC<Props> = ({ name, placeholder, onDelete, onChange }) => {
 	const {
 		control,
 		getValues,
@@ -72,13 +74,19 @@ export const FormFile: FC<Props> = ({ name, placeholder }) => {
 								}}
 								value={ getValues(name) }
 								valueComponent={ ValueComponent }
-								onChange={ (file) => {setValue(name, file)} }
+								onChange={ (file) => {
+									onChange?.(file)
+									setValue(name, file)
+								} }
 							/>
 							{ getValues(name) && (
 								<Button
 									variant="destructive"
 									type="button"
-									onClick={ () => setValue(name, null) }
+									onClick={ () => {
+										onDelete?.(getValues(name))
+										setValue(name, null)
+									} }
 								>
 									<Trash2 />
 								</Button>

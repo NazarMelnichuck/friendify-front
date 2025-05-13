@@ -1,4 +1,4 @@
-import { FC, useEffect } from "react"
+import { FC, useEffect, useState } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button, FormFile, FormInput, FormPhone, useUserStore } from "@/shared"
@@ -11,6 +11,8 @@ type Props = {
 };
 
 export const UpdateProfileForm: FC<Props> = ({ onSuccess }) => {
+	const [ isAvatarChange, setIsAvatarChange ] = useState(false)
+
 	const methods = useForm<UpdateProfileType>({
 		resolver: zodResolver(UpdateProfileSchema),
 	})
@@ -50,6 +52,8 @@ export const UpdateProfileForm: FC<Props> = ({ onSuccess }) => {
 			}
 		})
 
+		formData.append("is_avatar_change", isAvatarChange ? "1" : "0")
+
 		mutate(formData)
 	}
 
@@ -87,6 +91,8 @@ export const UpdateProfileForm: FC<Props> = ({ onSuccess }) => {
 					<FormFile
 						name="image"
 						placeholder="Add image"
+						onChange={ () => setIsAvatarChange(true) }
+						onDelete={ () => setIsAvatarChange(true) }
 					/>
 					{ error &&
 						<p className="text-error">{ error?.message }</p>
