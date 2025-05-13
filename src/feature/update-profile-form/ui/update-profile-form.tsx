@@ -25,7 +25,6 @@ export const UpdateProfileForm: FC<Props> = ({ onSuccess }) => {
 	}, [ isSuccess ])
 
 	useEffect(() => {
-		console.log(user)
 		Object.entries(user).forEach(([ key, value ]) => {
 
 			if (value && key === "info") {
@@ -43,13 +42,14 @@ export const UpdateProfileForm: FC<Props> = ({ onSuccess }) => {
 	}, [ user ])
 
 	const updateProfile = (data: UpdateProfileType) => {
+		console.log(data)
 		const formData = new FormData()
 
 		Object.entries(data).forEach(([ key, value ]) => {
 			if (value instanceof Date) {
 				formData.append(key, value.toISOString())
-			} else if (value) {
-				formData.append(key, value)
+			} else {
+				formData.append(key, value ?? "")
 			}
 		})
 
@@ -88,6 +88,10 @@ export const UpdateProfileForm: FC<Props> = ({ onSuccess }) => {
 					<FormDate
 						name="birthday"
 						placeholder="Birthday"
+					/>
+					<FormInput
+						name="location"
+						placeholder="Location"
 					/>
 					<FormFile
 						name="image"

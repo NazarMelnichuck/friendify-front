@@ -7,6 +7,7 @@ export const UpdateProfileSchema = z.object({
 	phone: z.string().nullable(),
 	work: z.string().nullable(),
 	birthday: z.date().optional(),
+	location: z.string().optional(),
 	image: z.instanceof(File).or(z.string()).nullable(),
 })
 
