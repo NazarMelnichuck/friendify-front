@@ -4,6 +4,8 @@ import { useNotificationsStore } from "@/shared/stores"
 import { Message, MessageReadStatus } from "@/widgets/massages/model/types"
 import { useMessageStatusWs } from "@/widgets/massages/api/use-message-status-ws"
 import { checkIsNewMessageScrolled } from "@/widgets/massages/lib/check-is-new-message-scrolled"
+import { FriendStatusValue } from "@/feature/friendship-button/model/type"
+import { FriendStatus } from "../../../../global"
 
 type Props = {
 	children: ReactNode
@@ -12,6 +14,9 @@ type Props = {
 type MessagesContextType = {
 	messagesContainerRef: React.MutableRefObject<HTMLDivElement | null>
 
+	messagesIsAllowed: boolean
+	setMessagesIsAllowed: Dispatch<React.SetStateAction<boolean>>
+	
 	pageRead: number
 	setPageRead: Dispatch<React.SetStateAction<number>>
 
@@ -46,6 +51,8 @@ type MessagesContextType = {
 const MessagesContext = createContext<MessagesContextType | undefined>(undefined);
 
 export const MessagesProvider = ({ children }: Props) => {
+	const [ messagesIsAllowed, setMessagesIsAllowed ] = useState(false)
+
 	const [ pageRead, setPageRead ] = useState(1)
 	const [ pageUnread, setPageUnread ] = useState(1)
 
@@ -231,6 +238,9 @@ export const MessagesProvider = ({ children }: Props) => {
 	const values = useMemo(() => ({
 		messagesContainerRef,
 
+		messagesIsAllowed,
+		setMessagesIsAllowed,
+
 		pageRead,
 		setPageRead,
 
@@ -281,8 +291,9 @@ export const MessagesProvider = ({ children }: Props) => {
 /**
  * Hook for getting messages context
  * @param chatId param for initializing messages
+ * @param friendStatus
  */
-export const useMessagesContext = (chatId?: number | null | undefined) => {
+export const useMessagesContext = (chatId?: number | null, friendStatus?: FriendStatus | null) => {
 	const context = useContext(MessagesContext);
 
 	if (!context) {
@@ -290,6 +301,15 @@ export const useMessagesContext = (chatId?: number | null | undefined) => {
 	}
 
 	const { chat } = useNotificationsStore();
+
+	useEffect(() => {
+		if (!friendStatus) return
+
+		const messagesIsAllowed = friendStatus.status === FriendStatusValue.NOT_FRIEND ||
+			 friendStatus.status === FriendStatusValue.PENDING
+
+		context.setMessagesIsAllowed(messagesIsAllowed)
+	}, [ friendStatus ])
 
 	useEffect(() => {
 		if (chatId) {

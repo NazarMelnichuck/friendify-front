@@ -17,6 +17,7 @@ import { checkIsNewMessageScrolled } from "@/widgets/massages/lib/check-is-new-m
 import { useScrollBottomMessagesApi } from "@/widgets/massages/api/use-scroll-bottom-messages-api"
 import { useUserStore } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
+import { MessageRefused } from "@/widgets/massages/ui/components/message-refused"
 
 export const Messages: FC = () => {
 	const [ pageRead, setPageRead ] = useState(1)
@@ -46,6 +47,8 @@ export const Messages: FC = () => {
 	const newMessage = useGetMessageWs({ chatId: readData?.chat_id })
 
 	const {
+		messagesIsAllowed,
+		setMessagesIsAllowed,
 		messages,
 		newMessagesCount,
 		setMessagesHandler,
@@ -55,7 +58,9 @@ export const Messages: FC = () => {
 		scrollMessagesHandle,
 		messagesContainerRef,
 		deleteAllMessagesHandle
-	} = useMessagesContext(readData?.chat_id)
+	} = useMessagesContext(readData?.chat_id, readData?.friend.friend_status)
+
+	console.log(messagesIsAllowed)
 
 	const { chat } = useNotificationsStore()
 
@@ -158,11 +163,22 @@ export const Messages: FC = () => {
 					/>
 				) }
 			</div>
-			<MessageInput
-				chatId={ readData.chat_id }
-				friendId={ readData.friend.id }
-				onSubmit={ () => setIsNewMyMessage?.(true) }
-			/>
+			{
+				messagesIsAllowed
+					? (
+						<MessageRefused
+							id={ readData.friend.id }
+							friendStatus={ readData.friend.friend_status }
+							onMessageAllowed={ setMessagesIsAllowed }
+						/>
+					) : (
+						<MessageInput
+							chatId={ readData.chat_id }
+							friendId={ readData.friend.id }
+							onSubmit={ () => setIsNewMyMessage?.(true) }
+						/>
+					)
+			}
 		</div>
 	)
 }
