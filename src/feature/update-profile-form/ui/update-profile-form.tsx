@@ -25,6 +25,7 @@ export const UpdateProfileForm: FC<Props> = ({ onSuccess }) => {
 	}, [ isSuccess ])
 
 	useEffect(() => {
+		console.log(user)
 		Object.entries(user).forEach(([ key, value ]) => {
 
 			if (value && key === "info") {
