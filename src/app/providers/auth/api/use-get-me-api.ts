@@ -1,12 +1,16 @@
 import { useQuery } from "react-query";
 import { $axios } from "@/shared/api/axios-instance";
 import { UserFull } from "@/entities/profile-user-info/model/types"
+import { FriendStatus } from "../../../../../global"
 
 type MeResponse = {
 	data: UserFull
 	notifications: {
 		chats: number
-		friend_requests: number
+		friend_request_relations: {
+			data: FriendStatus[]
+			friend_requests: number
+		}
 	}
 	token: string
 }

@@ -17,7 +17,7 @@ export const LinksList = () => {
 			case routes.messages.href:
 				return chat.unreadChats > 0;
 			case routes.friends.href:
-				return friends.count > 0
+				return friends.friend_requests_count > 0
 			default:
 				return false
 		}
@@ -28,7 +28,7 @@ export const LinksList = () => {
 			case routes.messages.href:
 				return chat.unreadChats
 			case routes.friends.href:
-				return friends.count
+				return friends.friend_requests_count
 			default:
 				return false
 		}

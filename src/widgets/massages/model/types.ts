@@ -16,6 +16,7 @@ export type GetMessagesRes = {
 	data: Message[]
 	friend: User
 	chat_id: number | null
+	allow_chat: boolean
 	meta: Meta
 }
 

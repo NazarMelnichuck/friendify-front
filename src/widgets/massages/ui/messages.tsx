@@ -3,7 +3,6 @@
 import { FC, useEffect, useState } from "react"
 import { useParams } from "next/navigation"
 
-import { MessageInput } from "@/feature/send-massage/ui/massage-input"
 import { useGetMessageWs } from "@/widgets/massages/api/use-get-message-ws"
 import { useGetReadMessagesApi } from "@/widgets/massages/api/use-get-read-messages-api"
 import { MassagesInner } from "@/widgets/massages/ui/components/massages-inner"
@@ -17,7 +16,7 @@ import { checkIsNewMessageScrolled } from "@/widgets/massages/lib/check-is-new-m
 import { useScrollBottomMessagesApi } from "@/widgets/massages/api/use-scroll-bottom-messages-api"
 import { useUserStore } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
-import { MessageRefused } from "@/widgets/massages/ui/components/message-refused"
+import { MessagesBottom } from "@/widgets/massages/ui/components/messages-bottom"
 
 export const Messages: FC = () => {
 	const [ pageRead, setPageRead ] = useState(1)
@@ -47,20 +46,15 @@ export const Messages: FC = () => {
 	const newMessage = useGetMessageWs({ chatId: readData?.chat_id })
 
 	const {
-		messagesIsAllowed,
-		setMessagesIsAllowed,
 		messages,
 		newMessagesCount,
 		setMessagesHandler,
-		setIsNewMyMessage,
 		setNewMessagesHandler,
 		isScrollButtonVisible,
 		scrollMessagesHandle,
 		messagesContainerRef,
 		deleteAllMessagesHandle
-	} = useMessagesContext(readData?.chat_id, readData?.friend.friend_status)
-
-	console.log(messagesIsAllowed)
+	} = useMessagesContext(readData?.chat_id)
 
 	const { chat } = useNotificationsStore()
 
@@ -163,22 +157,11 @@ export const Messages: FC = () => {
 					/>
 				) }
 			</div>
-			{
-				messagesIsAllowed
-					? (
-						<MessageRefused
-							id={ readData.friend.id }
-							friendStatus={ readData.friend.friend_status }
-							onMessageAllowed={ setMessagesIsAllowed }
-						/>
-					) : (
-						<MessageInput
-							chatId={ readData.chat_id }
-							friendId={ readData.friend.id }
-							onSubmit={ () => setIsNewMyMessage?.(true) }
-						/>
-					)
-			}
+			<MessagesBottom
+				chat_id={ readData.chat_id }
+				friend={ readData.friend }
+				allowChat={ readData.allow_chat }
+			/>
 		</div>
 	)
 }

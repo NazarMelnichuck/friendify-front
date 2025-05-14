@@ -291,9 +291,8 @@ export const MessagesProvider = ({ children }: Props) => {
 /**
  * Hook for getting messages context
  * @param chatId param for initializing messages
- * @param friendStatus
  */
-export const useMessagesContext = (chatId?: number | null, friendStatus?: FriendStatus | null) => {
+export const useMessagesContext = (chatId?: number | null) => {
 	const context = useContext(MessagesContext);
 
 	if (!context) {
@@ -301,15 +300,6 @@ export const useMessagesContext = (chatId?: number | null, friendStatus?: Friend
 	}
 
 	const { chat } = useNotificationsStore();
-
-	useEffect(() => {
-		if (!friendStatus) return
-
-		const messagesIsAllowed = friendStatus.status === FriendStatusValue.NOT_FRIEND ||
-			 friendStatus.status === FriendStatusValue.PENDING
-
-		context.setMessagesIsAllowed(messagesIsAllowed)
-	}, [ friendStatus ])
 
 	useEffect(() => {
 		if (chatId) {

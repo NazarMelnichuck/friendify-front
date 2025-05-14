@@ -68,7 +68,7 @@ export default function FriendsLayout({ children }: Props) {
 	const getIndicatorLabel = (href: string) => {
 		switch (href) {
 			case tabs.invites.href:
-				return friends.count
+				return friends.friend_requests_count
 			default:
 				return
 		}

@@ -18,8 +18,8 @@ export const MessageRefused: FC<Props> = ({ id, friendStatus, onMessageAllowed }
 	}
 
 	return (
-		<div className="flex items-center justify-between bg-white px-4 py-6">
-			<div>
+		<div className="flex flex-col items-center justify-between gap-5 bg-white px-4 py-6 md:flex-row">
+			<div className="w-full text-center md:text-left">
 				<p>Sending messages is not available to this user</p>
 				<p>Add this user to yours friend list</p>
 			</div>
