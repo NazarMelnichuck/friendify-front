@@ -11,6 +11,8 @@ enum FriendNotificationType {
 	NEW_REQUEST = "new_request",
 	FRIEND_REQUEST_ACCEPTED = "friend_request_accepted",
 	SENDER_CANCEL_REQUEST = "sender_cancel_request",
+	RECEIVER_CANCEL_REQUEST = "receiver_cancel_request",
+	FRIEND_DELETED = "friend_deleted",
 }
 
 export interface FriendNotification extends NotificationBase {
@@ -27,6 +29,8 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 			...user.friend_status,
 			is_sender: false
 		}
+
+		console.log("new friend request", user.friend_status)
 
 		newRelationHandler(friendStatus)
 
@@ -46,6 +50,8 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 	} else if (notification_type === FriendNotificationType.FRIEND_REQUEST_ACCEPTED) {
 		removeRelationHandler(user.friend_status)
 
+		console.log("friend request accepted", user.friend_status)
+
 		toast(() => (
 			<FriendToast
 				user={ user }
@@ -61,11 +67,22 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 			/>
 		))
 	} else if (notification_type === FriendNotificationType.SENDER_CANCEL_REQUEST) {
+		removeRelationHandler(user.friend_status)
+
+		console.log("friend request canceled", user.friend_status)
+
 		toast(() => (
 			<FriendToast
 				user={ user }
 				message="Oops! This user has canceled the invite"
 			/>
 		))
+	} else if (notification_type === FriendNotificationType.RECEIVER_CANCEL_REQUEST) {
+		removeRelationHandler(user.friend_status)
+
+		console.log("friend request canceled", user.friend_status)
+	} else if (notification_type === FriendNotificationType.FRIEND_DELETED) {
+
+		console.log("friend deleted", user.friend_status)
 	}
 }

@@ -1,4 +1,4 @@
-import { ImmerStateCreator } from "@/shared"
+import { ImmerSliceCreator } from "@/shared"
 import { NotificationsStore } from "@/shared/stores/notification-store/types"
 
 export type ChatItem = {
@@ -22,7 +22,7 @@ export type ChatSlice = {
 	chat: Chat
 };
 
-export const createChatSlice: ImmerStateCreator<ChatSlice> = (set) => ({
+export const createChatSlice: ImmerSliceCreator<NotificationsStore, ChatSlice> = (set) => ({
 	chat: {
 		unreadChats: 0,
 		chatItems: [],

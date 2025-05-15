@@ -8,8 +8,8 @@ import { createFriendsSlice } from "@/shared/stores/notification-store/slices/fr
  * Zustand stores for notifications state
  */
 export const useNotificationsStore = create<NotificationsStore>()(
-	immer((set) => ({
-		...createChatSlice(set),
-		...createFriendsSlice(set)
+	immer((set, get, store) => ({
+		...createChatSlice(set, get, store),
+		...createFriendsSlice(set, get, store)
 	}))
 );
