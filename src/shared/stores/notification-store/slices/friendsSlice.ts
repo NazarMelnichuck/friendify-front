@@ -7,6 +7,7 @@ export type FriendsSlice = {
 		friend_requests_count: number;
 		friendRelationsData: FriendStatusWithUser[],
 		setFriendRequestRelation: (relation: FriendStatusWithUser | FriendStatusWithUser[]) => void;
+		decrementFriendRequestCount: () => void;
 	}
 };
 
@@ -31,6 +32,12 @@ export const createFriendsSlice: ImmerSliceCreator<NotificationsStore, FriendsSl
 					if (!relation.is_sender && relation.status === FriendStatusValue.PENDING) {
 						state.friends.friend_requests_count += 1;
 					}
+				}
+			}),
+		decrementFriendRequestCount: () =>
+			set((state) => {
+				if (state.friends.friend_requests_count > 0) {
+					state.friends.friend_requests_count -= 1;
 				}
 			}),
 	},

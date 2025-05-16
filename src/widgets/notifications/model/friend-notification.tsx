@@ -23,6 +23,7 @@ export interface FriendNotification extends NotificationBase {
 
 export const friendNotification = ({ notification_type, user }: FriendNotification) => {
 	const setFriendRequestRelation = useNotificationsStore.getState().friends.setFriendRequestRelation
+	const decrementFriendRequestCount = useNotificationsStore.getState().friends.decrementFriendRequestCount
 
 	const friendStatus = {
 		...user.friend_status,
@@ -34,8 +35,6 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 			...friendStatus,
 			is_sender: false
 		}
-
-		console.log("new friend request", friendStatus)
 
 		setFriendRequestRelation({ ...friendStatus, status: FriendStatusValue.PENDING, is_sender: false })
 
@@ -55,8 +54,6 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 	} else if (notification_type === FriendNotificationType.FRIEND_REQUEST_ACCEPTED) {
 		setFriendRequestRelation({ ...friendStatus, status: FriendStatusValue.FRIEND });
 
-		console.log("friend request accepted", friendStatus)
-
 		toast(() => (
 			<FriendToast
 				user={ user }
@@ -73,10 +70,11 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 		))
 	} else if (
 		notification_type === FriendNotificationType.SENDER_CANCEL_REQUEST ||
-		notification_type === FriendNotificationType.RECEIVER_CANCEL_REQUEST ||
-		notification_type === FriendNotificationType.FRIEND_DELETED
+		notification_type === FriendNotificationType.RECEIVER_CANCEL_REQUEST
 	) {
-		console.log("friend deleted", { ...friendStatus, status: FriendStatusValue.NOT_FRIEND })
+		setFriendRequestRelation({ ...friendStatus, status: FriendStatusValue.NOT_FRIEND });
+		decrementFriendRequestCount()
+	} else if (notification_type === FriendNotificationType.FRIEND_DELETED) {
 		setFriendRequestRelation({ ...friendStatus, status: FriendStatusValue.NOT_FRIEND });
 	}
 }

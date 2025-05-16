@@ -22,6 +22,7 @@ export const FriendshipButton: FC<Props> = ({
 
 	const setFriendRequestRelation = useNotificationsStore(state => state.friends.setFriendRequestRelation)
 	const friendsRelationsData = useNotificationsStore(state => state.friends.friendRelationsData)
+	const decrementFriendRequestCount = useNotificationsStore(state => state.friends.decrementFriendRequestCount)
 
 	useEffect(() => {
 		const relation = friendsRelationsData.find(item => item.user_id === id)
@@ -43,6 +44,15 @@ export const FriendshipButton: FC<Props> = ({
 			...safeFriendStatus,
 			user_id: id,
 		});
+
+		if (!safeFriendStatus.is_sender) {
+			if (
+				safeFriendStatus.status === FriendStatusValue.NOT_FRIEND ||
+				safeFriendStatus.status === FriendStatusValue.FRIEND
+			) {
+				decrementFriendRequestCount()
+			}
+		}
 
 		onStatusChange?.(id, safeFriendStatus);
 	}
