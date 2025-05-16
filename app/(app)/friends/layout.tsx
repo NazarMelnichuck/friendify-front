@@ -81,7 +81,7 @@ export default function FriendsLayout({ children }: Props) {
 				value={ value }
 				onChange={ onChangeHandler }
 				classNames={{
-					root: "h-full"
+					root: "h-full pt-3",
 				}}
 			>
 				<Tabs.List ref={ rootRef }>
