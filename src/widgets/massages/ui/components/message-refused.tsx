@@ -8,8 +8,6 @@ type Props = {
 };
 
 export const MessageRefused: FC<Props> = ({ id, friendStatus }) => {
-
-	console.log("messageRefused", friendStatus)
 	return (
 		<div className="flex flex-col items-center justify-between gap-5 bg-white px-4 py-6 md:flex-row">
 			<div className="w-full text-center md:text-left">

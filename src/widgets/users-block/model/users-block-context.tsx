@@ -58,7 +58,7 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 			user?.friend_status.status !== FriendStatusValue.FRIEND &&
 			(newStatus.status === FriendStatusValue.FRIEND || newStatus.status === FriendStatusValue.NOT_FRIEND)) {
 			if (user?.friend_status) {
-				friends.removeFriendRelation({
+				friends.setFriendRequestRelation({
 					...user.friend_status,
 					user_id: userId,
 				})

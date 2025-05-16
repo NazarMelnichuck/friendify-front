@@ -33,8 +33,6 @@ export const MessagesBottom: FC<Props> = ({ friend, chat_id, allowChat }) => {
 		}
 	}, [ friendsRelationsData ])
 
-	console.log("userRelation", userRelation)
-
 	useEffect(() => {
 		if (!userRelation) return
 
