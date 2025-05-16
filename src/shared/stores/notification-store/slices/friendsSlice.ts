@@ -1,41 +1,44 @@
-import { FriendStatus } from "../../../../../global"
 import { ImmerSliceCreator } from "@/shared"
-import { NotificationsStore } from "@/shared/stores/notification-store/types"
+import { FriendStatusWithUser, NotificationsStore } from "@/shared/stores/notification-store/types"
 
 export type FriendsSlice = {
 	friends: {
 		friend_requests_count: number;
-		friendRequestRelationsData: FriendStatus[]
-		setFriendRequestRelation: (friendStatus: FriendStatus | FriendStatus[]) => void;
-		removeFriendRequestRelation: (friendStatus: FriendStatus) => void;
+		friendRelationsData: FriendStatusWithUser[],
+		setFriendRequestRelation: (relation: FriendStatusWithUser | FriendStatusWithUser[]) => void;
+		removeFriendRelation: (relation: FriendStatusWithUser) => void;
 		setFriendRequestsCount: (count: number) => void;
 	}
 };
 
-export const createFriendsSlice: ImmerSliceCreator<NotificationsStore, FriendsSlice> = (set, get) => ({
+export const createFriendsSlice: ImmerSliceCreator<NotificationsStore, FriendsSlice> = (set) => ({
 	friends: {
 		friend_requests_count: 0,
-		friendRequestRelationsData: [],
+		friendRelationsData: [],
 		setFriendRequestsCount: (count) =>
 			set((state) => {
 				state.friends.friend_requests_count = count;
 			}),
-		setFriendRequestRelation: (friendStatus) =>
+		setFriendRequestRelation: (relation) =>
 			set((state) => {
-				if (Array.isArray(friendStatus)) {
-					state.friends.friendRequestRelationsData = friendStatus;
-					state.friends.friend_requests_count = friendStatus.length;
+				if (Array.isArray(relation)) {
+					state.friends.friendRelationsData = relation;
+					state.friends.friend_requests_count = relation.length;
 				} else {
-					state.friends.friendRequestRelationsData.push(friendStatus);
-					state.friends.friend_requests_count += 1;
+					const index = state.friends.friendRelationsData.findIndex(r => r.user_id === relation.user_id);
+
+					if (index !== -1) {
+						state.friends.friendRelationsData[index] = relation;
+					} else {
+						state.friends.friendRelationsData.push(relation);
+					}
 				}
 			}),
-		removeFriendRequestRelation: (friendStatus) =>
-			set((state) => {
-				state.friends.friendRequestRelationsData = state.friends.friendRequestRelationsData.filter(
-					(item) => item.id !== friendStatus.id
-				);
-				state.friends.friend_requests_count = state.friends.friendRequestRelationsData.length;
-			}),
+		removeFriendRelation: (relation) => set((state) => {
+			state.friends.friendRelationsData = state.friends.friendRelationsData.filter(
+				r => r.user_id !== relation.user_id
+			);
+			state.friends.friend_requests_count = state.friends.friendRelationsData.length;
+		}),
 	},
 });

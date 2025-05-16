@@ -1,9 +1,10 @@
-import { FC, useEffect } from "react"
+import { FC, useEffect, useState } from "react"
 import { useMessagesContext } from "@/widgets/massages/model/messages-provider"
 import { MessageRefused } from "@/widgets/massages/ui/components/message-refused"
 import { MessageInput } from "@/feature/send-massage/ui/massage-input"
-import { User } from "../../../../../global"
+import { FriendStatus, User } from "../../../../../global"
 import { useNotificationsStore } from "@/shared/stores"
+import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 
 type Props = {
 	friend: User
@@ -12,30 +13,47 @@ type Props = {
 }
 
 export const MessagesBottom: FC<Props> = ({ friend, chat_id, allowChat }) => {
-	const friendsRelations = useNotificationsStore(state => state.friends.friendRequestRelationsData)
+	const [ userRelation, setUserRelation ] = useState<FriendStatus>(friend.friend_status)
+	const friendsRelationsData = useNotificationsStore(state => state.friends.friendRelationsData)
 
 	const {
-		chatId,
 		messagesIsAllowed,
 		setMessagesIsAllowed,
 		setIsNewMyMessage
 	} = useMessagesContext()
-
+	
 	useEffect(() => {
 		setMessagesIsAllowed(allowChat)
 	}, [ allowChat ])
 
 	useEffect(() => {
+		const relation = friendsRelationsData.find(item => item.user_id === friend.id)
+		if (relation) {
+			setUserRelation(relation)
+		}
+	}, [ friendsRelationsData ])
 
-	}, [ friendsRelations ])
+	console.log("userRelation", userRelation)
+
+	useEffect(() => {
+		if (!userRelation) return
+
+		if (
+			userRelation.status === FriendStatusValue.NOT_FRIEND
+			|| userRelation.status === FriendStatusValue.PENDING
+		){
+			setMessagesIsAllowed(false)
+		} else {
+			setMessagesIsAllowed(true)
+		}
+	}, [ userRelation ])
 
 	return (
 		!messagesIsAllowed
 			? (
 				<MessageRefused
 					id={ friend.id }
-					friendStatus={ friend.friend_status }
-					// onMessageAllowed={ setMessagesIsAllowed }
+					friendStatus={ userRelation }
 				/>
 			) : (
 				<MessageInput

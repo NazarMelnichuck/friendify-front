@@ -270,6 +270,8 @@ export const MessagesProvider = ({ children }: Props) => {
 		scrollMessagesHandle
 	}), [
 		chatId,
+		messagesIsAllowed,
+		setMessagesIsAllowed,
 		messages,
 		newMessagesCount,
 		isNewMyMessage,

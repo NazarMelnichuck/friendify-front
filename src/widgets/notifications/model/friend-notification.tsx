@@ -6,6 +6,7 @@ import { FriendshipButton } from "@/feature/friendship-button"
 import { NavLink } from "@/shared"
 import { Send } from "lucide-react"
 import { useNotificationsStore } from "@/shared/stores"
+import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 
 enum FriendNotificationType {
 	NEW_REQUEST = "new_request",
@@ -21,18 +22,22 @@ export interface FriendNotification extends NotificationBase {
 }
 
 export const friendNotification = ({ notification_type, user }: FriendNotification) => {
-	const newRelationHandler = useNotificationsStore.getState().friends.setFriendRequestRelation
-	const removeRelationHandler = useNotificationsStore.getState().friends.removeFriendRequestRelation
+	const setFriendRequestRelation = useNotificationsStore.getState().friends.setFriendRequestRelation
+
+	const friendStatus = {
+		...user.friend_status,
+		user_id: user.id,
+	}
 
 	if (notification_type === FriendNotificationType.NEW_REQUEST) {
-		const friendStatus = {
-			...user.friend_status,
+		const overwriteFriendStatus = {
+			...friendStatus,
 			is_sender: false
 		}
 
-		console.log("new friend request", user.friend_status)
+		console.log("new friend request", friendStatus)
 
-		newRelationHandler(friendStatus)
+		setFriendRequestRelation({ ...friendStatus, status: FriendStatusValue.PENDING, is_sender: false })
 
 		toast(() => (
 			<FriendToast
@@ -41,16 +46,16 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 				actions={
 					<FriendshipButton
 						id={ user.id }
-						friendStatus={ friendStatus }
+						friendStatus={ overwriteFriendStatus }
 						onStatusChange={ () => toast.dismiss() }
 					/>
 				}
 			/>
 		))
 	} else if (notification_type === FriendNotificationType.FRIEND_REQUEST_ACCEPTED) {
-		removeRelationHandler(user.friend_status)
+		setFriendRequestRelation({ ...friendStatus, status: FriendStatusValue.FRIEND });
 
-		console.log("friend request accepted", user.friend_status)
+		console.log("friend request accepted", friendStatus)
 
 		toast(() => (
 			<FriendToast
@@ -66,23 +71,12 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 				}
 			/>
 		))
-	} else if (notification_type === FriendNotificationType.SENDER_CANCEL_REQUEST) {
-		removeRelationHandler(user.friend_status)
-
-		console.log("friend request canceled", user.friend_status)
-
-		toast(() => (
-			<FriendToast
-				user={ user }
-				message="Oops! This user has canceled the invite"
-			/>
-		))
-	} else if (notification_type === FriendNotificationType.RECEIVER_CANCEL_REQUEST) {
-		removeRelationHandler(user.friend_status)
-
-		console.log("friend request canceled", user.friend_status)
-	} else if (notification_type === FriendNotificationType.FRIEND_DELETED) {
-
-		console.log("friend deleted", user.friend_status)
+	} else if (
+		notification_type === FriendNotificationType.SENDER_CANCEL_REQUEST ||
+		notification_type === FriendNotificationType.RECEIVER_CANCEL_REQUEST ||
+		notification_type === FriendNotificationType.FRIEND_DELETED
+	) {
+		console.log("friend deleted", { ...friendStatus, status: FriendStatusValue.NOT_FRIEND })
+		setFriendRequestRelation({ ...friendStatus, status: FriendStatusValue.NOT_FRIEND });
 	}
 }

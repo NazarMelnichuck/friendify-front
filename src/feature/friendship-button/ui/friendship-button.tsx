@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, SetStateAction, useState } from "react"
+import { FC, SetStateAction, useEffect, useState } from "react"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
 import { AcceptButton } from "@/feature/friendship-button/ui/components/accept-button"
 import { FollowButton } from "@/feature/friendship-button/ui/components/follow-button"
@@ -18,6 +18,10 @@ export const FriendshipButton: FC<Props> = ({
 	onStatusChange,
 }) => {
 	const [ localStatus, setLocalStatus ] = useState<FriendStatus | null>(friendStatus)
+
+	useEffect(() => {
+		setLocalStatus(friendStatus);
+	}, [ friendStatus ]);
 
 	const updateFriendStatus = (newFriendStatus: SetStateAction<FriendStatus>) => {
 		setLocalStatus(newFriendStatus as FriendStatus)
