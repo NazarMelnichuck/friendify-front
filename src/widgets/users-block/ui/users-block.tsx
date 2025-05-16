@@ -62,7 +62,7 @@ export const UsersBlock: FC<Props> = ({
 	}, [ usersApiData ]);
 
 	const onFriendStatusChange = (userId: number, newStatus: FriendStatus) => {
-		updateUserStatus(userId, newStatus)
+		// updateUserStatus(userId, newStatus)
 
 		if (removeOnFriendStatusChange) removeUserFromList(userId)
 	}
