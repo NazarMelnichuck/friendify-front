@@ -22,6 +22,8 @@ export interface FriendNotification extends NotificationBase {
 }
 
 export const friendNotification = ({ notification_type, user }: FriendNotification) => {
+	const inCurrentChatPage = window.location.pathname.includes("/messages/" + user.username)
+
 	const setFriendRequestRelation = useNotificationsStore.getState().friends.setFriendRequestRelation
 	const decrementFriendRequestCount = useNotificationsStore.getState().friends.decrementFriendRequestCount
 
@@ -38,6 +40,8 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 
 		setFriendRequestRelation({ ...friendStatus, status: FriendStatusValue.PENDING, is_sender: false })
 
+		if (inCurrentChatPage) return
+
 		toast(() => (
 			<FriendToast
 				user={ user }
@@ -53,6 +57,8 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 		))
 	} else if (notification_type === FriendNotificationType.FRIEND_REQUEST_ACCEPTED) {
 		setFriendRequestRelation({ ...friendStatus, status: FriendStatusValue.FRIEND });
+
+		if (inCurrentChatPage) return
 
 		toast(() => (
 			<FriendToast
