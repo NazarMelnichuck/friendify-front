@@ -1,6 +1,10 @@
+"use client"
+
 import React, { FC, ReactNode } from "react"
 import { Title } from "@mantine/core"
 import { PostsWidget } from "@/widgets/posts-widget"
+import { PostItem } from "@/entities/post-item"
+import { DeletePostButton } from "@/feature/delete-post-button"
 
 type Props = {
 	userId: number
@@ -22,7 +26,17 @@ export const Profile: FC<Props> = ({
 			<PostsWidget
 				userId={ userId }
 				isMyProfile={ isMyProfile }
-			/>
+			>
+				{ (post) => (
+					<PostItem
+						data={ post }
+						actionsTop={
+							<DeletePostButton postId={ post.id } />
+						}
+						key={ post.id }
+					/>
+				) }
+			</PostsWidget>
 		</div>
 	)
 }
