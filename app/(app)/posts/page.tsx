@@ -1,6 +1,6 @@
 import React from "react"
-import { PostsWidget } from "@/widgets/posts-widget"
 import { Metadata } from "next"
+import { PostInner } from "./post-inner"
 
 export const metadata: Metadata = {
 	title: "Friendify | Posts",
@@ -8,6 +8,6 @@ export const metadata: Metadata = {
 
 export default function Home() {
 	return (
-		<PostsWidget />
+		<PostInner />
 	)
 }
