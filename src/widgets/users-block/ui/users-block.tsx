@@ -15,7 +15,6 @@ type Props = {
 	usersApiData: User[] | null | undefined
 	paginationMeta: Meta | null | undefined
 	isLoading: boolean
-	isFetching: boolean
 	skeletonsCount?: number
 	emptyMessage?: string
 	removeOnFriendStatusChange?: boolean
@@ -25,7 +24,6 @@ export const UsersBlock: FC<Props> = ({
 	usersApiData,
 	paginationMeta,
 	isLoading,
-	isFetching,
 	skeletonsCount = 15,
 	emptyMessage = "No data found",
 	removeOnFriendStatusChange = false
@@ -62,7 +60,7 @@ export const UsersBlock: FC<Props> = ({
 	}, [ usersApiData ]);
 
 	const onFriendStatusChange = (userId: number, newStatus: FriendStatus) => {
-		// updateUserStatus(userId, newStatus)
+		updateUserStatus(userId, newStatus)
 
 		if (removeOnFriendStatusChange) removeUserFromList(userId)
 	}

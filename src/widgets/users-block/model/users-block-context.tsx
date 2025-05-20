@@ -41,6 +41,15 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 	const { users: onlineUsers } = useOnlineUsersStore()
 	const { friends } = useNotificationsStore()
 
+	useEffect(() => {
+		setUsers((prev) => {
+			return prev.map((user) => {
+				const relation = friends.friendRelationsData.find(r => r.user_id === user.id);
+				return relation ? { ...user, friend_status: relation } : user;
+			});
+		});
+	}, [ friends.friendRelationsData ])
+
 	const updateUsersList = (usersData: User[], replace = false) => {
 		setUsers((prev) => {
 			if (replace) return usersData;
@@ -59,7 +68,7 @@ export const UsersBlockProvider: FC<usersBlockContextProps> = ({ children }) => 
 			(newStatus.status === FriendStatusValue.FRIEND || newStatus.status === FriendStatusValue.NOT_FRIEND)) {
 			if (user?.friend_status) {
 				friends.setFriendRequestRelation({
-					...user.friend_status,
+					...newStatus,
 					user_id: userId,
 				})
 			}

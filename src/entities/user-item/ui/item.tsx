@@ -49,7 +49,7 @@ export const Item: FC<Props> = ({
 				<div className="flex flex-col mr-auto min-w-0">
 					<span className="text-[20px] font-bold truncate w-full">{ username }</span>
 				</div>
-				{ friend_status && friend_status.status === FriendStatusValue.FRIEND && (
+				{ friend_status.status === FriendStatusValue.FRIEND && (
 					<Button
 						variant="link"
 						onClick={ (e) => {
