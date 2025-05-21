@@ -1,30 +1,12 @@
-import os from "os"
+import createNextIntlPlugin from "next-intl/plugin"
 
-function getLocalExternalIP() {
-	const interfaces = os.networkInterfaces();
-	for (const interfaceName of Object.keys(interfaces)) {
-		for (const iface of interfaces[interfaceName] || []) {
-			if (iface.family === "IPv4" && !iface.internal) {
-				return iface.address;
-			}
-		}
-	}
-	return "localhost";
-}
-
+/** @type {import('next').NextConfig} */
 const nextConfig = {
-	webpack: (config, { isServer }) => {
+	webpack: (config) => {
 		config.module.rules.push({
 			test: /\.svg$/,
 			use: [ "@svgr/webpack" ],
 		})
-
-		if (process.env.NODE_ENV !== "production") {
-			const ip = getLocalExternalIP();
-			const port = process.env.PORT || 3000;
-			console.log(`> Ready on http://${ip}:${port}`);
-		}
-
 		return config
 	},
 	async rewrites() {
@@ -37,4 +19,10 @@ const nextConfig = {
 	},
 }
 
-export default nextConfig
+const withNextIntl = createNextIntlPlugin({
+	requestConfig: "./src/shared/lib/i18n/request.ts",
+	locales: [ "en", "uk" ],
+	defaultLocale: "uk"
+});
+
+export default withNextIntl(nextConfig);

@@ -15,6 +15,7 @@ type Props = {
 	usersApiData: User[] | null | undefined
 	paginationMeta: Meta | null | undefined
 	isLoading: boolean
+	isFetching?: boolean
 	skeletonsCount?: number
 	emptyMessage?: string
 	removeOnFriendStatusChange?: boolean

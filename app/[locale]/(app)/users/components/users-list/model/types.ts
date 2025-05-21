@@ -1,4 +1,4 @@
-import { Meta, User } from "../../../../../../global"
+import { Meta, User } from "../../../../../../../global"
 
 export type UsersListResponse = {
 	data: User[]

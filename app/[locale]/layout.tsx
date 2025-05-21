@@ -4,6 +4,10 @@ import { Index } from "@/shared"
 import { cookies } from "next/headers"
 import { OgImage } from "@/shared/assets/images"
 import { Metadata } from "next"
+import { NextIntClientProvider } from "@/app/providers/next-int-client-provider"
+import { hasLocale } from "next-intl"
+import { getMessages, routing } from "@/shared/lib/i18n"
+import { notFound } from "next/navigation"
 
 export const metadata: Metadata = {
 	title: "Friendify — Social Media",
@@ -22,13 +26,21 @@ export const metadata: Metadata = {
 	},
 }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children, params }: { children: React.ReactNode, params: Promise<{locale: string}> }) {
 	const cookie = await cookies()
 	const themeCookie = cookie.get("theme")?.value
 
+	const { locale } = await params;
+	const messages = await getMessages(locale);
+	if (!hasLocale(routing.locales, locale)) {
+		notFound();
+	}
+
+	console.log(messages)
+
 	return (
 		<html
-			lang="en"
+			lang={ locale }
 			data-mantine-color-scheme="light"
 			className={ themeCookie === "dark" ? "dark" : "light" }
 		>
@@ -36,7 +48,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 				className="antialiased"
 				cz-shortcut-listen="true"
 			>
-				<Index>{ children }</Index>
+				<Index>
+					<NextIntClientProvider
+						locale={ locale }
+						messages={ messages }
+					>
+						{ children }
+					</NextIntClientProvider>
+				</Index>
 			</body>
 		</html>
 	)
