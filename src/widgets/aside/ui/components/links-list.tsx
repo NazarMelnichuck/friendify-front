@@ -6,12 +6,15 @@ import { usePathname } from "next/navigation"
 import { UserMenu } from "@/feature/user-menu"
 import { useNotificationsStore } from "@/shared/stores"
 import { Indicator } from "@mantine/core"
+import { useTranslations } from "next-intl"
 
 export const LinksList = () => {
 	const currentUrl = usePathname()
 
 	const chatCount = useNotificationsStore(state => state.chat.unreadChats)
 	const friendsCount = useNotificationsStore(state => state.friends.friend_requests_count)
+
+	const t = useTranslations("Aside")
 
 	const checkHasIndicator = (href: string) => {
 		switch (href) {
@@ -57,7 +60,7 @@ export const LinksList = () => {
 								currentUrl === route.href || (route.href !== "/" && currentUrl.startsWith(route.href))
 							}
 						>
-							{ route.icon }<span>{ route.label }</span>
+							{ route.icon }<span>{ t(route.label) }</span>
 						</NavLink>
 					</Indicator>
 				</li>

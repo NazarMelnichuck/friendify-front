@@ -27,5 +27,11 @@
 			"noAccount": "Don't have an account?",
 			"youHaveAccount": "Already have an account?"
 		}
+	},
+	"Aside": {
+		"posts": "Posts",
+		"friends": "Friends",
+		"users": "Users",
+		"messages": "Messages"
 	}
 }
