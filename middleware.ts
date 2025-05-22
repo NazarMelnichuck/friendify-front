@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { routing } from "@/shared/lib/i18n"
 import createMiddleware from "next-intl/middleware"
 
+const intlMiddleware = createMiddleware(routing);
+
 export async function middleware(req: NextRequest) {
 	const currentPath = req.nextUrl.pathname;
 
@@ -24,13 +26,10 @@ export async function middleware(req: NextRequest) {
 	if (currentPath === "/") {
 		return NextResponse.redirect(new URL("/posts", req.nextUrl));
 	}
+
+	return intlMiddleware(req);
 }
 
-export default createMiddleware(routing);
-
 export const config = {
-	matcher: [
-		"/(uk|en)/:path*",
-		"/((?!api|_next|_vercel|.*\\..*).*)"
-	],
+	matcher: [ "/((?!_next|.*\\..*).*)" ]
 };
