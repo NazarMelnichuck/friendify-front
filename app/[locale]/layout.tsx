@@ -26,7 +26,13 @@ export const metadata: Metadata = {
 	},
 }
 
-export default async function RootLayout({ children, params }: { children: React.ReactNode, params: Promise<{locale: string}> }) {
+export default async function RootLayout({
+	children,
+	params
+}: {
+	children: React.ReactNode,
+	params: Promise<{locale: string}>
+}) {
 	const cookie = await cookies()
 	const themeCookie = cookie.get("theme")?.value
 
@@ -35,8 +41,6 @@ export default async function RootLayout({ children, params }: { children: React
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}
-
-	console.log(messages)
 
 	return (
 		<html
