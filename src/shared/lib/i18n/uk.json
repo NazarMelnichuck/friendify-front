@@ -1,6 +1,31 @@
 {
-	"Test": {
-		"test": "тест",
-		"test2": "тест 2"
+	"Auth": {
+		"Form": {
+			"Placeholder": {
+				"email": "Емейл",
+				"username": "Ім’я користувача",
+				"password": "Пароль",
+				"confirmPassword": "Підтвердження паролю"
+			},
+			"Required": {
+				"email": "Емейл є обовʼязковий",
+				"emailValid": "Некоректний емейл",
+				"username": "Ім’я користувача є обовʼязковим",
+				"password": "Пароль є обовʼязковим",
+				"confirmPassword": "Підтвердження паролю є обовʼязковим"
+			}
+		},
+		"Messages": {
+			"incorrectCredentials": "Невірний емейл або пароль",
+			"emailAlreadyTaken": "Такий емейл вже існує",
+			"usernameAlreadyTaken": "Таке ім’я користувача вже зайняте",
+			"passwordsDoNotMatch": "Паролі не збігаються"
+		},
+		"Links": {
+			"signIn": "Увійти",
+			"signUp": "Зареєструватися",
+			"noAccount": "Ще не маєте акаунта?",
+			"youHaveAccount": "Уже маєте акаунт?"
+		}
 	}
 }

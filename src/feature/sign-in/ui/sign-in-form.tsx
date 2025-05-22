@@ -3,36 +3,38 @@
 import React, { FC } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 
-import { Button, FormInput } from "@/shared"
+import { Button, ErrorLabel, FormInput } from "@/shared"
 import { useSignInApi } from "@/feature/sign-in/api/use-sign-in-api"
 import { zodResolver } from "@hookform/resolvers/zod"
 
-import { LoginForm, Schema } from "@/feature/sign-in/model/types"
+import { getSignInSchema } from "@/feature/sign-in/model/types"
+import { useTranslations } from "next-intl"
+import { z } from "zod"
 
 export const SignInForm: FC = () => {
-	const methods = useForm<LoginForm>({
-		resolver: zodResolver(Schema),
-	})
+	const t = useTranslations("Auth")
+
+	const schema = getSignInSchema(t);
+
+	const methods = useForm<z.infer<typeof schema>>({
+		resolver: zodResolver(schema),
+	});
 
 	const { mutate, isLoading, error } = useSignInApi()
-
-	const singIn = (data: LoginForm) => {
-		mutate(data);
-	}
 
 	return (
 		<FormProvider { ...methods }>
 			<form
 				className="flex flex-col gap-4 mb-2"
-				onSubmit={ methods.handleSubmit(singIn) }
+				onSubmit={ methods.handleSubmit((data) => mutate(data)) }
 			>
 				<FormInput
 					name="email"
-					placeholder="Email"
+					placeholder={ t("Form.Placeholder.email") }
 				/>
 				<FormInput
 					name="password"
-					placeholder="Password"
+					placeholder={ t("Form.Placeholder.password") }
 					type="password"
 				/>
 				<Button
@@ -40,13 +42,11 @@ export const SignInForm: FC = () => {
 					isLoading={ isLoading }
 					type="submit"
 				>
-					Sign In
+					{ t("Links.signIn") }
 				</Button>
 			</form>
 			{ error && (
-				<p className="text-error text-sm">
-					{ error.message }
-				</p>
+				<ErrorLabel error={ error.message } />
 			) }
 		</FormProvider>
 	)

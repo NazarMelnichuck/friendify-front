@@ -1,12 +1,20 @@
 import { z } from "zod"
 import { UserState } from "@/shared/stores/use-user-state"
+import type { useTranslations } from "next-intl"
 
-export const Schema = z.object({
-	email: z.string().min(1, "Enter email").email("Invalid email address"),
-	password: z.string(),
-})
+export const getSignInSchema = (t: ReturnType<typeof useTranslations<"Auth">>) => {
+	return z
+		.object({
+			email: z
+				.string()
+				.min(1, { message: t("Form.Required.email") })
+				.email({ message: t("Form.Required.emailValid") }),
 
-export type LoginForm = z.TypeOf<typeof Schema>
+			password: z
+				.string()
+				.min(1, { message: t("Form.Required.password") }),
+		})
+}
 
 export type SignInResponse = {
 	message: string

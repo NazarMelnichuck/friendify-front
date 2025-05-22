@@ -16,6 +16,7 @@ export { NavLink } from "./ui/nav-link"
 export { EmptyMessage } from "./ui/empty-message"
 export { UserImage } from "./ui/user-image"
 export { CustomSkeleton as Skeleton } from "./ui/skeleton/ui/custom-skeleton"
+export { ErrorLabel } from "./ui/error-label"
 
 export { Block } from "./ui/block"
 export { OnlineIndicator } from "./ui/online-indicator"

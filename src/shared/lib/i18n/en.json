@@ -1,6 +1,31 @@
 {
-	"Test": {
-		"test": "test",
-		"test2": "test 2"
+	"Auth": {
+		"Form": {
+			"Placeholder": {
+				"email": "Email",
+				"username": "Username",
+				"password": "Password",
+				"confirmPassword": "Confirm Password"
+			},
+			"Required": {
+				"email": "Email is required",
+				"emailValid": "Email is not valid",
+				"username": "Username is required",
+				"password": "Password is required",
+				"confirmPassword": "Confirm Password is required"
+			}
+		},
+		"Messages": {
+			"incorrectCredentials": "Incorrect email or password",
+			"emailAlreadyTaken": "Email already exists",
+			"usernameAlreadyTaken": "Username already exists",
+			"passwordsDoNotMatch": "Passwords do not match"
+		},
+		"Links": {
+			"signIn": "Sign In",
+			"signUp": "Sign Up",
+			"noAccount": "Don't have an account?",
+			"youHaveAccount": "Already have an account?"
+		}
 	}
 }

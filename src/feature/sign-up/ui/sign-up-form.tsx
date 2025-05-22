@@ -3,15 +3,21 @@
 import React, { FC, useEffect } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 
-import { Button, FormInput, useSetFormErrors } from "@/shared"
+import { Button, ErrorLabel, FormInput, useSetFormErrors } from "@/shared"
 import { zodResolver } from "@hookform/resolvers/zod"
 
-import { Schema, SignUpFormType } from "@/feature/sign-up/model/types"
+import { getSignUpSchema } from "@/feature/sign-up/model/types"
 import { useSignUpApi } from "@/feature/sign-up/api/use-sign-up-api"
 import { useAuth } from "@/app/providers/auth/auth-provider"
+import { useTranslations } from "next-intl"
+import { z } from "zod"
 
 export const SignUpForm: FC = () => {
-	const methods = useForm<SignUpFormType>({
+	const t = useTranslations("Auth")
+
+	const Schema = getSignUpSchema(t)
+
+	const methods = useForm<z.infer<typeof Schema>>({
 		resolver: zodResolver(Schema),
 	})
 
@@ -38,20 +44,20 @@ export const SignUpForm: FC = () => {
 			>
 				<FormInput
 					name="email"
-					placeholder="Email"
+					placeholder={ t("Form.Placeholder.email") }
 				/>
 				<FormInput
 					name="username"
-					placeholder="Username"
+					placeholder={ t("Form.Placeholder.username") }
 				/>
 				<FormInput
 					name="password"
-					placeholder="Password"
+					placeholder={ t("Form.Placeholder.password") }
 					type="password"
 				/>
 				<FormInput
 					name="c_password"
-					placeholder="Confirm Password"
+					placeholder={ t("Form.Placeholder.confirmPassword") }
 					type="password"
 				/>
 				<Button
@@ -59,13 +65,11 @@ export const SignUpForm: FC = () => {
 					isLoading={ isLoading }
 					type="submit"
 				>
-					Sign Up
+					{ t("Links.signUp") }
 				</Button>
 			</form>
 			{ error && (
-				<p className="text-error text-sm">
-					{ error.message }
-				</p>
+				<ErrorLabel error={ error.message } />
 			) }
 		</FormProvider>
 	)
