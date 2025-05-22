@@ -4,30 +4,33 @@ import createMiddleware from "next-intl/middleware"
 
 const intlMiddleware = createMiddleware(routing);
 
-export async function middleware(req: NextRequest) {
-	const currentPath = req.nextUrl.pathname;
 
-	if (
-		currentPath.startsWith("/_next/") ||
-		currentPath.startsWith("/api/") ||
-		currentPath.startsWith("/favicon.ico")
-	) {
-		return NextResponse.next();
+export async function middleware(req: NextRequest) {
+	const { pathname, locale } = req.nextUrl;
+
+	const intlResponse = intlMiddleware(req);
+	if (intlResponse && intlResponse.status === 307) {
+		return intlResponse;
 	}
 
 	const token = req.cookies.get("token")?.value;
+	const isAuthPage = pathname.includes("/sign-in") || pathname.includes("/sign-up");
+	const currentLocale = locale || routing.defaultLocale;
 
-	if (!token && currentPath !== "/sign-in" && currentPath !== "/sign-up") {
-		return NextResponse.redirect(new URL("/sign-in", req.nextUrl));
-	} else if (token && currentPath === "/sign-in") {
-		return NextResponse.redirect(new URL("/posts", req.nextUrl));
+
+	if (!token && !isAuthPage) {
+		return NextResponse.redirect(new URL(`/${currentLocale}/sign-in`, req.url));
 	}
 
-	if (currentPath === "/") {
-		return NextResponse.redirect(new URL("/posts", req.nextUrl));
+	if (token && pathname.includes("/sign-in")) {
+		return NextResponse.redirect(new URL(`/${currentLocale}/posts`, req.url));
 	}
 
-	return intlMiddleware(req);
+	if (pathname === `/${currentLocale}` || pathname === "/") {
+		return NextResponse.redirect(new URL(`/${currentLocale}/posts`, req.url));
+	}
+
+	return intlResponse;
 }
 
 export const config = {
