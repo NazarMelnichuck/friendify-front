@@ -2,8 +2,11 @@
 import { FC } from "react"
 import { useFriendsRequestsListApi } from "../api/use-friends-requests-list-api"
 import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
+import { useTranslations } from "next-intl"
 
 export const FriendsRequestsListInner: FC = () => {
+	const t = useTranslations("Friends")
+
 	const {
 		page,
 		searchValue
@@ -21,7 +24,8 @@ export const FriendsRequestsListInner: FC = () => {
 			isLoading={ isLoading }
 			isFetching={ isFetching }
 			skeletonsCount={ 5 }
-			emptyMessage="You have no friend requests"
+			emptyMessage={ t("Search.Requests.notFound") }
+			searchPlaceholder={ t("Search.Requests.placeholder") }
 			removeOnFriendStatusChange
 		/>
 	)

@@ -33,5 +33,26 @@
 		"friends": "Friends",
 		"users": "Users",
 		"messages": "Messages"
+	},
+	"Friends": {
+		"Tabs": {
+			"all": "Friends",
+			"invites": "Invites",
+			"requests": "Requests"
+		},
+		"Search": {
+			"All": {
+				"placeholder": "Search friend",
+				"notFound": "No friends found"
+			},
+			"Invites": {
+				"placeholder": "Search invite",
+				"notFound": "No invites found"
+			},
+			"Requests": {
+				"placeholder": "Search request",
+				"notFound": "No requests found"
+			}
+		}
 	}
 }

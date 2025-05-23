@@ -3,8 +3,11 @@
 import { FC } from "react"
 import { useFriendsInvitesListApi } from "../api/use-friends-invites-list-api"
 import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
+import { useTranslations } from "next-intl"
 
 export const FriendsInvitesListInner: FC = () => {
+	const t = useTranslations("Friends")
+
 	const {
 		page,
 		searchValue,
@@ -22,7 +25,8 @@ export const FriendsInvitesListInner: FC = () => {
 			isLoading={ isLoading }
 			isFetching={ isFetching }
 			skeletonsCount={ 5 }
-			emptyMessage="You have no friend invites"
+			emptyMessage={ t("Search.Invites.notFound") }
+			searchPlaceholder={ t("Search.Invites.placeholder") }
 			removeOnFriendStatusChange
 		/>
 	)

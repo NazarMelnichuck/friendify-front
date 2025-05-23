@@ -6,34 +6,36 @@ import { ViewportLimiter } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
 import { FloatingIndicator, Indicator, Tabs } from "@mantine/core"
 import style from "@/shared/ui/tabs/ui/styles.module.scss"
+import { useTranslations } from "next-intl"
 
 type Props = {
 	children: React.ReactNode
 }
 
-const tabs = {
-	friends: {
-		value: "friends",
-		label: "Friends",
-		href: "/friends",
-	},
-	invites: {
-		value: "invites",
-		label: "Invites",
-		href: "/friends/invites",
-	},
-	requests: {
-		value: "requests",
-		label: "Requests",
-		href: "/friends/requests",
-	},
-}
-
 export default function FriendsLayout({ children }: Props) {
 	const pathname = usePathname()
+	const t = useTranslations("Friends")
 	const { replace } = useRouter()
 
 	const { friends } = useNotificationsStore()
+
+	const tabs = {
+		friends: {
+			value: "friends",
+			label: `${t("Tabs.all")}`,
+			href: "/friends",
+		},
+		invites: {
+			value: "invites",
+			label: `${t("Tabs.invites")}`,
+			href: "/friends/invites",
+		},
+		requests: {
+			value: "requests",
+			label: `${t("Tabs.requests")}`,
+			href: "/friends/requests",
+		},
+	}
 
 	const activeTab = Object.values(tabs).find((tab) => tab.href.startsWith(pathname))?.value
 

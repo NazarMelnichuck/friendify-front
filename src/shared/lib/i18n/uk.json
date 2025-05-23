@@ -33,5 +33,26 @@
 		"friends": "Друзі",
 		"users": "Користувачі",
 		"messages": "Повідомлення"
+	},
+	"Friends": {
+		"Tabs": {
+			"all": "Друзі",
+			"invites": "Запрошення",
+			"requests": "Запити"
+		},
+		"Search": {
+			"All": {
+				"placeholder": "Пошук друга",
+				"notFound": "Друзів не знайдено"
+			},
+			"Invites": {
+				"placeholder": "Пошук запрошення",
+				"notFound": "Запрошень не знайдено"
+			},
+			"Requests": {
+				"placeholder": "Пошук запиту",
+				"notFound": "Запитів не знайдено"
+			}
+		}
 	}
 }

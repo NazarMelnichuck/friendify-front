@@ -8,6 +8,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useQueryString } from "@/shared/hooks/use-query-string"
 
 export type SearchInputProps = {
+	placeholder: string
 	onChange?: (value: string) => void
 	onEnter?: (value: string) => void
 	debounce?: number
@@ -15,6 +16,7 @@ export type SearchInputProps = {
 }
 
 export const SearchInput: FC<SearchInputProps> = ({
+	placeholder,
 	onChange,
 	onEnter,
 	debounce = 300,
@@ -25,8 +27,8 @@ export const SearchInput: FC<SearchInputProps> = ({
 	const searchParams = useSearchParams()
 	const qParam = searchParams.get("q")
 
-	const [value, setValue] = useState(qParam || "")
-	const [debouncedSearchValue] = useDebouncedValue(value, debounce)
+	const [ value, setValue ] = useState(qParam || "")
+	const [ debouncedSearchValue ] = useDebouncedValue(value, debounce)
 
 	const { createQueryString } = useQueryString()
 
@@ -36,7 +38,7 @@ export const SearchInput: FC<SearchInputProps> = ({
 		if (isUrlSync) {
 			router.push(`${pathname}?${createQueryString("q", debouncedSearchValue)}`);
 		}
-	}, [debouncedSearchValue])
+	}, [ debouncedSearchValue ])
 
 	const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
 		if (e.key === "Enter") {
@@ -50,11 +52,11 @@ export const SearchInput: FC<SearchInputProps> = ({
 
 	return (
 		<Input
-			placeholder="Search"
-			leftSection={<Search />}
-			onKeyDown={onKeyDown}
-			onChange={(e) => setValue(e.currentTarget.value)}
-			value={value}
+			placeholder={ placeholder }
+			leftSection={ <Search /> }
+			onKeyDown={ onKeyDown }
+			onChange={ (e) => setValue(e.currentTarget.value) }
+			value={ value }
 			classNames={{
 				input: "!pl-[40px]",
 			}}

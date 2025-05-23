@@ -4,8 +4,11 @@ import { FC } from "react"
 
 import { useFriendsListApi } from "../api/use-friends-list-api"
 import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
+import { useTranslations } from "next-intl"
 
 export const FriendsListInner: FC = () => {
+	const t = useTranslations("Friends")
+
 	const {
 		page,
 		searchValue,
@@ -22,7 +25,8 @@ export const FriendsListInner: FC = () => {
 			paginationMeta={ data?.meta }
 			isLoading={ isLoading }
 			isFetching={ isFetching }
-			emptyMessage="Friends not found"
+			emptyMessage={ t("Search.All.notFound") }
+			searchPlaceholder={ t("Search.All.placeholder") }
 			removeOnFriendStatusChange
 		/>
 	)

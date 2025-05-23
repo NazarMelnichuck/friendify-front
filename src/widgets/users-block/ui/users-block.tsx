@@ -19,6 +19,7 @@ type Props = {
 	skeletonsCount?: number
 	emptyMessage?: string
 	removeOnFriendStatusChange?: boolean
+	searchPlaceholder?: string
 }
 
 export const UsersBlock: FC<Props> = ({
@@ -27,6 +28,7 @@ export const UsersBlock: FC<Props> = ({
 	isLoading,
 	skeletonsCount = 15,
 	emptyMessage = "No data found",
+	searchPlaceholder = "Search",
 	removeOnFriendStatusChange = false
 }) => {
 	const {
@@ -68,7 +70,10 @@ export const UsersBlock: FC<Props> = ({
 
 	return (
 		<div className="flex flex-col gap-5 h-full">
-			<SearchInput onEnter={ (value) => setSearchValue(value) } />
+			<SearchInput
+				placeholder={ searchPlaceholder }
+				onEnter={ (value) => setSearchValue(value) }
+			/>
 			<div
 				className={ clsx("overflow-y-scroll h-full", {
 					"hidden": !users?.length && !isLoading
