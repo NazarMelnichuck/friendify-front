@@ -48,7 +48,7 @@ export const MassagesInner: FC<Props> = ({
 	const items = messages.map((item, index) => {
 		const date = compareMessageDate(messages[index - 1], item)
 		const isNewMessage = item.id === firstUnreadId;
-		
+
 		return (
 			<Fragment key={ item.id }>
 				{ date && (

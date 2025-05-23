@@ -1,9 +1,9 @@
 import { FC } from "react"
 import { ChatListItemType } from "@/widgets/chat-list/api/types"
-import Link from "next/link"
 import { cn } from "@/shared/lib/utils"
 import { UserImage } from "@/shared"
 import { Indicator } from "@mantine/core"
+import { Link } from "@/shared/lib/i18n"
 
 type Props = {
 	data: ChatListItemType
