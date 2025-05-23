@@ -3,6 +3,7 @@ import styles from "@/shared/styles/app-layout.module.scss"
 import { Block } from "@/shared"
 import { ThemeSwitch } from "@/feature/theme-switch"
 import { LogoutButton } from "@/feature/logout-button"
+import { LocaleSwitcher } from "@/feature/locale-switcher"
 
 export const Header: FC = () => {
 
@@ -14,7 +15,10 @@ export const Header: FC = () => {
 			}}
 		>
 			<ThemeSwitch />
-			<LogoutButton />
+			<div className="flex gap-7 items-center">
+				<LocaleSwitcher />
+				<LogoutButton />
+			</div>
 		</Block>
 	);
 };
