@@ -1,9 +1,10 @@
 import { FC, ReactNode } from "react"
 import { NextIntlClientProvider } from "next-intl"
+import { routing } from "@/shared/lib/i18n"
 
 type Props = {
 	children: ReactNode
-	locale: string
+	locale: (typeof routing.locales)[number];
 	messages: Record<string, string>
 };
 

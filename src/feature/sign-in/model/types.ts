@@ -16,6 +16,8 @@ export const getSignInSchema = (t: ReturnType<typeof useTranslations<"Auth">>) =
 		})
 }
 
+export type LoginForm = z.infer<ReturnType<typeof getSignInSchema>>
+
 export type SignInResponse = {
 	message: string
 	token: string

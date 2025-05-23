@@ -7,16 +7,15 @@ import { Button, ErrorLabel, FormInput } from "@/shared"
 import { useSignInApi } from "@/feature/sign-in/api/use-sign-in-api"
 import { zodResolver } from "@hookform/resolvers/zod"
 
-import { getSignInSchema } from "@/feature/sign-in/model/types"
+import { getSignInSchema, LoginForm } from "@/feature/sign-in/model/types"
 import { useTranslations } from "next-intl"
-import { z } from "zod"
 
 export const SignInForm: FC = () => {
 	const t = useTranslations("Auth")
 
 	const schema = getSignInSchema(t);
 
-	const methods = useForm<z.infer<typeof schema>>({
+	const methods = useForm<LoginForm>({
 		resolver: zodResolver(schema),
 	});
 

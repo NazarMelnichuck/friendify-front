@@ -30,6 +30,8 @@ export const getSignUpSchema = (
 		});
 }
 
+export type SignUpFormType = z.infer<ReturnType<typeof getSignUpSchema>>
+
 export type SignUpResponse = {
 	message: string
 	token: string

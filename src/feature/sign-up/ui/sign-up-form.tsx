@@ -6,18 +6,17 @@ import { FormProvider, useForm } from "react-hook-form"
 import { Button, ErrorLabel, FormInput, useSetFormErrors } from "@/shared"
 import { zodResolver } from "@hookform/resolvers/zod"
 
-import { getSignUpSchema } from "@/feature/sign-up/model/types"
+import { getSignUpSchema, SignUpFormType } from "@/feature/sign-up/model/types"
 import { useSignUpApi } from "@/feature/sign-up/api/use-sign-up-api"
 import { useAuth } from "@/app/providers/auth/auth-provider"
 import { useTranslations } from "next-intl"
-import { z } from "zod"
 
 export const SignUpForm: FC = () => {
 	const t = useTranslations("Auth")
 
 	const Schema = getSignUpSchema(t)
 
-	const methods = useForm<z.infer<typeof Schema>>({
+	const methods = useForm<SignUpFormType>({
 		resolver: zodResolver(Schema),
 	})
 
