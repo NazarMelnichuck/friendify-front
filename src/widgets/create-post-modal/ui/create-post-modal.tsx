@@ -6,16 +6,18 @@ import { Modal } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import { Button } from "@/shared"
 import { Plus } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 export const CreatePostModal: FC = () => {
 	const [ opened, { open, close } ] = useDisclosure(false);
+	const t = useTranslations("Posts")
 
 	return (
 		<>
 			<Modal
 				opened={ opened }
 				onClose={ close }
-				title="Create post"
+				title={ t("Form.title") }
 			>
 				<CreatePostForm onSuccess={ close } />
 			</Modal>

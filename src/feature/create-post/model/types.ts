@@ -1,8 +1,13 @@
 import { z } from "zod"
+import { useTranslations } from "next-intl"
 
-export const PostFormSchema = z.object({
-	content: z.string().min(1, "Enter text"),
-	images: z.array(z.instanceof(File)),
-})
+export const getPostFormSchema = (
+	t: ReturnType<typeof useTranslations<"Posts">>
+) => {
+	return z.object({
+		content: z.string().min(1, t("Form.Required.content")),
+		images: z.array(z.instanceof(File)).optional(),
+	})
+}
 
-export type PostFormType = z.TypeOf<typeof PostFormSchema>
+export type PostFormType = z.TypeOf<ReturnType<typeof getPostFormSchema>>

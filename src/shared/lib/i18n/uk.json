@@ -55,10 +55,53 @@
 			}
 		}
 	},
+	"Posts": {
+		"title": "{myProfile, select, true {Мої пости} other {Пости}}",
+		"empty": "Пости відсутні",
+		"Form": {
+			"title": "Створити пост",
+			"Placeholder": {
+				"content": "Що у вас на думці?",
+				"Files": {
+					"dropLabel": "Перетягніть файли сюди або натисніть, щоб вибрати",
+					"dropLabelDescription": "Додайте стільки файлів, скільки потрібно. Розмір кожного не повинен перевищувати 5 МБ."
+				}
+			},
+			"Required": {
+				"content": "Введіть текст"
+			},
+			"Messages": {
+				"imageSizeError": "Розмір зображення перевищує 5 Мб"
+			},
+			"submit": "Опублікувати"
+		}
+	},
 	"Users": {
 		"Search": {
 			"placeholder": "Пошук користувача",
 			"notFound": "Користувачів не знайдено"
 		}
+	},
+	"Profile": {
+		"noInfo": "Відсутня інформація"
+	},
+	"EditProfile": {
+		"title": "Редагувати профіль",
+		"Form": {
+			"Placeholder": {
+				"firstName": "Ім’я",
+				"lastName": "Прізвище",
+				"status": "Статус",
+				"phone": "Телефон",
+				"work": "Робота",
+				"birthDate": "Дата народження",
+				"location": "Місто",
+				"image": "Додати фото"
+			}
+		},
+		"Messages": {
+			"imageSizeError": "Розмір зображення перевищує 3 Мб"
+		},
+		"submit": "Зберегти"
 	}
 }

@@ -55,10 +55,53 @@
 			}
 		}
 	},
+	"Posts": {
+		"title": "{myProfile, select, true {My posts} other {Posts}}",
+		"empty": "No posts found",
+		"Form": {
+			"title": "Create post",
+			"Placeholder": {
+				"content": "What's on your mind?",
+				"Files": {
+					"dropLabel": "Drag files here or click to select",
+					"dropLabelDescription": "Add as many files as you like. Each file must not exceed 5 MB."
+				}
+			},
+			"Required": {
+				"content": "Content is required"
+			},
+			"Messages": {
+				"imageSizeError": "The image may not be greater than 5 MB."
+			},
+			"submit": "Post"
+		}
+	},
 	"Users": {
 		"Search": {
 			"placeholder": "Search user",
 			"notFound": "No users found"
 		}
+	},
+	"Profile": {
+		"noInfo": "No information available"
+	},
+	"EditProfile": {
+		"title": "Edit Profile",
+		"Form": {
+			"Placeholder": {
+				"firstName": "First Name",
+				"lastName": "Last Name",
+				"status": "Status",
+				"phone": "Phone",
+				"work": "Job",
+				"birthDate": "Birth Date",
+				"location": "City",
+				"image": "Add photo"
+			}
+		},
+		"Messages": {
+			"imageSizeError": "The image may not be greater than 3 MB."
+		},
+		"submit": "Save"
 	}
 }

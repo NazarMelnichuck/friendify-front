@@ -1,18 +1,22 @@
 import { FC, useEffect } from "react"
-import { Button, FormTextarea } from "@/shared"
+import { Button, ErrorLabel, FormTextarea } from "@/shared"
 import { FormProvider, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { PostFormSchema, PostFormType } from "@/feature/create-post/model/types"
+import { getPostFormSchema, PostFormType } from "@/feature/create-post/model/types"
 import { PostDropzone } from "@/feature/create-post/ui/components/post-dropzone"
 import { useCreatePostApi } from "@/feature/create-post/api/use-create-post-api"
+import { useTranslations } from "next-intl"
 
 type Props = {
 	onSuccess?: () => void
 };
 
 export const CreatePostForm: FC<Props> = ({ onSuccess }) => {
+	const t = useTranslations("Posts")
+
+	const schema = getPostFormSchema(t)
 	const methods = useForm<PostFormType>({
-		resolver: zodResolver(PostFormSchema),
+		resolver: zodResolver(schema),
 	})
 
 	const { mutate, error, isLoading, isSuccess } = useCreatePostApi()
@@ -41,22 +45,23 @@ export const CreatePostForm: FC<Props> = ({ onSuccess }) => {
 				>
 					<FormTextarea
 						name="content"
-						placeholder="What's on your mind?"
+						placeholder={ t("Form.Placeholder.content") }
 						className="!text-base resize-none !shadow-none"
 					/>
 					<PostDropzone
 						name="images"
-						label="Upload images"
+						dropLabel={ t("Form.Placeholder.Files.dropLabel") }
+						dropLabelDescription={ t("Form.Placeholder.Files.dropLabelDescription") }
 					/>
 					{ error &&
-						<p className="text-red-500">{ error?.message }</p>
+						<ErrorLabel error={ error?.message } />
 					}
 					<Button
 						type="submit"
 						isLoading={ isLoading }
 						disabled={ isLoading }
 					>
-						Create
+						{ t("Form.submit") }
 					</Button>
 				</form>
 			</FormProvider>

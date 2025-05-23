@@ -8,6 +8,7 @@ import { EmptyMessage } from "@/shared"
 import { CustomPagination } from "@/shared/ui/pagination/ui/pagination"
 import { useSkeleton } from "@/shared/ui/skeleton"
 import { Post } from "@/widgets/posts-widget/model/types"
+import { useTranslations } from "next-intl"
 
 type Props = {
 	userId?: number
@@ -18,6 +19,8 @@ type Props = {
 export const PostsWidget: FC<Props> = ({ children, userId, isMyProfile = false }) => {
 	const [ page, setPage ] = useState(1)
 	const { data, isLoading } = useGetPostsApi(page, userId, isMyProfile)
+
+	const t = useTranslations("Posts")
 
 	const skeleton = useSkeleton({
 		component: <PostItemSkeleton />,
@@ -34,7 +37,7 @@ export const PostsWidget: FC<Props> = ({ children, userId, isMyProfile = false }
 					children(post)
 				)) : (
 					<EmptyMessage
-						children="Here will be posts"
+						children={ t("empty") }
 						className="flex justify-center items-center self-center h-full"
 					/>
 				) }
