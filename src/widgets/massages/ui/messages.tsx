@@ -17,6 +17,7 @@ import { useScrollBottomMessagesApi } from "@/widgets/massages/api/use-scroll-bo
 import { useUserStore } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
 import { MessagesBottom } from "@/widgets/massages/ui/components/messages-bottom"
+import { useTranslations } from "next-intl"
 
 export const Messages: FC = () => {
 	const [ pageRead, setPageRead ] = useState(1)
@@ -27,6 +28,8 @@ export const Messages: FC = () => {
 	const { username } = useParams<{ username: string }>()
 
 	const { user } = useUserStore()
+
+	const t = useTranslations("Messages")
 
 	const {
 		data: readData,
@@ -143,7 +146,7 @@ export const Messages: FC = () => {
 						onLoadBottomMore={ setPageUnread }
 					/>
 				) : (
-					<p>Chat not found</p>
+					<p>{ t("Messages.notFound") }</p>
 				) }
 				<TypingMessage
 					chatId={ readData.chat_id }

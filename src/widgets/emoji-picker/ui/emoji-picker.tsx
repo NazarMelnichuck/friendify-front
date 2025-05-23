@@ -11,6 +11,7 @@ import { Smile } from "lucide-react"
 
 import "./style.scss"
 import { useMediaQuery } from "@mantine/hooks"
+import { useLocale } from "use-intl"
 
 type Props = {
 	setEmoji: (emoji: string) => void
@@ -19,6 +20,8 @@ type Props = {
 export const EmojiPicker: FC<Props> = ({ setEmoji }) => {
 	const emojiPickerRef = useRef<HTMLDivElement>(null)
 	const emojiRefBtnRef = useRef<HTMLButtonElement>(null)
+
+	const locale = useLocale()
 
 	const xs = useMediaQuery("(max-width: 375px)")
 	const sm = useMediaQuery("(min-width: 375px)")
@@ -51,6 +54,7 @@ export const EmojiPicker: FC<Props> = ({ setEmoji }) => {
 						previewPosition="none"
 						theme="light"
 						perLine={ getEmojiPerLineCount() }
+						locale={ locale }
 					/>
 				</div>
 			) }

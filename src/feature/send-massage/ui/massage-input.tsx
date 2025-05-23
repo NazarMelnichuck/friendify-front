@@ -6,6 +6,7 @@ import { useSendApi } from "@/feature/send-massage/api/use-send-api"
 import { Send } from "lucide-react"
 import { EmojiPicker } from "@/widgets/emoji-picker"
 import { useTypingWs } from "@/feature/send-massage/api/use-typing-ws"
+import { useTranslations } from "next-intl"
 
 type Props = {
 	chatId: number | null
@@ -16,6 +17,8 @@ type Props = {
 export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 	const [ message, setMessage ] = useState("")
 	const textareaRef = useRef<HTMLTextAreaElement>(null)
+
+	const t = useTranslations("Messages")
 
 	const { mutate: sendMessage } = useSendApi({ chat_id: chatId, friend_id: friendId })
 	const { typingWSHandle } = useTypingWs({ chatId })
@@ -72,7 +75,7 @@ export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 	return (
 		<form className="flex items-center bg-white pr-2">
 			<Textarea
-				placeholder="Type message"
+				placeholder={ t("Form.message") }
 				className="!rounded-none !border-none !shadow-none !bg-transparent focus:!outline-none placeholder:text-gray-400 resize-none"
 				value={ message }
 				onChange={ (e) => handleTyping(e) }
