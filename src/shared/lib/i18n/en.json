@@ -115,5 +115,11 @@
 			"notFound": "Chat not found"
 		},
 		"typing": "Typing..."
+	},
+	"Notifications": {
+		"Friends": {
+			"accepted": "accepted the friend request",
+			"invited": "sent a friend invitation"
+		}
 	}
 }

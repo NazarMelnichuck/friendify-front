@@ -52,14 +52,14 @@ export default async function RootLayout({
 				className="antialiased"
 				cz-shortcut-listen="true"
 			>
-				<Index>
-					<NextIntClientProvider
-						locale={ locale }
-						messages={ messages }
-					>
+				<NextIntClientProvider
+					locale={ locale }
+					messages={ messages }
+				>
+					<Index>
 						{ children }
-					</NextIntClientProvider>
-				</Index>
+					</Index>
+				</NextIntClientProvider>
 			</body>
 		</html>
 	)

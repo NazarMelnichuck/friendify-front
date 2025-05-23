@@ -11,8 +11,8 @@ interface Props {
 
 export const FriendToast: FC<Props> = ({ user, message, actions }) => {
 	return (
-		<div className="flex gap-10">
-			<div className="flex gap-3">
+		<div className="flex gap-8 items-center">
+			<div className="flex gap-3 items-center">
 				<UserImage
 					image={ user.image }
 					username={ user.username }

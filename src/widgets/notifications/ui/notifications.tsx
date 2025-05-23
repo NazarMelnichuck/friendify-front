@@ -10,6 +10,7 @@ import {
 	MassageNotification,
 	newMessageNotification
 } from "@/widgets/notifications/model/new-message-notification"
+import { useTranslations } from "next-intl"
 
 enum NotificationTypes {
 	MESSAGES = "App\\Notifications\\NewMessageNotification",
@@ -20,6 +21,8 @@ export const Notifications = () => {
 	const Echo = useEcho()
 	const { user } = useUserStore()
 
+	const t = useTranslations("Notifications.Friends")
+
 	useEffect(() => {
 		if (Echo && user.id) {
 			Echo.private("users." + user.id)
@@ -29,7 +32,7 @@ export const Notifications = () => {
 							newMessageNotification(notification as MassageNotification)
 							break
 						case NotificationTypes.FRIEND:
-							friendNotification(notification as FriendNotification)
+							friendNotification({ ...notification, t: t } as FriendNotification)
 					}
 				})
 		}
@@ -39,7 +42,7 @@ export const Notifications = () => {
 		<Toaster
 			position="bottom-right"
 			toastOptions={{
-				className: "!bg-white !text-white",
+				className: "!bg-white !text-white !max-w-[500px]",
 			}}
 		/>
 	)

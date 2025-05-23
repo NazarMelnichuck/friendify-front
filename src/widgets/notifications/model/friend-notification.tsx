@@ -7,6 +7,7 @@ import { NavLink } from "@/shared"
 import { Send } from "lucide-react"
 import { useNotificationsStore } from "@/shared/stores"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
+import { useTranslations } from "next-intl"
 
 enum FriendNotificationType {
 	NEW_REQUEST = "new_request",
@@ -19,9 +20,10 @@ enum FriendNotificationType {
 export interface FriendNotification extends NotificationBase {
 	notification_type: FriendNotificationType
 	user: User
+	t: ReturnType<typeof useTranslations<"Notifications.Friends">>
 }
 
-export const friendNotification = ({ notification_type, user }: FriendNotification) => {
+export const friendNotification = ({ notification_type, user, t }: FriendNotification) => {
 	const inCurrentChatPage = window.location.pathname.includes("/messages/" + user.username)
 
 	const setFriendRequestRelation = useNotificationsStore.getState().friends.setFriendRequestRelation
@@ -45,7 +47,7 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 		toast(() => (
 			<FriendToast
 				user={ user }
-				message="New invite"
+				message={ t("invited") }
 				actions={
 					<FriendshipButton
 						id={ user.id }
@@ -63,7 +65,7 @@ export const friendNotification = ({ notification_type, user }: FriendNotificati
 		toast(() => (
 			<FriendToast
 				user={ user }
-				message="Accepted your invite"
+				message={ t("accepted") }
 				actions={
 					<NavLink
 						href={ `/messages/${user.username}` }
