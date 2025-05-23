@@ -2,8 +2,11 @@ import { FC } from "react"
 
 import { useGetUsersApi } from "../api/get-users-api"
 import { UsersBlock, useUsersBlockContext } from "@/widgets/users-block"
+import { useTranslations } from "next-intl"
 
 export const UsersListInner: FC = () => {
+	const t = useTranslations("Users")
+
 	const {
 		page,
 		searchValue,
@@ -20,7 +23,8 @@ export const UsersListInner: FC = () => {
 			paginationMeta={ data?.meta }
 			isLoading={ isLoading }
 			isFetching={ isFetching }
-			emptyMessage="No users found"
+			searchPlaceholder={ t("Search.placeholder") }
+			emptyMessage={ t("Search.notFound") }
 		/>
 	)
 }

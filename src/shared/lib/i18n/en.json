@@ -54,5 +54,11 @@
 				"notFound": "No requests found"
 			}
 		}
+	},
+	"Users": {
+		"Search": {
+			"placeholder": "Search user",
+			"notFound": "No users found"
+		}
 	}
 }
