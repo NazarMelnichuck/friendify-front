@@ -1,11 +1,18 @@
-import React, { createContext, Dispatch, ReactNode, useContext, useEffect, useMemo, useRef, useState } from "react"
+import React, {
+	createContext,
+	Dispatch,
+	ReactNode,
+	useContext,
+	useEffect,
+	useMemo,
+	useRef,
+	useState
+} from "react"
 import { useUserStore } from "@/shared"
 import { useNotificationsStore } from "@/shared/stores"
 import { Message, MessageReadStatus } from "@/widgets/massages/model/types"
 import { useMessageStatusWs } from "@/widgets/massages/api/use-message-status-ws"
 import { checkIsNewMessageScrolled } from "@/widgets/massages/lib/check-is-new-message-scrolled"
-import { FriendStatusValue } from "@/feature/friendship-button/model/type"
-import { FriendStatus } from "../../../../global"
 
 type Props = {
 	children: ReactNode
@@ -79,26 +86,21 @@ export const MessagesProvider = ({ children }: Props) => {
 	const { user: userMe } = useUserStore()
 
 	useEffect(() => {
-		setTimeout(() => {
-			messagesContainerRef.current?.addEventListener("scroll", () => {
-				if (messagesContainerRef.current) {
-					const scrollTop = Math.abs(messagesContainerRef.current.scrollTop)
+		const container = messagesContainerRef.current;
+		if (!container) return;
 
-					setContainerScrollPos(scrollTop)
+		const handleScroll = () => {
+			const scrollTop = Math.abs(container.scrollTop);
+			setContainerScrollPos(scrollTop);
+			setIsScrollButtonVisible(scrollTop > 50);
+			if (scrollTop < 10) setNewMessages([]);
+		};
 
-					setIsScrollButtonVisible(scrollTop > 50)
+		container.addEventListener("scroll", handleScroll);
+		handleScroll();
 
-					if (scrollTop < 10 && scrollTop <= 0) {
-						setNewMessages([])
-					}
-				}
-			})
-		}, 200);
-
-		return () => {
-			messagesContainerRef.current?.removeEventListener("scroll", () => {})
-		}
-	}, [ messagesContainerRef.current ])
+		return () => container.removeEventListener("scroll", handleScroll);
+	}, [ messagesContainerRef.current ]);
 
 	useEffect(() => {
 		if (messagesContainerRef.current) {
@@ -154,30 +156,6 @@ export const MessagesProvider = ({ children }: Props) => {
 			}
 		});
 	};
-
-	// const setMessagesHandler = (readData: Message | Message[], unreadData: Message[]) => {
-	// 	setMessages((prev) => {
-	// 		const currentMessages = [ ...prev ];
-	// 		const newMessages = Array.isArray(readData) ? readData : [ readData ];
-	//
-	// 		const uniqueReadMessages = newMessages.filter(
-	// 			(message) => !currentMessages.some((prevMessage) => prevMessage.id === message.id)
-	// 		);
-	//
-	// 		const uniqueUnreadMessages = unreadData.filter(
-	// 			(message) => !currentMessages.some((prevMessage) => prevMessage.id === message.id)
-	// 		);
-	//
-	// 		if (unreadData.length) {
-	// 			setHasNewMessages(true);
-	// 		}
-	//
-	// 		const updatedMessages = [ ...uniqueReadMessages, ...uniqueUnreadMessages, ...currentMessages ];
-	//
-	// 		hasNewMessagesHandler(updatedMessages);
-	// 		return updatedMessages;
-	// 	});
-	// };
 
 	const setNewMessagesHandler = (data: Message) => {
 		setMessages((prev) => [ ...prev, data ]);
