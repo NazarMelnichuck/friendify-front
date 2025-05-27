@@ -158,19 +158,24 @@ export const MessagesProvider = ({ children }: Props) => {
 	};
 
 	const setNewMessagesHandler = (data: Message) => {
-		setMessages((prev) => [ ...prev, data ]);
+		const overwriteMessage = {
+			...data,
+			is_owner: data.user.id === userMe.id,
+		}
+
+		setMessages((prev) => [ ...prev, overwriteMessage ]);
 
 		if (containerScrollPos > 0) {
-			if ((data || messages.length) && userMe.id !== data.user.id) {
-				hasNewMessagesHandler([ ...messages, data ])
+			if ((overwriteMessage || messages.length) && userMe.id !== overwriteMessage.user.id) {
+				hasNewMessagesHandler([ ...messages, overwriteMessage ])
 				setNewMessages(prev => {
 					if (prev.length) {
 						setNewMessageId(prev[0].id)
 					} else {
-						setNewMessageId(data.id)
+						setNewMessageId(overwriteMessage.id)
 					}
 
-					return [ ...prev, data ]
+					return [ ...prev, overwriteMessage ]
 				})
 			}
 		}

@@ -19,10 +19,9 @@ export type MassageNotification = {
 
 export const newMessageNotification = (message: MassageNotification) => {
 	const inCurrentChatPage = window.location.pathname.includes("/messages/" + message.data.friend.username)
-
+	useNotificationsStore.getState().chat.setNewChatMessage(message.data.chat_id, message.data.message_id)
+	
 	if (!inCurrentChatPage) {
-		useNotificationsStore.getState().chat.setNewChatMessage(message.data.chat_id, message.data.message_id)
-
 		toast(() => (
 			<NewMassageToast
 				onClick={ () => toast.dismiss() }
