@@ -10,7 +10,7 @@ export type ChatItem = {
 type Chat = {
 	unreadChats: number;
 	chatItems: ChatItem[];
-	setUnreadChats: (total: number) => void;
+	setUnreadChats: ({ count, chat_ids } : { count: number, chat_ids: number[] }) => void;
 	setNewChatMessage: (chatId: number, newMessageId: number) => void;
 	setChatMessages: ( params: {chatId: number, count: number, messageIds?: number[]}) => void;
 	decrementNewMessage: (chatId: number, messageId: number[]) => void;
@@ -26,8 +26,16 @@ export const createChatSlice: ImmerSliceCreator<NotificationsStore, ChatSlice> =
 	chat: {
 		unreadChats: 0,
 		chatItems: [],
-		setUnreadChats: (total: number) => set((state) => {
-			state.chat.unreadChats = total;
+		setUnreadChats: ({ count, chat_ids }) => set((state) => {
+			state.chat.unreadChats = count;
+
+			state.chat.chatItems = chat_ids.map((id) => ({
+				id,
+				total: 0,
+				messageIds: []
+			})).filter((item) => {
+				return !state.chat.chatItems.some((existingItem) => existingItem.id === item.id);
+			})
 		}),
 		setChatMessages: ({ chatId, count, messageIds }) => set((state) => {
 			state.chat.chatItems = [

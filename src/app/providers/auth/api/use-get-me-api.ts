@@ -6,7 +6,10 @@ import { FriendStatus } from "../../../../../global"
 type MeResponse = {
 	data: UserFull
 	notifications: {
-		chats: number
+		chats: {
+			chat_ids: number[]
+			count: number
+		}
 		friend_request_relations: {
 			data: FriendStatus[]
 			friend_requests: number
