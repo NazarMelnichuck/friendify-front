@@ -130,6 +130,7 @@ export const Messages: FC = () => {
 	return (
 		<div className="flex flex-col h-full bg-green-200 dark:bg-blue-100/30 overflow-hidden">
 			<MessagesHeader
+				userId={ readData.friend.id }
 				image={ readData.friend.image }
 				username={ readData.friend.username }
 			/>
