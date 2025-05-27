@@ -21,8 +21,8 @@ type Props = {
 type MessagesContextType = {
 	messagesContainerRef: React.MutableRefObject<HTMLDivElement | null>
 
-	messagesIsAllowed: boolean
-	setMessagesIsAllowed: Dispatch<React.SetStateAction<boolean>>
+	messagesIsAllowed: boolean | null
+	setMessagesIsAllowed: Dispatch<React.SetStateAction<boolean | null>>
 	
 	pageRead: number
 	setPageRead: Dispatch<React.SetStateAction<number>>
@@ -58,7 +58,7 @@ type MessagesContextType = {
 const MessagesContext = createContext<MessagesContextType | undefined>(undefined);
 
 export const MessagesProvider = ({ children }: Props) => {
-	const [ messagesIsAllowed, setMessagesIsAllowed ] = useState(false)
+	const [ messagesIsAllowed, setMessagesIsAllowed ] = useState<boolean | null>(null)
 
 	const [ pageRead, setPageRead ] = useState(1)
 	const [ pageUnread, setPageUnread ] = useState(1)

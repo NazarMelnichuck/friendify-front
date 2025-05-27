@@ -46,6 +46,8 @@ export const MessagesBottom: FC<Props> = ({ friend, chat_id, allowChat }) => {
 		}
 	}, [ userRelation ])
 
+	if (messagesIsAllowed === null) return
+
 	return (
 		!messagesIsAllowed
 			? (
