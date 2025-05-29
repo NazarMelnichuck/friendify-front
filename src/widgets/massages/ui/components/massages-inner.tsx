@@ -8,6 +8,7 @@ import { useSkeleton } from "@/shared/ui/skeleton"
 import { Message } from "@/widgets/massages/model/types"
 import { useScrollMessages } from "@/widgets/massages/model/use-scroll-messages"
 import { useTranslations } from "next-intl"
+import { AnimatePresence, motion } from "framer-motion"
 
 type Props = {
 	messages: Message[]
@@ -40,7 +41,7 @@ export const MassagesInner: FC<Props> = ({
 	const {
 		messagesContainerRef,
 		firstUnreadId,
-		newMessagesCount
+		newMessagesCount,
 	} = useMessagesContext()
 
 	const { newMessageLabelRef, messageItemRef } = useScrollMessages(friend.username)
@@ -67,12 +68,23 @@ export const MassagesInner: FC<Props> = ({
 						}) }
 					</span>
 				) }
-				<MessageItem
-					ref={ (el) => {
-						if (el) messageItemRef.current?.observe(el);
-					} }
-					data={ item }
-				/>
+				<motion.div
+					key={ item.id }
+					initial={{ opacity: 0, y: 80 }}
+					animate={{ opacity: 1, y: 0 }}
+					exit={{ opacity: 0, y: -20 }}
+					transition={{
+						layout: { duration: 0.3 }
+					}}
+					layout
+				>
+					<MessageItem
+						ref={ (el) => {
+							if (el) messageItemRef.current?.observe(el);
+						} }
+						data={ item }
+					/>
+				</motion.div>
 			</Fragment>
 		)
 	})
@@ -94,7 +106,9 @@ export const MassagesInner: FC<Props> = ({
 					/>
 				) }
 				{ skeletons }
-				{ items }
+				<AnimatePresence mode="sync">
+					{ items }
+				</AnimatePresence>
 				{ !!items.length && (
 					<IntersectionPagination
 						paginationMeta={ unreadMeta }
