@@ -100,7 +100,7 @@
 			}
 		},
 		"Messages": {
-			"imageSizeError": "The image may not be greater than 3 MB."
+			"imageSizeError": "The image may not be greater than 5 MB."
 		},
 		"submit": "Save"
 	},
