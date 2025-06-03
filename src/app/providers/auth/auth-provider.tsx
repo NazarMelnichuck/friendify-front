@@ -30,7 +30,12 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 
 	const { setUser, setToken, clearUser } = useUserStore();
 	const notifications = useNotificationsStore()
-	const { data: me, isLoading, isSuccess } = useGetMeApi();
+	const {
+		data: me,
+		isLoading,
+		isSuccess,
+		refetch: refetchMe
+	} = useGetMeApi();
 
 	const pathname = usePathname()
 	const { replace } = useRouter();
@@ -68,6 +73,7 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 	useEffect(() => {
 		if (initialized && isAuth && disabledUrlsRedirect.auth.some(route => pathname.includes(route))) {
 			replace("/posts");
+			refetchMe().then()
 		}
 	}, [ initialized, isAuth, pathname ]);
 

@@ -14,7 +14,7 @@ export const useSignInApi = () => {
 				password,
 			})
 		},
-		onSuccess: (response) => {
+		onSuccess: async (response) => {
 			login(response.token, response.user)
 		},
 	})
