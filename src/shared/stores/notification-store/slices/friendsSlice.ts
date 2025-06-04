@@ -1,11 +1,13 @@
 import { ImmerSliceCreator } from "@/shared"
 import { FriendStatusWithUser, NotificationsStore } from "@/shared/stores/notification-store/types"
 import { FriendStatusValue } from "@/feature/friendship-button/model/type"
+import { FriendStatus } from "../../../../../global"
 
 export type FriendsSlice = {
 	friends: {
 		friend_requests_count: number;
 		friendRelationsData: FriendStatusWithUser[],
+		initFriendRelationsData: ({ friend_requests, data }: {friend_requests: number, data: FriendStatusWithUser[]}) => void;
 		setFriendRequestRelation: (relation: FriendStatusWithUser | FriendStatusWithUser[]) => void;
 		decrementFriendRequestCount: () => void;
 	}
@@ -15,6 +17,11 @@ export const createFriendsSlice: ImmerSliceCreator<NotificationsStore, FriendsSl
 	friends: {
 		friend_requests_count: 0,
 		friendRelationsData: [],
+		initFriendRelationsData: ({ friend_requests, data }) =>
+			set((state) => {
+				state.friends.friend_requests_count = friend_requests;
+				state.friends.friendRelationsData.push(...data)
+			}),
 		setFriendRequestRelation: (relation) =>
 			set((state) => {
 				if (Array.isArray(relation)) {

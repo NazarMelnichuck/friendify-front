@@ -84,7 +84,7 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 
 			notifications.chat.setUnreadChats(me.notifications.chats)
 			// @ts-ignore
-			notifications.friends.setFriendRequestRelation(me.notifications.friend_request_relations.data)
+			notifications.friends.initFriendRelationsData(me.notifications.friend_request_relations)
 		} else if (!isLoading && !isAuth) {
 			logout();
 		}
