@@ -25,7 +25,11 @@
 			"signIn": "Увійти",
 			"signUp": "Зареєструватися",
 			"noAccount": "Ще не маєте акаунта?",
-			"youHaveAccount": "Уже маєте акаунт?"
+			"youHaveAccount": "Уже маєте акаунт?",
+			"forgotPassword": "Відновити"
+		},
+		"Text": {
+			"forgotPassword": "Забули пароль?"
 		}
 	},
 	"Aside": {
@@ -110,19 +114,30 @@
 			"Placeholder": {
 				"oldPassword": "Старий пароль",
 				"newPassword": "Новий пароль",
-				"confirmNewPassword": "Підтвердження нового паролю"
+				"confirmNewPassword": "Підтвердження нового паролю",
+				"email": "Емейл"
 			},
 			"Required": {
 				"oldPassword": "Старий пароль є обовʼязковим",
 				"newPassword": "Новий пароль є обовʼязковим",
-				"confirmNewPassword": "Підтвердження нового паролю є обовʼязковим"
+				"confirmNewPassword": "Підтвердження нового паролю є обовʼязковим",
+				"email": "Емейл є обовʼязковим",
+				"emailValid": "Некоректний емейл"
 			}
 		},
 		"Messages": {
 			"passwordsDoNotMatch": "Паролі не збігаються",
 			"passwordIncorrect": "Невірний старий пароль"
 		},
-		"submit": "Оновити"
+		"Text": {
+			"resetPassword": "Скидання паролю",
+			"rememberedPassword": "Згадали пароль?"
+		},
+		"Links": {
+			"signIn": "Увійти"
+		},
+		"submit": "Оновити",
+		"sendEmail": "Надіслати"
 	},
 	"Messages": {
 		"Form": {

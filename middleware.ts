@@ -14,7 +14,7 @@ export async function middleware(req: NextRequest) {
 	}
 
 	const token = req.cookies.get("token")?.value;
-	const isAuthPage = pathname.includes("/sign-in") || pathname.includes("/sign-up");
+	const isAuthPage = pathname.includes("/sign-in") || pathname.includes("/sign-up") || pathname.includes("/reset");
 	const currentLocale = locale || routing.defaultLocale;
 
 

@@ -25,7 +25,11 @@
 			"signIn": "Sign In",
 			"signUp": "Sign Up",
 			"noAccount": "Don't have an account?",
-			"youHaveAccount": "Already have an account?"
+			"youHaveAccount": "Already have an account?",
+			"forgotPassword": "Reset"
+		},
+		"Text": {
+			"forgotPassword": "Forgot Password?"
 		}
 	},
 	"Aside": {
@@ -110,19 +114,30 @@
 			"Placeholder": {
 				"oldPassword": "Old Password",
 				"newPassword": "New Password",
-				"confirmNewPassword": "Confirm New Password"
+				"confirmNewPassword": "Confirm New Password",
+				"email": "Email"
 			},
 			"Required": {
 				"oldPassword": "Old Password is required",
 				"newPassword": "New Password is required",
-				"confirmNewPassword": "Confirm New Password is required"
+				"confirmNewPassword": "Confirm New Password is required",
+				"email": "Email is required",
+				"emailValid": "Email is not valid"
 			}
 		},
 		"Messages": {
 			"passwordsDoNotMatch": "Passwords do not match",
 			"passwordIncorrect": "Incorrect old password"
 		},
-		"submit": "Update"
+		"Text": {
+			"resetPassword": "Reset Password",
+			"rememberedPassword": "Remembered your password?"
+		},
+		"Links": {
+			"signIn": "Sign In"
+		},
+		"submit": "Update",
+		"sendEmail": "Send"
 	},
 	"Messages": {
 		"Form": {
