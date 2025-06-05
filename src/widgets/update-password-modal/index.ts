@@ -1,0 +1,1 @@
+export { UpdatePasswordModal } from "./ui/update-password-modal"

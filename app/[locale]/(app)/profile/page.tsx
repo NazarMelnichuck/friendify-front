@@ -6,6 +6,7 @@ import { notFound } from "next/navigation"
 import { Profile, ProfileHeader } from "@/widgets/profile"
 import { UpdateProfileModal } from "@/widgets/update-profile-modal"
 import { Metadata } from "next"
+import { UpdatePasswordModal } from "@/widgets/update-password-modal"
 
 export const metadata: Metadata = {
 	title: "Friendify | Profile",
@@ -26,6 +27,7 @@ export default async function Page() {
 					profileActions={
 						<>
 							<UpdateProfileModal />
+							<UpdatePasswordModal />
 						</>
 					}
 				/>

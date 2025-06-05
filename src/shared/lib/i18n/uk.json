@@ -104,6 +104,26 @@
 		},
 		"submit": "Зберегти"
 	},
+	"UpdatePassword": {
+		"title": "Оновити пароль",
+		"Form": {
+			"Placeholder": {
+				"oldPassword": "Старий пароль",
+				"newPassword": "Новий пароль",
+				"confirmNewPassword": "Підтвердження нового паролю"
+			},
+			"Required": {
+				"oldPassword": "Старий пароль є обовʼязковим",
+				"newPassword": "Новий пароль є обовʼязковим",
+				"confirmNewPassword": "Підтвердження нового паролю є обовʼязковим"
+			}
+		},
+		"Messages": {
+			"passwordsDoNotMatch": "Паролі не збігаються",
+			"passwordIncorrect": "Невірний старий пароль"
+		},
+		"submit": "Оновити"
+	},
 	"Messages": {
 		"Form": {
 			"message": "Введіть повідомлення"

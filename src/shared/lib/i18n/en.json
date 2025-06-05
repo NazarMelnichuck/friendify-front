@@ -104,6 +104,26 @@
 		},
 		"submit": "Save"
 	},
+	"UpdatePassword": {
+		"title": "Update Password",
+		"Form": {
+			"Placeholder": {
+				"oldPassword": "Old Password",
+				"newPassword": "New Password",
+				"confirmNewPassword": "Confirm New Password"
+			},
+			"Required": {
+				"oldPassword": "Old Password is required",
+				"newPassword": "New Password is required",
+				"confirmNewPassword": "Confirm New Password is required"
+			}
+		},
+		"Messages": {
+			"passwordsDoNotMatch": "Passwords do not match",
+			"passwordIncorrect": "Incorrect old password"
+		},
+		"submit": "Update"
+	},
 	"Messages": {
 		"Form": {
 			"message": "Type a message"
