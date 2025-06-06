@@ -1,39 +1,28 @@
-import { z, ZodTypeAny } from "zod"
-import { UserState } from "@/shared/stores/use-user-state"
+import { z } from "zod"
 import type { useTranslations } from "next-intl"
 
-export const getSignUpSchema = (
-	t: ReturnType<typeof useTranslations<"Auth">>,
+export const getRecoverPasswordSchema = (
+	t: ReturnType<typeof useTranslations<"UpdatePassword">>,
 ) => {
 	return z
 		.object({
-			email: z
+			new_password: z
 				.string()
-				.min(1, { message: t("Form.Required.email") })
-				.email({ message: t("Form.Required.emailValid") }),
+				.min(1, { message: t("Form.Required.newPassword") }),
 
-			username: z
+			new_password_confirmation: z
 				.string()
-				.min(1, { message: t("Form.Required.username") }),
-
-			password: z
-				.string()
-				.min(1, { message: t("Form.Required.password") }),
-
-			c_password: z
-				.string()
-				.min(1, { message: t("Form.Required.confirmPassword") }),
+				.min(1, { message: t("Form.Required.confirmNewPassword") }),
 		})
-		.refine((data) => data.password === data.c_password, {
+		.refine((data) => data.new_password === data.new_password_confirmation, {
 			message: t("Messages.passwordsDoNotMatch"),
 			path: [ "c_password" ],
 		});
 }
 
-export type SignUpFormType = z.infer<ReturnType<typeof getSignUpSchema>>
+export type RecoverPasswordFormType = z.infer<ReturnType<typeof getRecoverPasswordSchema>>
 
-export type SignUpResponse = {
+export type RecoverPasswordResponse = {
 	message: string
 	token: string
-	user: UserState
 }

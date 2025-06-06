@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 
 import { useTranslations } from "next-intl"
 import { getRecoverPasswordSchema, RecoverPasswordFormType } from "@/feature/reset-password-form/model/types"
-import { useRecoverPasswordApi } from "@/feature/reset-password-form/api/use-recover-password-api"
+import { useResetPasswordApi } from "@/feature/reset-password-form/api/use-reset-password-api"
 
 export const ResetPasswordForm: FC = () => {
 	const t = useTranslations("UpdatePassword")
@@ -19,7 +19,7 @@ export const ResetPasswordForm: FC = () => {
 		resolver: zodResolver(schema),
 	});
 
-	const { mutate, isLoading, error } = useRecoverPasswordApi()
+	const { mutate, isLoading, error } = useResetPasswordApi()
 
 	return (
 		<FormProvider { ...methods }>

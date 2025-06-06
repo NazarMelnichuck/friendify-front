@@ -136,6 +136,14 @@
 		"Links": {
 			"signIn": "Sign In"
 		},
+		"Seo": {
+			"Reset": {
+				"title": "Reset Password"
+			},
+			"Recover": {
+				"title": "Recover Password"
+			}
+		},
 		"submit": "Update",
 		"sendEmail": "Send"
 	},

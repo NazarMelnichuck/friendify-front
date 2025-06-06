@@ -5,10 +5,10 @@ import { getTranslations } from "next-intl/server"
 import { ResetPasswordForm } from "@/feature/reset-password-form"
 
 export const generateMetadata = async (): Promise<Metadata> => {
-	const t = await getTranslations("Auth")
+	const t = await getTranslations("UpdatePassword")
 
 	return {
-		title: `Friendify | ${t("Links.signIn")}`,
+		title: `Friendify | ${t("Seo.Reset.title")}`,
 	}
 }
 

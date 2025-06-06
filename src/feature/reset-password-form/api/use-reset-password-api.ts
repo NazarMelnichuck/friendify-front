@@ -5,7 +5,7 @@ import { ErrorResponse } from "@/shared/api/types"
 import { useAuth } from "@/app/providers/auth/auth-provider"
 import { RecoverPasswordFormType } from "@/feature/reset-password-form/model/types"
 
-export const useRecoverPasswordApi = () => {
+export const useResetPasswordApi = () => {
 	const { login } = useAuth()
 
 	return useMutation<SignInResponse, ErrorResponse, RecoverPasswordFormType>({

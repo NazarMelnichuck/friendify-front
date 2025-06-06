@@ -101,7 +101,7 @@ export const AuthProvider: FC<Props> = ({ children }) => {
 		userSession.remove()
 		clearUser();
 		setIsAuth(false);
-		replace("/sign-in");
+		// replace("/sign-in");
 	};
 
 	return (
