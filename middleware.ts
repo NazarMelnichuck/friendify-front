@@ -19,7 +19,7 @@ export async function middleware(req: NextRequest) {
 		pathname.includes("/recover");
 	const currentLocale = locale || routing.defaultLocale;
 
-	if (!token && !isAuthPage) {
+	if (!!token && !isAuthPage) {
 		return NextResponse.redirect(new URL(`/${currentLocale}/sign-in`, req.url));
 	}
 
