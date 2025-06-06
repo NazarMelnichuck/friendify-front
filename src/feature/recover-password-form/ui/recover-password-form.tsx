@@ -1,12 +1,11 @@
 "use client"
 
-import React, { FC, useEffect } from "react"
+import React, { FC } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 
 import { Button, ErrorLabel, FormInput, useSetFormErrors } from "@/shared"
 import { zodResolver } from "@hookform/resolvers/zod"
 
-import { useAuth } from "@/app/providers/auth/auth-provider"
 import { useTranslations } from "next-intl"
 import { useRecoverPasswordApi } from "@/feature/recover-password-form/api/use-recover-password-api"
 import { getRecoverPasswordSchema, RecoverPasswordFormType } from "@/feature/recover-password-form/model/types"
@@ -20,20 +19,12 @@ export const RecoverPasswordForm: FC = () => {
 		resolver: zodResolver(Schema),
 	})
 
-	const { mutate, data, isLoading, status, error } = useRecoverPasswordApi()
+	const { mutate, isLoading, error } = useRecoverPasswordApi()
 
 	useSetFormErrors({
 		errors: error?.errors,
 		setError: methods.setError
 	})
-
-	const { login } = useAuth()
-
-	useEffect(() => {
-		if (status === "success") {
-			login(data.token, data.user)
-		}
-	}, [ status ])
 
 	return (
 		<FormProvider { ...methods }>
