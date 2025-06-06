@@ -7,8 +7,8 @@ import { Button, ErrorLabel, FormInput } from "@/shared"
 import { useSignInApi } from "@/feature/sign-in/api/use-sign-in-api"
 import { zodResolver } from "@hookform/resolvers/zod"
 
-import { getSignInSchema, LoginForm } from "@/feature/sign-in/model/types"
 import { useTranslations } from "next-intl"
+import { getSignInSchema, LoginForm } from "@/feature/sign-in/model/types"
 
 export const SignInForm: FC = () => {
 	const t = useTranslations("Auth")

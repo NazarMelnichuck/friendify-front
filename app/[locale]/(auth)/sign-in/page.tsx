@@ -35,6 +35,16 @@ export default async function LoginPage() {
 					{ t("Links.signUp") }
 				</Link>
 			</div>
+			<div className="text-center">
+				<span>{ t("Text.forgotPassword") }</span>
+				{ " " }
+				<Link
+					href="/reset"
+					className="text-sm text-blue-500 hover:underline"
+				>
+					{ t("Links.forgotPassword") }
+				</Link>
+			</div>
 		</Block>
 	);
 };

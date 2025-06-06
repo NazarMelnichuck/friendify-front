@@ -1,6 +1,6 @@
-import { z, ZodTypeAny } from "zod"
-import { UserState } from "@/shared/stores/use-user-state"
+import { z } from "zod"
 import type { useTranslations } from "next-intl"
+import { UserState } from "@/shared/stores/use-user-state"
 
 export const getSignUpSchema = (
 	t: ReturnType<typeof useTranslations<"Auth">>,

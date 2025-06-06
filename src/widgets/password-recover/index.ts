@@ -1,0 +1,1 @@
+export { PasswordReset } from "@/widgets/password-reset/ui/password-reset"
