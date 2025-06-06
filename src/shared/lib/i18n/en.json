@@ -132,7 +132,8 @@
 		},
 		"Text": {
 			"resetPassword": "Reset Password",
-			"rememberedPassword": "Remembered your password?"
+			"rememberedPassword": "Remembered your password?",
+			"login": "Sign in to your account"
 		},
 		"Links": {
 			"signIn": "Sign In"

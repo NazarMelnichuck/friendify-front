@@ -132,7 +132,8 @@
 		},
 		"Text": {
 			"resetPassword": "Скидання паролю",
-			"rememberedPassword": "Згадали пароль?"
+			"rememberedPassword": "Згадали пароль?",
+			"login": "Увійти в акаунт"
 		},
 		"Links": {
 			"signIn": "Увійти"

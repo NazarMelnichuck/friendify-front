@@ -1,6 +1,4 @@
-"use client"
-
-import React, { FC } from "react"
+import React, { FC, useEffect } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 
 import { Button, ErrorLabel, FormInput, useSetFormErrors } from "@/shared"
@@ -13,9 +11,10 @@ import { getRecoverPasswordSchema, RecoverPasswordFormType } from "@/feature/rec
 type Props = {
 	token: string
 	email: string
+	onSuccess: (isSuccess: boolean) => void
 }
 
-export const RecoverPasswordForm: FC<Props> = ({ token, email }) => {
+export const RecoverPasswordForm: FC<Props> = ({ token, email, onSuccess }) => {
 	const t = useTranslations("UpdatePassword")
 
 	const Schema = getRecoverPasswordSchema(t)
@@ -24,12 +23,16 @@ export const RecoverPasswordForm: FC<Props> = ({ token, email }) => {
 		resolver: zodResolver(Schema),
 	})
 
-	const { mutate, isLoading, error } = useRecoverPasswordApi(token, email)
+	const { mutate, isLoading, error, isSuccess } = useRecoverPasswordApi(token, email)
 
 	useSetFormErrors({
 		errors: error?.errors,
 		setError: methods.setError
 	})
+
+	useEffect(() => {
+		onSuccess(isSuccess)
+	}, [ isSuccess ])
 
 	return (
 		<FormProvider { ...methods }>
