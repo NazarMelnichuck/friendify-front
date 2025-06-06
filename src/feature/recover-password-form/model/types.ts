@@ -17,7 +17,7 @@ export const getRecoverPasswordSchema = (
 		})
 		.refine((data) => data.password === data.password_confirmation, {
 			message: t("Messages.passwordsDoNotMatch"),
-			path: [ "c_password" ],
+			path: [ "password_confirmation" ],
 		});
 }
 
