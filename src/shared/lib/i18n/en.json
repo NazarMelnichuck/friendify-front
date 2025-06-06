@@ -127,7 +127,8 @@
 		},
 		"Messages": {
 			"passwordsDoNotMatch": "Passwords do not match",
-			"passwordIncorrect": "Incorrect old password"
+			"passwordIncorrect": "Incorrect old password",
+			"tokenExpired": "Token has expired, please try again"
 		},
 		"Text": {
 			"resetPassword": "Reset Password",

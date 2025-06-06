@@ -12,8 +12,18 @@ export const generateMetadata = async (): Promise<Metadata> => {
 	}
 }
 
-export default async function ForgotPage() {
+type Params = {
+	searchParams: {
+		token: string
+		email: string
+	}
+}
+
+export default async function ForgotPage({ searchParams }: Params) {
 	const t = await getTranslations("UpdatePassword")
+
+	const token = searchParams.token
+	const email = searchParams.email
 
 	return (
 		<Block
@@ -24,12 +34,15 @@ export default async function ForgotPage() {
 			<h1 className="text-base font-bold text-center mb-4">
 				{ t("Text.resetPassword") }
 			</h1>
-			<RecoverPasswordForm />
+			<RecoverPasswordForm
+				token={ token }
+				email={ email }
+			/>
 			<div className="text-center">
 				<span>{ t("Text.rememberedPassword") }</span>
 				{ " " }
 				<Link
-					href="/sign-up"
+					href="/sign-in"
 					className="text-sm text-blue-500 hover:underline"
 				>
 					{ t("Links.signIn") }

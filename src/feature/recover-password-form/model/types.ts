@@ -3,28 +3,19 @@ import { UserState } from "@/shared/stores/use-user-state"
 import type { useTranslations } from "next-intl"
 
 export const getRecoverPasswordSchema = (
-	t: ReturnType<typeof useTranslations<"Auth">>,
+	t: ReturnType<typeof useTranslations<"UpdatePassword">>,
 ) => {
 	return z
 		.object({
-			email: z
-				.string()
-				.min(1, { message: t("Form.Required.email") })
-				.email({ message: t("Form.Required.emailValid") }),
-
-			username: z
-				.string()
-				.min(1, { message: t("Form.Required.username") }),
-
 			password: z
 				.string()
-				.min(1, { message: t("Form.Required.password") }),
+				.min(1, { message: t("Form.Required.newPassword") }),
 
-			c_password: z
+			password_confirmation: z
 				.string()
-				.min(1, { message: t("Form.Required.confirmPassword") }),
+				.min(1, { message: t("Form.Required.confirmNewPassword") }),
 		})
-		.refine((data) => data.password === data.c_password, {
+		.refine((data) => data.password === data.password_confirmation, {
 			message: t("Messages.passwordsDoNotMatch"),
 			path: [ "c_password" ],
 		});

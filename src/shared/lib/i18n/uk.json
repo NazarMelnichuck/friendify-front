@@ -127,7 +127,8 @@
 		},
 		"Messages": {
 			"passwordsDoNotMatch": "Паролі не збігаються",
-			"passwordIncorrect": "Невірний старий пароль"
+			"passwordIncorrect": "Невірний старий пароль",
+			"tokenExpired": "Термін дії токена закінчився, будь ласка, спробуйте ще раз"
 		},
 		"Text": {
 			"resetPassword": "Скидання паролю",

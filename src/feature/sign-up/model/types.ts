@@ -2,19 +2,28 @@ import { z } from "zod"
 import type { useTranslations } from "next-intl"
 
 export const getSignUpSchema = (
-	t: ReturnType<typeof useTranslations<"UpdatePassword">>,
+	t: ReturnType<typeof useTranslations<"Auth">>,
 ) => {
 	return z
 		.object({
-			new_password: z
+			email: z
 				.string()
-				.min(1, { message: t("Form.Required.newPassword") }),
+				.min(1, { message: t("Form.Required.email") })
+				.email({ message: t("Form.Required.emailValid") }),
 
-			new_password_confirmation: z
+			username: z
 				.string()
-				.min(1, { message: t("Form.Required.confirmNewPassword") }),
+				.min(1, { message: t("Form.Required.username") }),
+
+			password: z
+				.string()
+				.min(1, { message: t("Form.Required.password") }),
+
+			c_password: z
+				.string()
+				.min(1, { message: t("Form.Required.confirmPassword") }),
 		})
-		.refine((data) => data.new_password === data.new_password_confirmation, {
+		.refine((data) => data.password === data.c_password, {
 			message: t("Messages.passwordsDoNotMatch"),
 			path: [ "c_password" ],
 		});

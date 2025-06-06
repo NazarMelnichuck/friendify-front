@@ -10,7 +10,12 @@ import { useTranslations } from "next-intl"
 import { useRecoverPasswordApi } from "@/feature/recover-password-form/api/use-recover-password-api"
 import { getRecoverPasswordSchema, RecoverPasswordFormType } from "@/feature/recover-password-form/model/types"
 
-export const RecoverPasswordForm: FC = () => {
+type Props = {
+	token: string
+	email: string
+}
+
+export const RecoverPasswordForm: FC<Props> = ({ token, email }) => {
 	const t = useTranslations("UpdatePassword")
 
 	const Schema = getRecoverPasswordSchema(t)
@@ -19,7 +24,7 @@ export const RecoverPasswordForm: FC = () => {
 		resolver: zodResolver(Schema),
 	})
 
-	const { mutate, isLoading, error } = useRecoverPasswordApi()
+	const { mutate, isLoading, error } = useRecoverPasswordApi(token, email)
 
 	useSetFormErrors({
 		errors: error?.errors,
@@ -38,7 +43,7 @@ export const RecoverPasswordForm: FC = () => {
 					type="password"
 				/>
 				<FormInput
-					name="c_password"
+					name="password_confirmation"
 					placeholder={ t("Form.Placeholder.confirmNewPassword") }
 					type="password"
 				/>
