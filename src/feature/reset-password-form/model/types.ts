@@ -1,7 +1,7 @@
 import { z } from "zod"
 import type { useTranslations } from "next-intl"
 
-export const getRecoverPasswordSchema = (t: ReturnType<typeof useTranslations<"UpdatePassword">>) => {
+export const getResetPasswordSchema = (t: ReturnType<typeof useTranslations<"UpdatePassword">>) => {
 	return z
 		.object({
 			email: z
@@ -11,8 +11,8 @@ export const getRecoverPasswordSchema = (t: ReturnType<typeof useTranslations<"U
 		})
 }
 
-export type RecoverPasswordFormType = z.infer<ReturnType<typeof getRecoverPasswordSchema>>
+export type ResetPasswordFormType = z.infer<ReturnType<typeof getResetPasswordSchema>>
 
-export type RecoverPasswordResponse = {
-	token: string
+export type ResetPasswordResponse = {
+	message: string
 }

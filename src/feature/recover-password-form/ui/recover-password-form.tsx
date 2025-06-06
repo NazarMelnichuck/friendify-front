@@ -6,13 +6,10 @@ import { FormProvider, useForm } from "react-hook-form"
 import { Button, ErrorLabel, FormInput, useSetFormErrors } from "@/shared"
 import { zodResolver } from "@hookform/resolvers/zod"
 
-import {
-	getRecoverPasswordSchema,
-	RecoverPasswordFormType,
-} from "@/feature/sign-up/model/types"
 import { useAuth } from "@/app/providers/auth/auth-provider"
 import { useTranslations } from "next-intl"
 import { useRecoverPasswordApi } from "@/feature/recover-password-form/api/use-recover-password-api"
+import { getRecoverPasswordSchema, RecoverPasswordFormType } from "@/feature/recover-password-form/model/types"
 
 export const RecoverPasswordForm: FC = () => {
 	const t = useTranslations("UpdatePassword")

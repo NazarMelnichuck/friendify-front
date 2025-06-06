@@ -13,7 +13,7 @@ export async function middleware(req: NextRequest) {
 		return intlResponse;
 	}
 
-	const token = req.cookies.get("token")?.value;
+	const token = req.cookies.get("token")?.value || null;
 	const isAuthPage = pathname.includes("/sign-in") ||
 		pathname.includes("/sign-up") ||
 		pathname.includes("/recover");

@@ -1,25 +1,33 @@
 "use client"
 
-import React, { FC } from "react"
+import React, { FC, useEffect } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 
 import { Button, ErrorLabel, FormInput } from "@/shared"
 import { zodResolver } from "@hookform/resolvers/zod"
 
 import { useTranslations } from "next-intl"
-import { getRecoverPasswordSchema, RecoverPasswordFormType } from "@/feature/reset-password-form/model/types"
 import { useResetPasswordApi } from "@/feature/reset-password-form/api/use-reset-password-api"
+import { getResetPasswordSchema, ResetPasswordFormType } from "@/feature/reset-password-form/model/types"
 
-export const ResetPasswordForm: FC = () => {
+type Props = {
+	onSuccess?: (isSuccess: boolean) => void,
+}
+
+export const ResetPasswordForm: FC<Props> = ({ onSuccess }) => {
 	const t = useTranslations("UpdatePassword")
 
-	const schema = getRecoverPasswordSchema(t);
+	const schema = getResetPasswordSchema(t);
 
-	const methods = useForm<RecoverPasswordFormType>({
+	const methods = useForm<ResetPasswordFormType>({
 		resolver: zodResolver(schema),
 	});
 
-	const { mutate, isLoading, error } = useResetPasswordApi()
+	const { mutate, isLoading, error, isSuccess } = useResetPasswordApi()
+
+	useEffect(() => {
+		onSuccess?.(isSuccess);
+	}, [ isSuccess ])
 
 	return (
 		<FormProvider { ...methods }>

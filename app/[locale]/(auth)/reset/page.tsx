@@ -2,7 +2,7 @@ import { Block } from "@/shared"
 import Link from "next/link"
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { ResetPasswordForm } from "@/feature/reset-password-form"
+import { PasswordReset } from "@/widgets/password-reset"
 
 export const generateMetadata = async (): Promise<Metadata> => {
 	const t = await getTranslations("UpdatePassword")
@@ -21,15 +21,12 @@ export default async function ForgotPage() {
 				root: "!h-auto"
 			}}
 		>
-			<h1 className="text-base font-bold text-center mb-4">
-				{ t("Text.resetPassword") }
-			</h1>
-			<ResetPasswordForm />
-			<div className="text-center">
+			<PasswordReset />
+			<div className="text-center mt-3">
 				<span>{ t("Text.rememberedPassword") }</span>
 				{ " " }
 				<Link
-					href="/sign-up"
+					href="/sign-in"
 					className="text-sm text-blue-500 hover:underline"
 				>
 					{ t("Links.signIn") }

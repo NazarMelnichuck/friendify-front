@@ -1,8 +1,8 @@
-import { z, ZodTypeAny } from "zod"
+import { z } from "zod"
 import { UserState } from "@/shared/stores/use-user-state"
 import type { useTranslations } from "next-intl"
 
-export const getSignUpSchema = (
+export const getRecoverPasswordSchema = (
 	t: ReturnType<typeof useTranslations<"Auth">>,
 ) => {
 	return z
@@ -30,9 +30,9 @@ export const getSignUpSchema = (
 		});
 }
 
-export type SignUpFormType = z.infer<ReturnType<typeof getSignUpSchema>>
+export type RecoverPasswordFormType = z.infer<ReturnType<typeof getRecoverPasswordSchema>>
 
-export type SignUpResponse = {
+export type RecoverPasswordResponse = {
 	message: string
 	token: string
 	user: UserState

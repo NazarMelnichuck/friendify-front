@@ -1,10 +1,10 @@
 import { useMutation } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
 import { ErrorResponse } from "@/shared/api/types"
-import { SignUpFormType, SignUpResponse } from "@/feature/sign-up/model/types"
+import { RecoverPasswordFormType, RecoverPasswordResponse } from "@/feature/recover-password-form/model/types"
 
 export const useRecoverPasswordApi = () => {
-	return useMutation<SignUpResponse, ErrorResponse, SignUpFormType>({
+	return useMutation<RecoverPasswordResponse, ErrorResponse, RecoverPasswordFormType>({
 		mutationFn: async (FormData) => {
 			return await $axios.post("register", FormData )
 		},
