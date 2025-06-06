@@ -16,10 +16,11 @@ export async function middleware(req: NextRequest) {
 	const token = req.cookies.get("token")?.value || null;
 	const isAuthPage = pathname.includes("/sign-in") ||
 		pathname.includes("/sign-up") ||
+		pathname.includes("/reset") ||
 		pathname.includes("/recover");
 	const currentLocale = locale || routing.defaultLocale;
 
-	if (!!token && !isAuthPage) {
+	if (!token && !isAuthPage) {
 		return NextResponse.redirect(new URL(`/${currentLocale}/sign-in`, req.url));
 	}
 
