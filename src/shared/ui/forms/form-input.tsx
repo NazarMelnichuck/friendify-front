@@ -2,7 +2,7 @@
 
 import { FC } from "react";
 import { Controller, useFormContext } from "react-hook-form";
-import { Input } from "@/shared";
+import { ErrorLabel, Input } from "@/shared"
 
 type Props = {
     name: string;
@@ -30,7 +30,7 @@ export const FormInput: FC<Props> = ({ name, placeholder, type }) => {
 							{ ...field }
 						/>
 						{ errors[name] && (
-							<span className="text-error">{ errors[name]?.message as string }</span>
+							<ErrorLabel error={ errors[name]?.message as string } />
 						) }
 					</div>
 				)

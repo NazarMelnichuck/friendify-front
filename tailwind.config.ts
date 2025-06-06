@@ -1,8 +1,13 @@
 import type { Config } from "tailwindcss"
 
 const config: Config = {
-	darkMode: ["class"],
-	content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+	darkMode: [ "class" ],
+	content: [
+		"./src/**/*.{js,ts,jsx,tsx,mdx}",
+		"./src/**/*.{css,scss}",
+		"./app/**/*.{js,ts,jsx,tsx,mdx}",
+		"./app/**/*.{css,scss}"
+	],
 	theme: {
 		screens: {
 			xs: "375px",
@@ -39,54 +44,64 @@ const config: Config = {
 			colors: {
 				error: "red",
 
-				dark: "#000",
-				white: "#FFF",
-				primary: "#2D609D",
-				primaryLight: "#DFE7EF",
-				primaryHover: "#2d609dc7",
-				yellow: "#FFD600",
-				warning: "#991B1B",
-				darken: "#414650",
+				dark: "rgba(var(--dark))",
+				white: "rgba(var(--white))",
 
-				"blue-50": "#eff6ff",
-				"blue-100": "#dbeafe",
-				"blue-200": "#bfdbfe",
-				"blue-300": "#93c5fd",
-				"blue-400": "#60a5fa",
-				"blue-500": "#3b82f6",
-				"blue-600": "#2563eb",
-				"blue-700": "#1d4ed8",
-				"blue-800": "#1e40af",
-				"blue-900": "#1e3a8a",
-				"blue-950": "#172554",
+				"blue-50": "rgba(var(--blue-50))",
+				"blue-100": "rgba(var(--blue-100))",
+				"blue-200": "rgba(var(--blue-200))",
+				"blue-300": "rgba(var(--blue-300))",
+				"blue-400": "rgba(var(--blue-400))",
+				"blue-500": "rgba(var(--blue-500))",
+				"blue-600": "rgba(var(--blue-600))",
+				"blue-700": "rgba(var(--blue-700))",
+				"blue-800": "rgba(var(--blue-800))",
+				"blue-900": "rgba(var(--blue-900))",
+				"blue-950": "rgba(var(--blue-950))",
 
 				gray: {
-					primary: "#6E757E",
-					border: "#d8d8d8",
-					muted: "#B5BBC1",
+					50: "rgba(var(--gray-50))",
+					100: "rgba(var(--gray-100))",
+					200: "rgba(var(--gray-200))",
+					300: "rgba(var(--gray-300))",
+					400: "rgba(var(--gray-400))",
+					500: "rgba(var(--gray-500))",
+					600: "rgba(var(--gray-600))",
+					700: "rgba(var(--gray-700))",
+					800: "rgba(var(--gray-800))",
+					900: "rgba(var(--gray-900))",
+					950: "rgba(var(--gray-950))",
+
+					primary: "rgba(var(--gray-primary))",
+					border: "rgba(var(--gray-border))",
+					muted: "rgba(var(--gray-muted))",
 				},
 
 				status: {
-					gray: "#9F9F9F",
-					base: "#061017",
-					blue: "#3C54D0",
-					danger: "#E21D02",
-					success: "#3DAD2A",
-					active: "#60a5fa",
+					gray: "rgba(var(--status-gray))",
+					base: "rgba(var(--status-base))",
+					blue: "rgba(var(--status-blue))",
+					danger: "rgba(var(--status-danger))",
+					success: "rgba(var(--status-success))",
+					active: "rgba(var(--status-active))",
 				},
 			},
+			textColor: {
+				white: "rgba(var(--text-color))",
+			},
 			boxShadow: {
-				"shadow-4-10-5": "0 4px 10px 0 rgb(0 0 0 / 0.05)",
-				"shadow-4-7-2": "0 4px 7px 0 rgb(0 0 0 / 0.02)",
-				"shadow-back": "0 0px 5px 2px rgb(0 0 0 / 0.05)",
-				"shadow-block": "0 0px 10px 0px rgb(0 0 0 / 20%)",
+				"shadow-4-10-5": "var(--shadow-4-10-5)",
+				"shadow-4-7-2": "var(--shadow-4-7-2)",
+				"shadow-back": "var(--shadow-back)",
+				"shadow-block": "var(--shadow-block)",
 			},
 			borderRadius: {
 				container: "20px",
+				"form-input": "15px",
 			},
 		},
 	},
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	plugins: [require("tailwindcss-animate")],
+	plugins: [ require("tailwindcss-animate") ],
 }
 export default config

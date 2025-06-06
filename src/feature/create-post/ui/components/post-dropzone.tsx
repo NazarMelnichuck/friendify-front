@@ -1,7 +1,7 @@
 "use client"
 
 import { FC, SyntheticEvent, useEffect, useState } from "react"
-import { Image, SimpleGrid, Text } from "@mantine/core"
+import { Image, Text } from "@mantine/core"
 import {
 	Dropzone,
 	DropzoneIdle,
@@ -12,12 +12,16 @@ import {
 import { Plus, Upload, X } from "lucide-react"
 import { Controller, useFormContext } from "react-hook-form"
 
+import styles from "@/shared/styles/ui/form.module.scss"
+import { clsx } from "clsx"
+
 type Props = {
 	name: string;
-	label?: string
+	dropLabel: string
+	dropLabelDescription: string
 };
 
-export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
+export const PostDropzone: FC<Props> = ({ name, dropLabel, dropLabelDescription, ...props }) => {
 	const [ files, setFiles ] = useState<FileWithPath[]>([]);
 
 	const {
@@ -83,13 +87,13 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 			render={
 				() => (
 					<>
-						{ label &&
-							<span className="text-[12px] text-gray-700">{ label }</span>
-						}
 						<Dropzone
 							onDrop={ handleAddFile }
 							onReject={ (files: FileRejection[]) => console.log("rejected files", files) }
 							accept={ IMAGE_MIME_TYPE }
+							classNames={{
+								root: clsx(styles.input)
+							}}
 							enablePointerEvents
 							{ ...props }
 						>
@@ -104,7 +108,7 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 											inline
 											className="text-center"
 										>
-											Drag images here or click to select files
+											{ dropLabel }
 										</Text>
 										<Text
 											size="sm"
@@ -113,7 +117,7 @@ export const PostDropzone: FC<Props> = ({ name, label, ...props }) => {
 											mt={ 7 }
 											className="text-center"
 										>
-											Attach as many files as you like, each file should not exceed 5mb
+											{ dropLabelDescription }
 										</Text>
 									</div>
 								</div>

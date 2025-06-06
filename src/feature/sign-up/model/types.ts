@@ -1,14 +1,36 @@
 import { z } from "zod"
-import { UserState } from "@/shared/store/use-user-state"
+import type { useTranslations } from "next-intl"
+import { UserState } from "@/shared/stores/use-user-state"
 
-export const Schema = z.object({
-	email: z.string().min(1, "Enter email").email("Invalid email address"),
-	username: z.string().min(1, "Enter username"),
-	password: z.string().min(1, "Enter password"),
-	c_password: z.string().min(1, "Enter password"),
-})
+export const getSignUpSchema = (
+	t: ReturnType<typeof useTranslations<"Auth">>,
+) => {
+	return z
+		.object({
+			email: z
+				.string()
+				.min(1, { message: t("Form.Required.email") })
+				.email({ message: t("Form.Required.emailValid") }),
 
-export type SignUpFormType = z.TypeOf<typeof Schema>
+			username: z
+				.string()
+				.min(1, { message: t("Form.Required.username") }),
+
+			password: z
+				.string()
+				.min(1, { message: t("Form.Required.password") }),
+
+			c_password: z
+				.string()
+				.min(1, { message: t("Form.Required.confirmPassword") }),
+		})
+		.refine((data) => data.password === data.c_password, {
+			message: t("Messages.passwordsDoNotMatch"),
+			path: [ "c_password" ],
+		});
+}
+
+export type SignUpFormType = z.infer<ReturnType<typeof getSignUpSchema>>
 
 export type SignUpResponse = {
 	message: string

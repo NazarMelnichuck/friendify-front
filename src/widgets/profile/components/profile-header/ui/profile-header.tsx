@@ -19,7 +19,10 @@ export const ProfileHeader: FC<Props> = ({ data, actions, profileActions, classN
 					image={ data.image }
 					username={ data.username }
 					variant="large"
-					className="object-cover -md:justify-self-center"
+					classNames={{
+						root: "flex -md:justify-center",
+						image: "object-cover"
+					}}
 				/>
 				<div>
 					<h1 className="text-[26px] font-bold -md:text-center">{ data.username }</h1>

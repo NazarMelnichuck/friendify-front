@@ -5,8 +5,6 @@ import pluginReact from "eslint-plugin-react"
 import airbnb from "eslint-config-airbnb"
 import airbnbHooks from "eslint-config-airbnb/hooks"
 import airbnbTypescript from "eslint-config-airbnb-typescript"
-import prettier from "eslint-plugin-prettier"
-import eslintConfigPrettier from "eslint-config-prettier"
 
 import stylisticJs from "@stylistic/eslint-plugin-js"
 import stylisticTs from "@stylistic/eslint-plugin-ts"
@@ -61,19 +59,9 @@ const reactRules = {
 	"react/prop-types": [ 0 ],
 	"react/react-in-jsx-scope": [ 0 ],
 	"react/require-default-props": [ 0 ],
-	// "react/jsx-wrap-multilines": [
-	// 	1,
-	// 	{
-	// 		declaration: "parens",
-	// 		assignment: "parens",
-	// 		return: "parens",
-	// 		arrow: "parens",
-	// 		condition: "ignore",
-	// 		logical: "ignore",
-	// 		prop: "ignore",
-	// 	},
-	// ],
 	"react-hooks/rules-of-hooks": [ 0 ],
+	"react/display-name": [ 0 ],
+	"react/no-unknown-property": [ 0 ],
 	"@stylistic/jsx/jsx-closing-bracket-location": [
 		"error",
 		{
@@ -145,6 +133,7 @@ const otherRules = {
 	"react/jsx-one-expression-per-line": [ 0 ],
 	"react/jsx-boolean-value": [ 0 ],
 	"react/no-unescaped-entities": [ 0 ],
+	"no-case-declarations": [ 0 ],
 };
 
 const formattingRules = {
@@ -163,6 +152,7 @@ const formattingRules = {
 	"arrow-spacing": [
 		"error"
 	],
+	"@stylistic/ jsx/ jsx-curly-spacing": [ 0 ]
 };
 
 

@@ -15,6 +15,7 @@ export const FormPhone: FC<Props> = ({ name, placeholder }) => {
 		control,
 		setValue,
 		formState: { errors },
+		getValues
 	} = useFormContext();
 
 	const {
@@ -25,6 +26,7 @@ export const FormPhone: FC<Props> = ({ name, placeholder }) => {
 		onChange: ({ inputValue }) => {
 			setValue(name, inputValue);
 		},
+		value: getValues(name),
 	});
 
 	return (

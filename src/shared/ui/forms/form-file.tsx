@@ -6,9 +6,14 @@ import { FileInput, FileInputProps } from "@mantine/core"
 import { Trash2 } from "lucide-react"
 import { Button } from "@/shared"
 
+import styles from "@/shared/styles/ui/form.module.scss"
+import { clsx } from "clsx"
+
 type Props = {
     name: string;
 	placeholder: string;
+	onDelete?: (file: File) => void;
+	onChange?: (file: File | null) => void;
 };
 
 const ValueComponent: FileInputProps["valueComponent"] = ({ value }) => {
@@ -35,12 +40,12 @@ const ValueComponent: FileInputProps["valueComponent"] = ({ value }) => {
 		<img
 			src={ imageUrl }
 			alt="Uploaded image"
-			className="w-full h-full object-cover"
+			className="w-full h-full object-cover rounded-form-input"
 		/>
 	)
 };
 
-export const FormFile: FC<Props> = ({ name, placeholder }) => {
+export const FormFile: FC<Props> = ({ name, placeholder, onDelete, onChange }) => {
 	const {
 		control,
 		getValues,
@@ -61,18 +66,27 @@ export const FormFile: FC<Props> = ({ name, placeholder }) => {
 								placeholder={ placeholder }
 								classNames={{
 									root: "w-[150px]",
-									input: "rounded-[15px] w-[150px] h-[150px] p-2 shadow-shadow-back",
+									input: clsx(
+										"w-[150px] h-[150px] !p-2",
+										[ styles.input ]
+									),
 									placeholder: "inline-block text-center w-full",
 								}}
 								value={ getValues(name) }
 								valueComponent={ ValueComponent }
-								onChange={ (file) => {setValue(name, file)} }
+								onChange={ (file) => {
+									onChange?.(file)
+									setValue(name, file)
+								} }
 							/>
 							{ getValues(name) && (
 								<Button
 									variant="destructive"
 									type="button"
-									onClick={ () => setValue(name, null) }
+									onClick={ () => {
+										onDelete?.(getValues(name))
+										setValue(name, null)
+									} }
 								>
 									<Trash2 />
 								</Button>

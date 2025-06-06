@@ -1,14 +1,24 @@
 import { FC } from "react";
-import style from "./header.module.scss";
-import { UserMenu } from "@/feature/user-menu";
+import styles from "@/shared/styles/app-layout.module.scss"
+import { Block } from "@/shared"
+import { ThemeSwitch } from "@/feature/theme-switch"
+import { LogoutButton } from "@/feature/logout-button"
+import { LocaleSwitcher } from "@/feature/locale-switcher"
 
-export const Header: FC = ({}) => {
+export const Header: FC = () => {
+
 	return (
-		<header className={style.header}>
-			<div className={style.container}>
-				<h1>Chat</h1>
-				<UserMenu />
+		<Block
+			classNames={{
+				root: styles.header,
+				container: styles.headerContainer,
+			}}
+		>
+			<ThemeSwitch />
+			<div className="flex gap-7 items-center">
+				<LocaleSwitcher />
+				<LogoutButton />
 			</div>
-		</header>
+		</Block>
 	);
 };

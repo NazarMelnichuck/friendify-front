@@ -1,0 +1,12 @@
+.mantine-Modal-content,
+.mantine-Modal-header {
+    background-color: theme("colors.white");
+}
+
+.mantine-CloseButton-root {
+    color: theme("colors.gray.500");
+
+    &:hover {
+        background-color: theme("colors.gray.200");
+    }
+}

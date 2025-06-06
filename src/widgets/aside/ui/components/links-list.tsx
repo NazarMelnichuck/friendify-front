@@ -1,33 +1,68 @@
 "use client"
 
-import { FC } from "react"
 import styles from "@/widgets/aside/ui/style.module.scss"
 import { NavLink, routes } from "@/shared"
 import { usePathname } from "next/navigation"
 import { UserMenu } from "@/feature/user-menu"
+import { useNotificationsStore } from "@/shared/stores"
+import { Indicator } from "@mantine/core"
+import { useTranslations } from "next-intl"
 
-type Props = {}
-
-export const LinksList: FC<Props> = () => {
+export const LinksList = () => {
 	const currentUrl = usePathname()
+
+	const chatCount = useNotificationsStore(state => state.chat.unreadChats)
+	const friendsCount = useNotificationsStore(state => state.friends.friend_requests_count)
+
+	const t = useTranslations("Aside")
+
+	const checkHasIndicator = (href: string) => {
+		switch (href) {
+			case routes.messages.href:
+				return chatCount > 0;
+			case routes.friends.href:
+				return friendsCount > 0
+			default:
+				return false
+		}
+	}
+
+	const getIndicatorLabel = (href: string) => {
+		switch (href) {
+			case routes.messages.href:
+				return chatCount
+			case routes.friends.href:
+				return friendsCount
+			default:
+				return false
+		}
+	}
 
 	return (
 		<ul className={ styles.links }>
 			<li>
 				<UserMenu />
 			</li>
-			{ routes.map((route) => (
+			{ Object.values(routes).map((route) => (
 				<li key={ route.href }>
-					<NavLink
-						href={ route.href }
-						className="w-full !flex items-center gap-2"
-						variant="primary"
-						isCurrentPage={
-							currentUrl === route.href || (route.href !== "/" && currentUrl.startsWith(route.href))
-						}
+					<Indicator
+						label={ getIndicatorLabel(route.href) }
+						size={ 25 }
+						withBorder
+						offset={ 5 }
+						disabled={ !checkHasIndicator(route.href) }
 					>
-						{ route.icon }<span>{ route.label }</span>
-					</NavLink>
+						<NavLink
+							href={ route.href }
+							className="w-full !flex items-center gap-2"
+							variant="primary"
+							isCurrentPage={
+								currentUrl === route.href || (route.href !== "/" && currentUrl.startsWith(route.href))
+							}
+						>
+							{ route.icon }<span>{ t(route.label) }</span>
+						</NavLink>
+					</Indicator>
 				</li>
 			)) }
 		</ul>

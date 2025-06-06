@@ -1,6 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from "react"
-import { FloatingIndicator, Tabs } from "@mantine/core"
+import { FloatingIndicator, Indicator, IndicatorProps, Tabs } from "@mantine/core"
 import style from "./styles.module.scss"
+import { clsx } from "clsx"
 
 type Tab = {
 	value: string
@@ -9,6 +10,7 @@ type Tab = {
 
 type Props = {
 	tabs: Tab[]
+	indicator?: IndicatorProps
 	classNames?: {
 		root?: string
 		tabSection?: string
@@ -22,9 +24,16 @@ type Props = {
 	children: React.ReactNode
 }
 
+interface CustomTabsProps {
+	value: string;
+	onChange: (value: string) => void;
+	children: React.ReactNode;
+}
+
 export const CustomTabs: FC<Props> = ({
 	tabs,
 	children,
+	indicator,
 	classNames,
 	onChange,
 	activeTab,
@@ -65,34 +74,34 @@ export const CustomTabs: FC<Props> = ({
 				tabSection: classNames?.tabSection,
 				tab: classNames?.tab,
 				list: classNames?.list,
-				tabLabel: classNames?.tabLabel,
+				tabLabel: clsx([ classNames?.tabLabel ]),
 				panel: classNames?.panel,
 			}}
 		>
-			<Tabs.List
-				ref={ rootRef }
-				className={ style.list }
-			>
-				{tabs.map((tab) => (
-					<Tabs.Tab
+			<Tabs.List ref={ rootRef }>
+				{ tabs.map((tab) => (
+					<Indicator
+						{ ...indicator }
 						key={ tab.value }
-						value={ tab.value }
-						ref={ setControlRef(tab.value) }
-						className={ style.tab }
 					>
-						{tab.label}
-					</Tabs.Tab>
-				))}
-				{isRefsInitialized && (
+						<Tabs.Tab
+							value={ tab.value }
+							ref={ setControlRef(tab.value) }
+						>
+							{ tab.label }
+						</Tabs.Tab>
+					</Indicator>
+				)) }
+				{ isRefsInitialized && (
 					<FloatingIndicator
 						target={ value ? controlsRefs.current[value] : null }
 						parent={ rootRef.current }
 						className={ style.indicator }
 					/>
-				)}
+				) }
 			</Tabs.List>
 
-			{children}
+			{ children }
 		</Tabs>
 	)
 }

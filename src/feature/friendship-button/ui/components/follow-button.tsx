@@ -42,7 +42,10 @@ export const FollowButton: FC<Props> = ({
 		}
 
 		if (friendStatus?.status === FriendStatusValue.PENDING) {
-			cancel(friendStatus.id as number)
+			cancel({
+				friend_request_id: friendStatus.id as number,
+				user_id: userId,
+			})
 		}
 
 		if (friendStatus?.status === FriendStatusValue.NOT_FRIEND) {

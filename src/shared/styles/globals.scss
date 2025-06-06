@@ -2,15 +2,14 @@
 @import "@mantine/carousel/styles.css";
 @import "@mantine/dropzone/styles.css";
 @import "@mantine/dates/styles.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-	:root {
-		--radius: 0.5rem;
-	}
-}
+@import "theme";
+@import "typography";
+@import "mantine/index";
 
 body {
 	background-color: theme("colors.blue-50");
@@ -22,11 +21,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-	background: #f1f1f1;
+	background: theme("colors.blue-200");
 }
 
 ::-webkit-scrollbar-thumb {
-	background: theme("colors.blue-500");
+	background: theme("colors.blue-800");
 	border-radius: 6px;
 }
 

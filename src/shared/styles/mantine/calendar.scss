@@ -1,0 +1,41 @@
+.mantine-Calendar-month {
+    background-color: theme("colors.white");
+    color: theme("textColor.white");
+}
+
+.mantine-DateInput-calendarHeader {
+    button {
+        @media (hover: hover) {
+            &:hover {
+                background-color: theme("colors.blue-200") !important;
+            }
+        }
+    }
+}
+
+.mantine-DateInput-day {
+    color: theme("textColor.white");
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: theme("colors.blue-200") !important;
+        }
+    }
+
+    &[data-weekend] {
+        color: theme("colors.red.500");
+    }
+}
+
+.mantine-DateInput-monthsList,
+.mantine-DateInput-yearsList {
+    button {
+        color: theme("textColor.white");
+
+        @media (hover: hover) {
+            &:hover {
+                background-color: theme("colors.blue-200");
+            }
+        }
+    }
+}

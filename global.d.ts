@@ -1,3 +1,5 @@
+import { FriendStatusValue } from "@/feature/friendship-button/model/type"
+
 declare module "*.svg" {
 	import React from "react"
 	const SVG: React.VFC<React.SVGProps<SVGSVGElement>>

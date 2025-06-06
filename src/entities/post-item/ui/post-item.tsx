@@ -1,19 +1,20 @@
 import React, { FC } from "react"
-import { Block, ImageSlider, UserImage } from "@/shared"
-import { User } from "../../../../global"
+import { Block, ImageSlider, useIsMyProfileLink, UserImage } from "@/shared"
+import Link from "next/link"
+import { LikeButton } from "@/feature/like-button"
+import { Post } from "@/widgets/posts-widget/model/types"
 
 type Props = {
-	actions: React.ReactNode
-	data: {
-		id: number
-		user: User
-		content: string
-		images: string[]
-		created_at: string
-	}
+	data: Post
+	actions?: React.ReactNode
+	actionsTop?: React.ReactNode
 };
 
-export const PostItem: FC<Props> = ({ data, actions }) => {
+export const PostItem: FC<Props> = ({ data, actions, actionsTop }) => {
+	const isMe = useIsMyProfileLink(data.user.id)
+
+	const href = isMe ? "/profile" : `/users/${data.user.id}`
+
 	const time = new Date(data.created_at).toLocaleTimeString(
 		"uk-UA",
 		{
@@ -33,13 +34,17 @@ export const PostItem: FC<Props> = ({ data, actions }) => {
 			}}
 		>
 			<div className="flex justify-between items-center">
-				<div className="flex gap-2 items-center">
+				<Link
+					href={ href }
+					className="flex gap-2 items-center"
+				>
 					<UserImage
 						image={ data.user.image }
 						username={ data.user.username }
 					/>
 					<h3>{ data.user.username }</h3>
-				</div>
+				</Link>
+				{ actionsTop }
 			</div>
 			{ data.images && (
 				<ImageSlider
@@ -50,6 +55,11 @@ export const PostItem: FC<Props> = ({ data, actions }) => {
 			<p>{ data.content }</p>
 			<span className="text-3xs text-gray-400">{ time }</span>
 			<div>
+				<LikeButton
+					id={ data.id }
+					count={ data.likes }
+					liked={ data.liked }
+				/>
 				{ actions }
 			</div>
 		</Block>

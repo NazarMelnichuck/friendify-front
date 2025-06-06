@@ -1,9 +1,11 @@
 import { useMutation } from "react-query"
 import { $axios } from "@/shared/api/axios-instance"
-import { useAuth } from "@/shared/lib/providers/auth/auth-provider"
+import { useAuth } from "@/app/providers/auth/auth-provider"
+import { useRouter } from "@/shared/lib/i18n"
 
 export const useLogoutApi = () => {
 	const { logout } = useAuth()
+	const { replace } = useRouter()
 
 	return useMutation<string,unknown>({
 		mutationKey: "logout",
@@ -12,6 +14,7 @@ export const useLogoutApi = () => {
 		},
 		onSuccess: () => {
 			logout()
+			replace("/sign-in");
 		}
 	})
 };

@@ -58,7 +58,10 @@
 
 .active {
 	background-color: theme("colors.blue-400");
-	color: white;
+
+	* {
+		color: white;
+	}
 
 	@media (hover: hover) {
 		&:hover {

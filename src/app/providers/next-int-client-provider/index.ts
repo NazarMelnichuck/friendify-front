@@ -1,0 +1,1 @@
+export { CustomNextIntClientProvider as NextIntClientProvider } from "./custom-next-iInt-client-provider"

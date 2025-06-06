@@ -1,0 +1,170 @@
+{
+	"Auth": {
+		"Form": {
+			"Placeholder": {
+				"email": "Email",
+				"username": "Username",
+				"password": "Password",
+				"confirmPassword": "Confirm Password"
+			},
+			"Required": {
+				"email": "Email is required",
+				"emailValid": "Email is not valid",
+				"username": "Username is required",
+				"password": "Password is required",
+				"confirmPassword": "Confirm Password is required"
+			}
+		},
+		"Messages": {
+			"incorrectCredentials": "Incorrect email or password",
+			"emailAlreadyTaken": "Email already exists",
+			"usernameAlreadyTaken": "Username already exists",
+			"passwordsDoNotMatch": "Passwords do not match"
+		},
+		"Links": {
+			"signIn": "Sign In",
+			"signUp": "Sign Up",
+			"noAccount": "Don't have an account?",
+			"youHaveAccount": "Already have an account?",
+			"forgotPassword": "Reset"
+		},
+		"Text": {
+			"forgotPassword": "Forgot Password?"
+		}
+	},
+	"Aside": {
+		"posts": "Posts",
+		"friends": "Friends",
+		"users": "Users",
+		"messages": "Messages"
+	},
+	"Friends": {
+		"Tabs": {
+			"all": "Friends",
+			"invites": "Invites",
+			"requests": "Requests"
+		},
+		"Search": {
+			"All": {
+				"placeholder": "Search friend",
+				"notFound": "No friends found"
+			},
+			"Invites": {
+				"placeholder": "Search invite",
+				"notFound": "No invites found"
+			},
+			"Requests": {
+				"placeholder": "Search request",
+				"notFound": "No requests found"
+			}
+		}
+	},
+	"Posts": {
+		"title": "{myProfile, select, true {My posts} other {Posts}}",
+		"empty": "No posts found",
+		"Form": {
+			"title": "Create post",
+			"Placeholder": {
+				"content": "What's on your mind?",
+				"Files": {
+					"dropLabel": "Drag files here or click to select",
+					"dropLabelDescription": "Add as many files as you like. Each file must not exceed 5 MB."
+				}
+			},
+			"Required": {
+				"content": "Content is required"
+			},
+			"Messages": {
+				"imageSizeError": "The image may not be greater than 5 MB."
+			},
+			"submit": "Post"
+		}
+	},
+	"Users": {
+		"Search": {
+			"placeholder": "Search user",
+			"notFound": "No users found"
+		}
+	},
+	"Profile": {
+		"noInfo": "No information available"
+	},
+	"EditProfile": {
+		"title": "Edit Profile",
+		"Form": {
+			"Placeholder": {
+				"firstName": "First Name",
+				"lastName": "Last Name",
+				"status": "Status",
+				"phone": "Phone",
+				"work": "Job",
+				"birthDate": "Birth Date",
+				"location": "City",
+				"image": "Add photo"
+			}
+		},
+		"Messages": {
+			"imageSizeError": "The image may not be greater than 5 MB."
+		},
+		"submit": "Save"
+	},
+	"UpdatePassword": {
+		"title": "Update Password",
+		"Form": {
+			"Placeholder": {
+				"oldPassword": "Old Password",
+				"newPassword": "New Password",
+				"confirmNewPassword": "Confirm New Password",
+				"email": "Email"
+			},
+			"Required": {
+				"oldPassword": "Old Password is required",
+				"newPassword": "New Password is required",
+				"confirmNewPassword": "Confirm New Password is required",
+				"email": "Email is required",
+				"emailValid": "Email is not valid"
+			}
+		},
+		"Messages": {
+			"passwordsDoNotMatch": "Passwords do not match",
+			"passwordIncorrect": "Incorrect old password",
+			"tokenExpired": "Token has expired, please try again"
+		},
+		"Text": {
+			"resetPassword": "Reset Password",
+			"rememberedPassword": "Remembered your password?",
+			"login": "Sign in to your account"
+		},
+		"Links": {
+			"signIn": "Sign In"
+		},
+		"Seo": {
+			"Reset": {
+				"title": "Reset Password"
+			},
+			"Recover": {
+				"title": "Recover Password"
+			}
+		},
+		"submit": "Update",
+		"sendEmail": "Send"
+	},
+	"Messages": {
+		"Form": {
+			"message": "Type a message"
+		},
+		"Messages": {
+			"newMessage": "new {count, plural, =0 {message} =1 {message} other {messages}}",
+			"selectChat": "Select chat",
+			"chatCredentials": "<p>Sending messages is not available to this user</p><p>Add this user to yours friend list</p>",
+			"notFound": "Chat not found"
+		},
+		"typing": "Typing..."
+	},
+	"Notifications": {
+		"Friends": {
+			"accepted": "accepted the friend request",
+			"invited": "sent a friend invitation"
+		}
+	}
+}

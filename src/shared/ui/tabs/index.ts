@@ -1,1 +1,1 @@
-export { CustomTabs } from "./ui/tabs"
+export { CustomTabs as Tabs } from "./ui/tabs"

@@ -8,11 +8,12 @@ import { useDismissFriendApi } from "@/feature/friendship-button/api/use-dismiss
 import { FriendStatus } from "../../../../../global"
 
 type Props = {
+	userId: number
 	friendStatus: FriendStatus
 	onChangeFriendStatus?: (friendStatus: SetStateAction<FriendStatus>) => void
 }
 
-export const AcceptButton: FC<Props> = ({ friendStatus, onChangeFriendStatus }) => {
+export const AcceptButton: FC<Props> = ({ userId, friendStatus, onChangeFriendStatus }) => {
 
 	const { mutate: acceptApi } = useAcceptFriendApi((updateStatus) => {
 		onChangeFriendStatus?.(updateStatus)
@@ -23,12 +24,20 @@ export const AcceptButton: FC<Props> = ({ friendStatus, onChangeFriendStatus }) 
 
 	return (
 		<div className="flex gap-2">
-			<Button onClick={ () => acceptApi(friendStatus?.id as number) }>
+			<Button
+				onClick={ () => acceptApi({
+					friend_request_id: friendStatus?.id as number,
+					user_id: userId
+				}) }
+			>
 				<Check />
 			</Button>
 			<Button
 				variant="destructive"
-				onClick={ () => dismissApi(friendStatus?.id as number) }
+				onClick={ () => dismissApi({
+					friend_request_id: friendStatus?.id as number,
+					user_id: userId
+				}) }
 			>
 				<X />
 			</Button>

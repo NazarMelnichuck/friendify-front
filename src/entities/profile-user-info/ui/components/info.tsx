@@ -1,8 +1,11 @@
 import { FC } from "react"
 import { AtSign, BriefcaseBusiness, Cake, MapPin, Phone } from "lucide-react"
 import { clsx } from "clsx"
+import { useTranslations } from "next-intl"
 
 const Item = ({ iconKey, value }: { iconKey: string, value: string | null }) => {
+	const t = useTranslations("Profile")
+
 	const iconMap: Record<string, FC<{ className?: string }>> = {
 		email: AtSign,
 		phone: Phone,
@@ -25,7 +28,7 @@ const Item = ({ iconKey, value }: { iconKey: string, value: string | null }) => 
 					"text-gray-500": !value
 				}) }
 			>
-				{ value || "There is no information" }
+				{ value || t("noInfo") }
 			</dd>
 		</div>
 	);
