@@ -19,7 +19,8 @@
 			"incorrectCredentials": "Incorrect email or password",
 			"emailAlreadyTaken": "Email already exists",
 			"usernameAlreadyTaken": "Username already exists",
-			"passwordsDoNotMatch": "Passwords do not match"
+			"passwordsDoNotMatch": "Passwords do not match",
+			"userNotFound": "User not found"
 		},
 		"Links": {
 			"signIn": "Sign In",
