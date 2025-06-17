@@ -41,7 +41,7 @@ export const LinksList = () => {
 	return (
 		<ul className={ styles.links }>
 			<li>
-				<UserMenu />
+				<UserMenu is_current_page={ currentUrl.includes("/profile") } />
 			</li>
 			{ Object.values(routes).map((route) => (
 				<li key={ route.href }>
@@ -57,7 +57,7 @@ export const LinksList = () => {
 							className="w-full !flex items-center gap-2"
 							variant="primary"
 							isCurrentPage={
-								currentUrl === route.href || (route.href !== "/" && currentUrl.startsWith(route.href))
+								currentUrl === route.href || (route.href !== "/" && currentUrl.includes(route.href))
 							}
 						>
 							{ route.icon }<span>{ t(route.label) }</span>

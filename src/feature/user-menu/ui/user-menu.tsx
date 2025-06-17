@@ -1,7 +1,11 @@
 import { FC } from "react"
 import { NavLink, UserImage, useUserStore } from "@/shared"
 
-export const UserMenu: FC = () => {
+type Props = {
+	is_current_page?: boolean
+}
+
+export const UserMenu: FC<Props> = ({ is_current_page }) => {
 	const { user } = useUserStore()
 
 	if (!user) {
@@ -13,6 +17,7 @@ export const UserMenu: FC = () => {
 			href="/profile"
 			className="!flex items-center gap-3 -md:!p-0 -md:!rounded-full"
 			variant="primary"
+			isCurrentPage={ is_current_page }
 		>
 			<UserImage
 				image={ user.image }
