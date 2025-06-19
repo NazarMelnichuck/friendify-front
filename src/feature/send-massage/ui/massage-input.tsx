@@ -76,7 +76,7 @@ export const MessageInput: FC<Props> = ({ chatId, friendId, onSubmit }) => {
 		<form className="flex items-center bg-white pr-2">
 			<Textarea
 				placeholder={ t("Form.message") }
-				className="!rounded-none !border-none !shadow-none !bg-transparent focus:!outline-none placeholder:text-gray-400 resize-none"
+				className="!rounded-none !border-none !shadow-none !bg-transparent !p-5 focus:!outline-none placeholder:text-gray-400 resize-none"
 				value={ message }
 				onChange={ (e) => handleTyping(e) }
 				onKeyDown={ pressedEnter }
