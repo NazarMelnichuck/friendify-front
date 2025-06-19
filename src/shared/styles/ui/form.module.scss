@@ -6,26 +6,37 @@
 
 .input {
 	width: 100%;
-	outline: none !important;
+	outline: none;
 	border-radius: theme("borderRadius.form-input") !important;
-	box-shadow: theme("boxShadow.shadow-back") !important;
-	border: 1px solid theme("colors.gray.200") !important;
-	background: theme("colors.gray.50") !important;
-	padding: 20px !important;
+	box-shadow: theme("boxShadow.shadow-back");
+	border: 1px solid theme("colors.gray.200");
+	background: theme("colors.gray.50");
 	font-size: theme("fontSize.base") !important;
 
+	@media (hover:hover) {
+		&:hover {
+			background: theme("colors.gray.50") !important;
+		}
+	}
+
 	&:focus {
-		border-color: theme("colors.blue-400") !important;
+		border-color: theme("colors.blue-400");
 	}
 }
 
 :global(.dark) .input {
-	background: theme("colors.blue-100") !important;
-	color: theme("textColor.white") !important;
-	border-color: theme("colors.blue-50") !important;
+	background: theme("colors.blue-100");
+	color: theme("textColor.white");
+	border-color: theme("colors.blue-50");
+
+	@media (hover:hover) {
+		&:hover {
+			background: theme("colors.blue-100") !important;
+		}
+	}
 
 	&:focus {
-		border-color: theme("colors.blue-400") !important;
+		border-color: theme("colors.blue-400");
 	}
 }
 

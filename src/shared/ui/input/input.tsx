@@ -2,7 +2,7 @@ import React, { FC, InputHTMLAttributes } from "react"
 
 import styles from "@/shared/styles/ui/form.module.scss"
 import { Input, InputProps } from "@mantine/core"
-import { clsx } from "clsx"
+import { cn } from "@/shared/lib/utils"
 
 type Props = {
 	classNames?: {
@@ -16,10 +16,15 @@ export const CustomInput: FC<Props> = ({ classNames,...props }) => {
 	return (
 		<Input
 			{ ...props }
+			styles={{
+				input: {
+					padding: "20px"
+				}
+			}}
 			classNames={{
-				wrapper: clsx(styles.wrapper, classNames?.wrapper),
-				input: clsx(styles.input, classNames?.input),
-				section	: clsx(styles.section, classNames?.section),
+				wrapper: cn(styles.wrapper, classNames?.wrapper),
+				input: cn(styles.input, classNames?.input),
+				section	: cn(styles.section, classNames?.section),
 			}}
 		/>
 	)
