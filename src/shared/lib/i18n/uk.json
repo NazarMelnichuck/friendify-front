@@ -19,7 +19,8 @@
 			"incorrectCredentials": "Невірний емейл або пароль",
 			"emailAlreadyTaken": "Такий емейл вже існує",
 			"usernameAlreadyTaken": "Таке ім’я користувача вже зайняте",
-			"passwordsDoNotMatch": "Паролі не збігаються"
+			"passwordsDoNotMatch": "Паролі не збігаються",
+			"userNotFound": "Користувача не знайдено"
 		},
 		"Links": {
 			"signIn": "Увійти",
