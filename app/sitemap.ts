@@ -1,6 +1,4 @@
 import type { MetadataRoute } from "next"
-import { Meta, User } from "../../global"
-import { serverAxios } from "@/shared"
 
 export const dynamic = "force-dynamic"
 
