@@ -23,3 +23,7 @@ export type SignInResponse = {
 	token: string
 	user: UserState
 }
+
+export type GoogleCallbackReq = {
+	code: string
+}

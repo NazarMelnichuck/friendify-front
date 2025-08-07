@@ -12,8 +12,16 @@ export const generateMetadata = async (): Promise<Metadata> => {
 	}
 }
 
-export default async function LoginPage() {
+type Props = {
+	searchParams: Promise<{
+		code?: string | null;
+	}>
+}
+
+export default async function LoginPage({ searchParams }: Props) {
 	const t = await getTranslations("Auth")
+
+	const googleCode = (await searchParams).code || null;
 
 	return (
 		<Block
@@ -24,7 +32,7 @@ export default async function LoginPage() {
 			<h1 className="text-base font-bold text-center mb-4">
 				{ t("Links.signIn") }
 			</h1>
-			<SignInForm />
+			<SignInForm googleCode={ googleCode } />
 			<div className="text-center">
 				<span>{ t("Links.noAccount") }</span>
 				{ " " }

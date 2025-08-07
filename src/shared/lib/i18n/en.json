@@ -27,7 +27,8 @@
 			"signUp": "Sign Up",
 			"noAccount": "Don't have an account?",
 			"youHaveAccount": "Already have an account?",
-			"forgotPassword": "Reset"
+			"forgotPassword": "Reset",
+			"googleSignIn": "Sign in with Google"
 		},
 		"Text": {
 			"forgotPassword": "Forgot Password?"

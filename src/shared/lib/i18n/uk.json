@@ -27,7 +27,8 @@
 			"signUp": "Зареєструватися",
 			"noAccount": "Ще не маєте акаунта?",
 			"youHaveAccount": "Уже маєте акаунт?",
-			"forgotPassword": "Відновити"
+			"forgotPassword": "Відновити",
+			"googleSignIn": "Увійти через Google"
 		},
 		"Text": {
 			"forgotPassword": "Забули пароль?"
