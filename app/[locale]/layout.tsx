@@ -8,6 +8,7 @@ import { NextIntClientProvider } from "@/app/providers/next-int-client-provider"
 import { hasLocale } from "next-intl"
 import { getMessages, routing } from "@/shared/lib/i18n"
 import { notFound } from "next/navigation"
+import { ServiceWorker } from "@/feature/service-worker"
 
 export const metadata: Metadata = {
 	title: "Friendify — Social Media",
@@ -60,6 +61,7 @@ export default async function RootLayout({
 						{ children }
 					</Index>
 				</NextIntClientProvider>
+				<ServiceWorker />
 			</body>
 		</html>
 	)

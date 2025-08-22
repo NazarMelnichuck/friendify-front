@@ -19,7 +19,7 @@ export const SignInForm: FC = () => {
 		resolver: zodResolver(schema),
 	});
 
-	const { mutate, isLoading, error } = useSignInApi()
+	const { mutate, isLoading, error, isError } = useSignInApi()
 
 	return (
 		<FormProvider { ...methods }>
@@ -30,6 +30,7 @@ export const SignInForm: FC = () => {
 				<FormInput
 					name="email"
 					placeholder={ t("Form.Placeholder.email") }
+					type="email"
 				/>
 				<FormInput
 					name="password"

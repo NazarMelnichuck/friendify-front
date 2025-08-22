@@ -39,6 +39,7 @@ export const FormInput: FC<Props> = ({ name, placeholder, type = "text" }) => {
 									{ showPassword ? <EyeOff /> : <Eye /> }
 								</button>
 							) }
+
 							rightSectionPointerEvents="all"
 							{ ...field }
 						/>
